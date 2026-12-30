@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ-панель PoRtfoliooo</title>
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-secondary:#11111a;
+  --card:#12121c;
+  --card-elevated:#161624;
+  --text:#f8fafc;
+  --text-secondary:#cbd5e1;
+  --muted:#94a3b8;
+  --border:#242836;
+  --border-hover:#475569;
+  --primary:#8b5cf6;
+  --primary-2:#22d3ee;
+  --primary-glow:rgba(139,92,246,0.45);
+  --nude:#e8dccf;
+  --nude-2:#d8c3b5;
+  --radius:28px;
+  --radius-sm:14px;
+  --shadow:0 30px 60px -15px rgba(0,0,0,0.5);
+  --shadow-lg:0 50px 100px -20px rgba(0,0,0,0.6);
+  --transition:0.5s cubic-bezier(0.4,0,0.2,1);
+  --transition-fast:0.18s cubic-bezier(0.4,0,0.2,1);
+  --font-sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#fafafa;
+  --bg-secondary:#f4f5f7;
+  --card:#ffffff;
+  --card-elevated:#f8fafc;
+  --text:#0f172a;
+  --text-secondary:#334155;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+  --shadow:0 20px 40px -10px rgba(0,0,0,0.06);
+  --shadow-lg:0 30px 60px -15px rgba(0,0,0,0.08);
+  --nude:#f5efe8;
+  --nude-2:#e8ddd4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;cursor:pointer;border:none;transition:all var(--transition);position:relative;overflow:hidden;outline:none;}
+.btn:active{transform:scale(0.96);}
+.btn.premium{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);}
+.btn.premium:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary);box-shadow:0 0 25px rgba(139,92,246,0.15);}
+.btn.full{width:100%;}
+.btn.big{padding:20px 36px;font-size:1.1rem;}
+.btn.sm{padding:10px 18px;font-size:0.9rem;}
+.btn.outline{border:1px solid var(--border);background:transparent;color:var(--text);}
+.btn.outline:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Layout admin */
+.app{display:flex;height:calc(100vh - 72px);overflow:hidden;}
+aside{width:250px;background:var(--card);border-right:1px solid var(--border);flex-shrink:0;padding:20px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+aside .brand{font-weight:900;font-size:1.3rem;letter-spacing:-.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;display:block;cursor:pointer;}
+aside .nav-head{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:8px 0 4px;font-weight:800;}
+aside a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);font-size:.9rem;transition:all .2s;}
+aside a:hover,aside a.active{background:rgba(139,92,246,.1);color:var(--primary);}
+main{flex:1;overflow-y-auto;padding:28px 40px;background:var(--bg);}
+
+/* Header */
+.app{display:flex;height:calc(100vh - 64px);overflow:hidden;}
+.navbar{position:sticky;top:0;z-index:100;height:64px;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
+.navbar:hover{background:rgba(10,10,15,0.85);}
+[data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px;padding:0 20px;}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;flex-shrink:0;}
+.logo span{color:var(--text);}
+.nav-sub{font-size:.85rem;color:var(--muted);}
+.page-title{font-size:1.5rem;font-weight:700;margin-bottom:6px;}
+.page-sub{color:var(--muted);font-size:.9rem;margin-bottom:24px;}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px;padding-bottom:6px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{white-space:nowrap;padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.85rem;cursor:pointer;transition:all .2s;}
+.tab.active{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,.08);}
+.tabpanel{display:none;}
+.tabpanel.active{display:block;}
+
+/* Cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;}
+.stat b{font-size:1.9rem;font-weight:800;}
+.stat span{font-size:.85rem;color:var(--muted);}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin-bottom:26px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem;}
+th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.4px;}
+tr:hover{background:rgba(255,255,255,.03);}
+
+/* Forms */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
+.form-card h4{margin-bottom:16px;font-size:1.1rem;}
+.input-group{display:flex;gap:10px;margin-bottom:12px;}
+input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.9rem;}
+input:focus{border-color:var(--primary);outline:none;}
+textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.9rem;resize:vertical;}
+textarea:focus{border-color:var(--primary);outline:none;}
+label{font-size:.85rem;color:var(--muted);margin-bottom:6px;display:block;font-weight:600;}
+.row{display:flex;gap:16px;flex-wrap:wrap;}
+
+/* Badge */
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;}
+.b-new{background:rgba(245,158,11,.15);color:#fbbf24;}
+.b-ok{background:rgba(34,197,94,.15);color:#4ade80;}
+.b-ship{background:rgba(59,130,246,.15);color:#60a5fa;}
+
+/* Theme */
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;cursor:pointer;}
+
+/* Banner */
+.demo-banner{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:#22d3ee;padding:10px 18px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:.85rem;margin-bottom:18px;}
+
+/* Toast */
+#adminToast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);display:none;}
+
+@media(max-width:900px){.app{flex-direction:column;height:auto;}aside{width:100%;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;overflow-x:auto;padding:12px;}main{padding:20px;}}
+
+/* --- Scroll progress, reveal, back to top --- */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:300;box-shadow:0 0 14px var(--primary-glow);pointer-events:none;}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.js .reveal.in{opacity:1;transform:none;}
+.to-top{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(20px);transition:all .3s;}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Floating monster widget */
+.monster-widget{position:fixed;right:24px;bottom:100px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.monster-widget .monster-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,0.4);transition:all .3s;border:none;}
+.monster-widget .monster-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
+.monster-widget .monster-panel{display:none;position:relative;right:70px;width:260px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;}
+.monster-widget .monster-panel.show{display:block;}
+.monster-widget .monster-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.monster-widget .monster-avatar{font-size:2.4rem;}
+.monster-widget .monster-info{display:flex;flex-direction:column;}
+.monster-widget .monster-name{font-weight:700;font-size:1rem;}
+.monster-widget .monster-stats{display:flex;gap:10px;margin-bottom:14px;}
+.monster-widget .monster-stat{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.monster-widget .monster-stat .lbl{font-size:.7rem;color:var(--muted);display:block;margin-bottom:4px;}
+.monster-widget .monster-stat .val{font-weight:800;font-size:1rem;}
+.monster-widget .monster-actions{display:flex;gap:10px;}
+.monster-widget .monster-act{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;}
+.monster-widget .monster-act.feed{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+.monster-widget .monster-act.feed:hover{background:rgba(59,130,246,0.3);color:#fff;}
+.monster-widget .monster-act.play{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+.monster-widget .monster-act.play:hover{background:rgba(245,158,11,0.3);color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Floating monster widget -->
+<div class="monster-widget">
+  <button class="monster-btn" id="monsterBtn" aria-label="Монстрик">👾</button>
+  <div class="monster-panel" id="monsterPanel">
+    <div class="monster-head">
+      <span class="monster-avatar">👾</span>
+      <div class="monster-info">
+        <div class="monster-name">Порти</div>
+        <div style="font-size:.75rem;color:var(--muted);">Ваш помощник</div>
+      </div>
+    </div>
+    <div class="monster-stats">
+      <div class="monster-stat"><span class="lbl">Счастье</span><span class="val" id="monsterHappy">80</span></div>
+      <div class="monster-stat"><span class="lbl">Энергия</span><span class="val" id="monsterEnergy">60</span></div>
+    </div>
+    <div class="monster-actions">
+      <button class="monster-act feed" id="monsterFeed" onclick="monsterFeed()">Кормить</button>
+      <button class="monster-act play" id="monsterPlay" onclick="monsterPlay()">Играть</button>
+    </div>
+    <div style="margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center;" id="monsterMsg"></div>
+  </div>
+</div>
+
+<div id="adminToast" style="position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);display:none;"></div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="index.html" class="logo">Po<span>Rtfoliooo</span></a>
+      <div class="nav-sub">Административная панель</div>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">🌙 Тема</button>
+      <a href="index.html" class="btn ghost sm">На главную</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container" style="padding-top:20px;">
+  <div class="demo-banner"><strong>Админ-панель</strong> — управление заказами, пользователями, тарифами и настройками платформы.</div>
+
+  <div class="page-title">Панель управления</div>
+  <div class="page-sub">Контроль заказов, пользователей, компаний, тарифов и контента.</div>
+
+  <div class="tabs" id="modTabs">
+    <button class="tab active" data-tab="home" data-module="home">Обзор</button>
+    <button class="tab" data-tab="users" data-module="users">Пользователи</button>
+    <button class="tab" data-tab="companies" data-module="companies">Компании</button>
+    <button class="tab" data-tab="tariffs" data-module="tariffs">Тарифы</button>
+    <button class="tab" data-tab="settings" data-module="settings">Настройки</button>
+    <button class="tab" data-tab="logs" data-module="logs">Логи активности</button>
+    <button class="tab" data-tab="orders" data-module="orders">Заявки</button>
+    <button class="tab" data-tab="services" data-module="services">Услуги</button>
+    <button class="tab" data-tab="faq" data-module="faq">FAQ</button>
+    <button class="tab" data-tab="reviews" data-module="reviews">Отзывы</button>
+  </div>
+
+  <!-- Home / Overview -->
+  <div class="tabpanel active" id="tab-home" data-module="home">
+    <div class="stats">
+      <div class="stat"><b id="statCompanies">1 240</b><span>Активных компаний</span></div>
+      <div class="stat"><b id="statUsers">8 920</b><span>Пользователей</span></div>
+      <div class="stat"><b id="statOrders">0</b><span>Заявок всего</span></div>
+      <div class="stat"><b>94%</b><span>Аптайм системы</span></div>
+    </div>
+    <div class="form-card">
+      <h4>Быстрые действия</h4>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px;">Управляйте платформой из одного места.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn premium" onclick="addCompany()">Добавить компанию</button>
+        <button class="btn ghost" onclick="addTariff()">Создать тариф</button>
+        <button class="btn ghost" onclick="addUser()">Добавить пользователя</button>
+        <button class="btn ghost" data-toast="Отчёт экспортирован: 24.12.2026">Экспорт отчёта</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users -->
+  <div class="tabpanel" id="tab-users" data-module="users">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Пользователи</h2>
+      <button class="btn premium sm" onclick="addUser()">+ Добавить пользователя</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Имя</th><th>Email</th><th>Роль</th><th>Компания</th><th>Статус</th><th>Последний вход</th></tr></thead>
+        <tbody id="usersTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Companies -->
+  <div class="tabpanel" id="tab-companies" data-module="companies">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Компании</h2>
+      <button class="btn premium sm" onclick="addCompany()">+ Добавить компанию</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Название</th><th>ИНН</th><th>Тариф</th><th>Пользователей</th><th>Оплата</th><th>Статус</th></tr></thead>
+        <tbody id="companiesTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tariffs -->
+  <div class="tabpanel" id="tab-tariffs" data-module="tariffs">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Тарифные планы</h2>
+      <button class="btn premium sm" onclick="addTariff()">+ Создать тариф</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Тариф</th><th>Цена</th><th>Пользователей</th><th>Клиентов</th><th>Модули</th><th>Статус</th></tr></thead>
+        <tbody id="tariffsTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="tabpanel" id="tab-settings" data-module="settings">
+    <div class="form-card">
+      <h4>Общие настройки</h4>
+      <div class="row">
+        <div style="flex:1;min-width:240px;">
+          <label>Название платформы</label>
+          <input type="text" value="PoRtfoliooo">
+        </div>
+        <div style="flex:1;min-width:240px;">
+          <label>Email поддержки</label>
+          <input type="email" value="qweallo44067.j@gmail.com">
+        </div>
+      </div>
+      <div class="row">
+        <div style="flex:1;min-width:240px;">
+          <label>Телефон поддержки</label>
+          <input type="tel" value="+7 (999) 000-00-00 (не настоящий номер)">
+        </div>
+        <div style="flex:1;min-width:240px;">
+          <label>Адрес офиса</label>
+          <input type="text" value="Москва, бизнес-центр">
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h4>Безопасность</h4>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <button class="btn ghost" data-toast="Открыта форма смены пароля администратора">Сменить пароль администратора</button>
+        <button class="btn ghost" data-toast="Открыты настройки двухфакторной аутентификации">Настроить 2FA</button>
+        <button class="btn ghost" data-toast="Запущено резервное копирование данных">Резервное копирование</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logs -->
+  <div class="tabpanel" id="tab-logs" data-module="logs">
+    <h2 style="font-size:1.3rem; margin-bottom:20px;">Логи активности</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Объект</th><th>Статус</th></tr></thead>
+        <tbody id="logsTable">
+          <tr><td>23.12.2026 14:32</td><td>Иван Петров</td><td>Создал компанию</td><td>ООО «ТехноМаркет»</td><td><span class="badge b-ok">Успех</span></td></tr>
+          <tr><td>23.12.2026 13:15</td><td>Мария Сидорова</td><td>Изменил тариф</td><td>ООО «ЛогистикПро»</td><td><span class="badge b-ok">Успех</span></td></tr>
+          <tr><td>22.12.2026 16:44</td><td>Алексей Козлов</td><td>Удалил пользователя</td><td>Петр Иванов</td><td><span class="badge b-new">Предупреждение</span></td></tr>
+          <tr><td>21.12.2026 10:22</td><td>Елена Волкова</td><td>Экспорт отчёта</td><td>Финансовая отчётность</td><td><span class="badge b-ok">Успех</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Orders / Заявки -->
+  <div class="tabpanel" id="tab-orders" data-module="orders">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Заявки клиентов</h2>
+      <button class="btn premium sm" onclick="refreshOrders()">Обновить список</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+      <select id="orderSort" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;">
+        <option value="date">Сортировка: по дате</option>
+        <option value="status">Сортировка: по статусу</option>
+        <option value="service">Сортировка: по услуге</option>
+      </select>
+      <select id="orderFilter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;">
+        <option value="all">Все статусы</option>
+        <option value="Новая">Новая</option>
+        <option value="В работе">В работе</option>
+        <option value="Завершена">Завершена</option>
+        <option value="Отклонена">Отклонена</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Услуга</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Бюджет</th><th>Статус</th><th>Дата</th><th>Действие</th></tr></thead>
+        <tbody id="ordersTable">
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:12px;">Заявки поступают из конструктора заказа на главной странице и сохраняются в локальное хранилище браузера.</p>
+  </div>
+
+  <!-- Services / Услуги -->
+  <div class="tabpanel" id="tab-services" data-module="services">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Управление услугами</h2>
+      <button class="btn premium sm" onclick="addService()">Добавить услугу</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Услуга</th><th>Категория</th><th>Цена</th><th>Активна</th><th>Действие</th></tr></thead>
+        <tbody id="servicesTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="tabpanel" id="tab-faq" data-module="faq">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Управление FAQ</h2>
+      <button class="btn premium sm" onclick="addFaq()">Добавить вопрос</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Вопрос</th><th>Ответ</th><th>Активно</th><th>Действие</th></tr></thead>
+        <tbody id="faqTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Reviews / Отзывы -->
+  <div class="tabpanel" id="tab-reviews" data-module="reviews">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.3rem;">Отзывы клиентов</h2>
+      <button class="btn premium sm" onclick="addReview()">Добавить отзыв</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Клиент</th><th>Отзыв</th><th>Рейтинг</th><th>Опубликован</th><th>Действие</th></tr></thead>
+        <tbody id="reviewsTable">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---------- Прогресс скролла, reveal, наверх ----------
+document.documentElement.classList.add('js');
+const progressBar=document.getElementById('progressBar'), toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  if(progressBar) progressBar.style.width=(max>0?(st/max*100):0)+'%';
+  if(toTop) toTop.classList.toggle('show',st>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(toTop) toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const revealEls=document.querySelectorAll('.tabpanel,.stat,.card,.log-row');
+revealEls.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+} else { revealEls.forEach(el=>el.classList.add('in')); }
+document.querySelectorAll('.tabpanel.active,.tabpanel.active .reveal').forEach(el=>el.classList.add('in'));
+
+const root=document.documentElement;
+const tg=document.getElementById('themeToggle');
+const s=localStorage.getItem('po_theme');
+if(s) root.setAttribute('data-theme',s);
+else root.setAttribute('data-theme','dark');
+tg.innerHTML = root.getAttribute('data-theme')==='dark' ? '☀️ Светлая' : '🌙 Тёмная';
+tg.onclick=()=>{
+  const d=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme', d?'light':'dark');
+  localStorage.setItem('po_theme', d?'light':'dark');
+  tg.innerHTML = d?'🌙 Тёмная':'☀️ Светлая';
+};
+
+// ---------- LocalStorage ----------
+const STORAGE_KEYS = {
+  orders: 'po_orders',
+  companies: 'po_companies',
+  users: 'po_users',
+  services: 'po_services',
+  faq: 'po_faq',
+  reviews: 'po_reviews',
+  tariffs: 'po_tariffs'
+};
+
+// Защита от XSS — экранирование HTML
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML;
+}
+
+function loadData(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; }
+}
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+// Default data
+if(!localStorage.getItem(STORAGE_KEYS.companies)) {
+  saveData(STORAGE_KEYS.companies, [
+    {name:'ООО «Ромашка»', inn:'7712345678', tariff:'Business', users:12, payment:'Оплачено', status:'Активно'},
+    {name:'ООО «ЛогистикПро»', inn:'7723456789', tariff:'Professional', users:45, payment:'Оплачено', status:'Активно'},
+    {name:'ЗАО «СтройГрупп»', inn:'7734567890', tariff:'Free', users:3, payment:'Бесплатно', status:'На пробе'},
+    {name:'ИП «ТехноМаркет»', inn:'7745678901', tariff:'Business', users:6, payment:'Оплачено', status:'Активно'}
+  ]);
+}
+if(!localStorage.getItem(STORAGE_KEYS.users)) {
+  saveData(STORAGE_KEYS.users, [
+    {name:'Иван Петров', email:'ivan@example.com', role:'Админ', company:'ООО «Ромашка»', status:'Активен', lastLogin:'20.12.2026'},
+    {name:'Мария Сидорова', email:'maria@mail.ru', role:'Менеджер', company:'ООО «ЛогистикПро»', status:'Активен', lastLogin:'21.12.2026'},
+    {name:'Алексей Козлов', email:'alex@stroy.ru', role:'Пользователь', company:'ЗАО «СтройГрупп»', status:'Заблокирован', lastLogin:'15.12.2026'},
+    {name:'Елена Волкова', email:'elena@portfoliooo.app', role:'Менеджер', company:'ООО «Ромашка»', status:'Активен', lastLogin:'23.12.2026'}
+  ]);
+}
+if(!localStorage.getItem(STORAGE_KEYS.services)) {
+  saveData(STORAGE_KEYS.services, [
+    {name:'Лендинг — сайт одной страницы', category:'Сайты', price:'от 15 000 ₽', active:'Да'},
+    {name:'Корпоративный сайт', category:'Сайты', price:'от 30 000 ₽', active:'Да'},
+    {name:'Интернет-магазин', category:'Сайты', price:'от 50 000 ₽', active:'Да'},
+    {name:'Простой Telegram-бот', category:'Telegram-боты', price:'от 5 000 ₽', active:'Да'},
+    {name:'Дизайн логотипа', category:'Дизайн', price:'от 3 000 ₽', active:'Да'},
+    {name:'3D-визуализация продукта', category:'Дизайн', price:'от 3 000 ₽/шт.', active:'Да'}
+  ]);
+}
+if(!localStorage.getItem(STORAGE_KEYS.faq)) {
+  saveData(STORAGE_KEYS.faq, [
+    {question:'Сколько стоит разработка сайта?', answer:'Лендинг от 15 000 ₽, корпоративный от 30 000 ₽, магазин от 50 000 ₽.', active:'Да'},
+    {question:'Что входит в тарифы платформы?', answer:'Доступ к модулям платформы в зависимости от тарифа.', active:'Да'},
+    {question:'Можно ли изменить тариф позже?', answer:'Да, в личном кабинете или через админ-панель.', active:'Да'},
+    {question:'Есть ли демо-режим платформы?', answer:'Да, демонстрационный режим со всеми модулями.', active:'Да'}
+  ]);
+}
+if(!localStorage.getItem(STORAGE_KEYS.reviews)) {
+  saveData(STORAGE_KEYS.reviews, [
+    {client:'ООО «ТехноМаркет»', text:'Быстро разработали лендинг, всё работает как надо.', rating:'★★★★★', published:'Да'},
+    {client:'ИП Сидорова М.А.', text:'Telegram-бот для записи клиентов помог автоматизировать приём заявок.', rating:'★★★★☆', published:'Да'},
+    {client:'ЗАО «СтройГрупп»', text:'Автоматизация документооборота сэкономила много времени.', rating:'★★★★★', published:'На модерации'}
+  ]);
+}
+if(!localStorage.getItem(STORAGE_KEYS.tariffs)) {
+  saveData(STORAGE_KEYS.tariffs, [
+    {name:'Free', price:'0 ₽', users:'3', clients:'100', modules:'Базовые', status:'Активен'},
+    {name:'Business', price:'от 5 000 ₽/мес', users:'10', clients:'1 000', modules:'Сайты, CRM, Заказы', status:'Активен'},
+    {name:'Professional', price:'от 15 000 ₽/мес', users:'50', clients:'5 000', modules:'Все + Автоматизация', status:'Активен'},
+    {name:'Enterprise', price:'По запросу', users:'Неограниченно', clients:'Неограниченно', modules:'Все + AI + Приоритетная поддержка', status:'По запросу'}
+  ]);
+}
+
+// ---------- Toast ----------
+const adminToast=document.getElementById('adminToast');
+function showToast(msg){
+  adminToast.style.display='block';
+  adminToast.textContent=msg;
+  adminToast.style.transform='translateY(0)';
+  adminToast.style.opacity='1';
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>{adminToast.style.transform='translateY(160px)';adminToast.style.opacity='0';},1800);
+}
+
+// ---------- Tabs ----------
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.tabpanel');
+const tabNames={'home':'Обзор','users':'Пользователи','companies':'Компании','tariffs':'Тарифы','settings':'Настройки','logs':'Логи активности','orders':'Заявки','services':'Услуги','faq':'FAQ','reviews':'Отзывы'};
+function switchTab(name){
+  tabs.forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  panels.forEach(p=>{
+    const active=p.dataset.module===name;
+    p.classList.toggle('active',active);
+    if(active){ p.classList.add('in'); p.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')); }
+  });
+  showToast('Открыт раздел: '+(tabNames[name]||name));
+  if(name === 'orders') refreshOrders();
+  if(name === 'companies') renderCompanies();
+  if(name === 'users') renderUsers();
+  if(name === 'services') renderServices();
+  if(name === 'faq') renderFaq();
+  if(name === 'reviews') renderReviews();
+  if(name === 'tariffs') renderTariffs();
+  updateStats();
+}
+tabs.forEach(b=>{b.onclick=()=>switchTab(b.dataset.tab);});
+document.querySelectorAll('[data-tab], [data-toast]').forEach(b=>{
+  if(b.classList.contains('tab')) return;
+  b.onclick=()=>{
+    if(b.dataset.tab) switchTab(b.dataset.tab);
+    if(b.dataset.toast) showToast(b.dataset.toast);
+  };
+});
+
+// ---------- Stats ----------
+function updateStats(){
+  const companies = loadData(STORAGE_KEYS.companies);
+  const users = loadData(STORAGE_KEYS.users);
+  const orders = loadData(STORAGE_KEYS.orders);
+  const elC = document.getElementById('statCompanies');
+  const elU = document.getElementById('statUsers');
+  const elO = document.getElementById('statOrders');
+  if(elC) elC.textContent = companies.length.toLocaleString('ru-RU');
+  if(elU) elU.textContent = users.length.toLocaleString('ru-RU');
+  if(elO) elO.textContent = orders.length.toLocaleString('ru-RU');
+}
+
+// ---------- Рендер заявок из localStorage ----------
+function renderOrders(sortBy, filterStatus) {
+  const tbody = document.getElementById('ordersTable');
+  if(!tbody) return;
+  let orders = loadData(STORAGE_KEYS.orders);
+  if(filterStatus && filterStatus !== 'all') {
+    orders = orders.filter(o => o.status === filterStatus);
+  }
+  if(sortBy === 'date') orders.sort((a,b) => new Date(b.created) - new Date(a.created));
+  else if(sortBy === 'status') orders.sort((a,b) => (a.status||'').localeCompare(b.status||''));
+  else if(sortBy === 'service') orders.sort((a,b) => (a.service||'').localeCompare(b.service||''));
+  
+  if(orders.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px;">Заявок пока нет. Оформите заказ на главной странице.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td>#${escapeHtml(o.id)}</td>
+      <td>${escapeHtml(o.service)}</td>
+      <td>${escapeHtml(o.name)}</td>
+      <td>${escapeHtml(o.phone)}</td>
+      <td>${escapeHtml(o.email)}</td>
+      <td>${escapeHtml(o.budget)}</td>
+      <td><span class="badge ${o.status==='Новая'?'b-new':'b-ok'}">${escapeHtml(o.status)}</span></td>
+      <td>${o.created ? new Date(o.created).toLocaleDateString('ru-RU') : '—'}</td>
+      <td>
+        <select onchange="updateOrderStatus(${o.id}, this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;">
+          <option value="Новая" ${o.status==='Новая'?'selected':''}>Новая</option>
+          <option value="В работе" ${o.status==='В работе'?'selected':''}>В работе</option>
+          <option value="Завершена" ${o.status==='Завершена'?'selected':''}>Завершена</option>
+          <option value="Отклонена" ${o.status==='Отклонена'?'selected':''}>Отклонена</option>
+        </select>
+        <button class="btn sm" onclick="deleteOrder(${o.id})" style="background:rgba(239,68,68,.15);color:#f87171;margin-top:6px;width:100%;font-size:.75rem;">Удалить</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function deleteOrder(orderId) {
+  if(!confirm('Удалить заявку #' + orderId + '?')) return;
+  const orders = loadData(STORAGE_KEYS.orders);
+  const filtered = orders.filter(o => o.id !== orderId);
+  saveData(STORAGE_KEYS.orders, filtered);
+  renderOrders(document.getElementById('orderSort')?.value || 'date', document.getElementById('orderFilter')?.value || 'all');
+  showToast('Заявка #' + orderId + ' удалена');
+  updateStats();
+}
+
+function updateOrderStatus(orderId, newStatus) {
+  const orders = loadData(STORAGE_KEYS.orders);
+  const idx = orders.findIndex(o => o.id === orderId);
+  if(idx !== -1) {
+    orders[idx].status = newStatus;
+    saveData(STORAGE_KEYS.orders, orders);
+    renderOrders();
+    showToast('Статус заявки #' + orderId + ' изменён: ' + newStatus);
+    updateStats();
+  }
+}
+
+function refreshOrders() {
+  renderOrders(document.getElementById('orderSort')?.value || 'date', document.getElementById('orderFilter')?.value || 'all');
+  showToast('Список обновлён');
+}
+
+// ---------- Рендер компаний из localStorage ----------
+function renderCompanies() {
+  const tbody = document.getElementById('companiesTable');
+  if(!tbody) return;
+  const companies = loadData(STORAGE_KEYS.companies);
+  if(companies.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">Компаний пока нет. Добавьте новую.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = companies.map(c => `
+    <tr>
+      <td>${escapeHtml(c.name)}</td>
+      <td>${escapeHtml(c.inn)}</td>
+      <td>${escapeHtml(c.tariff)}</td>
+      <td>${escapeHtml(c.users)}</td>
+      <td>${escapeHtml(c.payment)}</td>
+      <td><span class="badge ${c.status==='Активно'?'b-ok':'b-new'}">${escapeHtml(c.status)}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ---------- Рендер пользователей из localStorage ----------
+function renderUsers() {
+  const tbody = document.getElementById('usersTable');
+  if(!tbody) return;
+  const users = loadData(STORAGE_KEYS.users);
+  if(users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">Пользователей пока нет. Добавьте нового.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>${escapeHtml(u.name)}</td>
+      <td>${escapeHtml(u.email)}</td>
+      <td><span class="badge ${u.role==='Админ'?'b-ok':'b-new'}">${escapeHtml(u.role)}</span></td>
+      <td>${escapeHtml(u.company)}</td>
+      <td><span class="badge ${u.status==='Активен'?'b-ok':'b-new'}">${escapeHtml(u.status)}</span></td>
+      <td>${escapeHtml(u.lastLogin)}</td>
+    </tr>
+  `).join('');
+}
+
+// ---------- Рендер услуг ----------
+function renderServices() {
+  const tbody = document.getElementById('servicesTable');
+  if(!tbody) return;
+  const services = loadData(STORAGE_KEYS.services);
+  if(services.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:30px;">Услуг пока нет. Добавьте новую.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = services.map((s, i) => `
+    <tr>
+      <td>${escapeHtml(s.name)}</td>
+      <td>${escapeHtml(s.category)}</td>
+      <td>${escapeHtml(s.price)}</td>
+      <td><span class="badge ${s.active==='Да'?'b-ok':'b-new'}">${escapeHtml(s.active)}</span></td>
+      <td>
+        <button class="btn sm" onclick="editService(${i})">Редактировать</button>
+        <button class="btn sm" onclick="deleteService(${i})" style="background:rgba(239,68,68,.15);color:#f87171;">Удалить</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function editService(idx) {
+  const services = loadData(STORAGE_KEYS.services);
+  const s = services[idx];
+  if(!s) return;
+  createModalForm('Редактировать услугу', [
+    {name:'name', label:'Название услуги', placeholder:s.name, value:s.name},
+    {name:'category', label:'Категория', type:'select', options:['Сайты','Telegram-боты','Автоматизация','Дизайн','Дополнительно','Пакеты'], value:s.category},
+    {name:'price', label:'Цена', placeholder:s.price, value:s.price},
+    {name:'active', label:'Активна', type:'select', options:['Да','Нет'], value:s.active}
+  ], (data) => {
+    services[idx] = data;
+    saveData(STORAGE_KEYS.services, services);
+    renderServices();
+    showToast('Услуга обновлена: ' + data.name);
+  });
+}
+
+function deleteService(idx) {
+  if(!confirm('Удалить эту услугу?')) return;
+  const services = loadData(STORAGE_KEYS.services);
+  services.splice(idx, 1);
+  saveData(STORAGE_KEYS.services, services);
+  renderServices();
+  showToast('Услуга удалена');
+}
+
+// ---------- Рендер FAQ ----------
+function renderFaq() {
+  const tbody = document.getElementById('faqTable');
+  if(!tbody) return;
+  const faq = loadData(STORAGE_KEYS.faq);
+  if(faq.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:30px;">Вопросов пока нет. Добавьте новый.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = faq.map((f, i) => `
+    <tr>
+      <td>${escapeHtml(f.question)}</td>
+      <td>${escapeHtml(f.answer)}</td>
+      <td><span class="badge ${f.active==='Да'?'b-ok':'b-new'}">${escapeHtml(f.active)}</span></td>
+      <td>
+        <button class="btn sm" onclick="editFaq(${i})">Редактировать</button>
+        <button class="btn sm" onclick="deleteFaq(${i})" style="background:rgba(239,68,68,.15);color:#f87171;">Удалить</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function editFaq(idx) {
+  const faq = loadData(STORAGE_KEYS.faq);
+  const f = faq[idx];
+  if(!f) return;
+  createModalForm('Редактировать вопрос FAQ', [
+    {name:'question', label:'Вопрос', placeholder:f.question, value:f.question},
+    {name:'answer', label:'Ответ', placeholder:f.answer, value:f.answer},
+    {name:'active', label:'Активно', type:'select', options:['Да','Нет'], value:f.active}
+  ], (data) => {
+    faq[idx] = data;
+    saveData(STORAGE_KEYS.faq, faq);
+    renderFaq();
+    showToast('Вопрос обновлён');
+  });
+}
+
+function deleteFaq(idx) {
+  if(!confirm('Удалить этот вопрос?')) return;
+  const faq = loadData(STORAGE_KEYS.faq);
+  faq.splice(idx, 1);
+  saveData(STORAGE_KEYS.faq, faq);
+  renderFaq();
+  showToast('Вопрос удалён');
+}
+
+// ---------- Рендер отзывов ----------
+function renderReviews() {
+  const tbody = document.getElementById('reviewsTable');
+  if(!tbody) return;
+  const reviews = loadData(STORAGE_KEYS.reviews);
+  if(reviews.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:30px;">Отзывов пока нет. Добавьте новый.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = reviews.map((r, i) => `
+    <tr>
+      <td>${escapeHtml(r.client)}</td>
+      <td>${escapeHtml(r.text)}</td>
+      <td>${escapeHtml(r.rating)}</td>
+      <td><span class="badge ${r.published==='Да'?'b-ok':'b-new'}">${escapeHtml(r.published)}</span></td>
+      <td>
+        <button class="btn sm" onclick="editReview(${i})">Редактировать</button>
+        <button class="btn sm" onclick="deleteReview(${i})" style="background:rgba(239,68,68,.15);color:#f87171;">Удалить</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function editReview(idx) {
+  const reviews = loadData(STORAGE_KEYS.reviews);
+  const r = reviews[idx];
+  if(!r) return;
+  createModalForm('Редактировать отзыв', [
+    {name:'client', label:'Клиент', placeholder:r.client, value:r.client},
+    {name:'text', label:'Отзыв', placeholder:r.text, value:r.text},
+    {name:'rating', label:'Рейтинг', type:'select', options:['★★★★★','★★★★☆','★★★☆☆'], value:r.rating},
+    {name:'published', label:'Опубликован', type:'select', options:['Да','На модерации'], value:r.published}
+  ], (data) => {
+    reviews[idx] = data;
+    saveData(STORAGE_KEYS.reviews, reviews);
+    renderReviews();
+    showToast('Отзыв обновлён');
+  });
+}
+
+function deleteReview(idx) {
+  if(!confirm('Удалить этот отзыв?')) return;
+  const reviews = loadData(STORAGE_KEYS.reviews);
+  reviews.splice(idx, 1);
+  saveData(STORAGE_KEYS.reviews, reviews);
+  renderReviews();
+  showToast('Отзыв удалён');
+}
+
+// ---------- Модальная форма добавления/редактирования ----------
+function createModalForm(title, fields, onSave, initialData) {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);';
+  const modal = document.createElement('div');
+  modal.style.cssText = 'background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;width:90%;max-width:500px;max-height:80vh;overflow-y:auto;';
+  modal.innerHTML = `<h3 style="margin-bottom:20px;">${title}</h3>`;
+  fields.forEach(f => {
+    const div = document.createElement('div');
+    div.style.marginBottom = '14px';
+    const label = document.createElement('label');
+    label.textContent = f.label;
+    label.style.cssText = 'font-size:.85rem;color:var(--muted);margin-bottom:6px;display:block;font-weight:600;';
+    div.appendChild(label);
+    if(f.type === 'select') {
+      const sel = document.createElement('select');
+      sel.style.cssText = 'width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.9rem;';
+      f.options.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; if(f.value && o === f.value) opt.selected = true; if(initialData && initialData[f.name] === o) opt.selected = true; sel.appendChild(opt); });
+      sel.dataset.field = f.name;
+      div.appendChild(sel);
+    } else {
+      const inp = document.createElement('input');
+      inp.type = f.type || 'text';
+      inp.placeholder = f.placeholder || '';
+      inp.value = (f.value !== undefined ? f.value : (initialData && initialData[f.name] !== undefined ? initialData[f.name] : ''));
+      inp.style.cssText = 'width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.9rem;';
+      inp.dataset.field = f.name;
+      div.appendChild(inp);
+    }
+    modal.appendChild(div);
+  });
+  const btns = document.createElement('div');
+  btns.style.cssText = 'display:flex;gap:10px;margin-top:20px;';
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'btn premium';
+  saveBtn.textContent = 'Сохранить';
+  saveBtn.onclick = () => {
+    const data = {};
+    modal.querySelectorAll('[data-field]').forEach(el => { data[el.dataset.field] = el.value; });
+    onSave(data);
+    document.body.removeChild(overlay);
+  };
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn ghost';
+  cancelBtn.textContent = 'Отмена';
+  cancelBtn.onclick = () => document.body.removeChild(overlay);
+  btns.appendChild(saveBtn);
+  btns.appendChild(cancelBtn);
+  modal.appendChild(btns);
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+}
+
+// ---------- Функции добавления ----------
+function addCompany() {
+  createModalForm('Добавить компанию', [
+    {name:'name', label:'Название компании', placeholder:'ООО «Новая компания»'},
+    {name:'inn', label:'ИНН', placeholder:'7712345678'},
+    {name:'tariff', label:'Тариф', type:'select', options:['Free','Business','Professional','Enterprise']},
+    {name:'users', label:'Кол-во пользователей', type:'number', placeholder:'5'},
+    {name:'payment', label:'Оплата', type:'select', options:['Оплачено','Бесплатно','Ожидает оплаты']},
+    {name:'status', label:'Статус', type:'select', options:['Активно','На пробе','Заблокировано']}
+  ], (data) => {
+    const companies = loadData(STORAGE_KEYS.companies);
+    companies.push(data);
+    saveData(STORAGE_KEYS.companies, companies);
+    renderCompanies();
+    updateStats();
+    showToast('Компания добавлена: ' + data.name);
+  });
+}
+
+function addUser() {
+  createModalForm('Добавить пользователя', [
+    {name:'name', label:'Имя', placeholder:'Иван Иванов'},
+    {name:'email', label:'Email', type:'email', placeholder:'ivan@example.com'},
+    {name:'role', label:'Роль', type:'select', options:['Админ','Менеджер','Пользователь']},
+    {name:'company', label:'Компания', placeholder:'ООО «Ромашка»'},
+    {name:'status', label:'Статус', type:'select', options:['Активен','Заблокирован']},
+    {name:'lastLogin', label:'Последний вход', placeholder:new Date().toLocaleDateString('ru-RU')}
+  ], (data) => {
+    const users = loadData(STORAGE_KEYS.users);
+    users.push(data);
+    saveData(STORAGE_KEYS.users, users);
+    renderUsers();
+    updateStats();
+    showToast('Пользователь добавлен: ' + data.name);
+  });
+}
+
+function addService() {
+  createModalForm('Добавить услугу', [
+    {name:'name', label:'Название услуги', placeholder:'Лендинг — сайт одной страницы'},
+    {name:'category', label:'Категория', type:'select', options:['Сайты','Telegram-боты','Автоматизация','Дизайн','Дополнительно','Пакеты']},
+    {name:'price', label:'Цена', placeholder:'от 15 000 ₽'},
+    {name:'active', label:'Активна', type:'select', options:['Да','Нет']}
+  ], (data) => {
+    const services = loadData(STORAGE_KEYS.services);
+    services.push(data);
+    saveData(STORAGE_KEYS.services, services);
+    renderServices();
+    showToast('Услуга добавлена: ' + data.name);
+  });
+}
+
+function addFaq() {
+  createModalForm('Добавить вопрос FAQ', [
+    {name:'question', label:'Вопрос', placeholder:'Сколько стоит разработка сайта?'},
+    {name:'answer', label:'Ответ', placeholder:'Лендинг от 15 000 ₽...'},
+    {name:'active', label:'Активно', type:'select', options:['Да','Нет']}
+  ], (data) => {
+    const faq = loadData(STORAGE_KEYS.faq);
+    faq.push(data);
+    saveData(STORAGE_KEYS.faq, faq);
+    renderFaq();
+    showToast('Вопрос добавлен');
+  });
+}
+
+function addReview() {
+  createModalForm('Добавить отзыв', [
+    {name:'client', label:'Клиент', placeholder:'ООО «Компания»'},
+    {name:'text', label:'Отзыв', placeholder:'Отличная работа!'},
+    {name:'rating', label:'Рейтинг', type:'select', options:['★★★★★','★★★★☆','★★★☆☆']},
+    {name:'published', label:'Опубликован', type:'select', options:['Да','На модерации']}
+  ], (data) => {
+    const reviews = loadData(STORAGE_KEYS.reviews);
+    reviews.push(data);
+    saveData(STORAGE_KEYS.reviews, reviews);
+    renderReviews();
+    showToast('Отзыв добавлен');
+  });
+}
+
+function addTariff() {
+  createModalForm('Создать тариф', [
+    {name:'name', label:'Название тарифа', placeholder:'Enterprise'},
+    {name:'price', label:'Цена', placeholder:'По запросу'},
+    {name:'users', label:'Пользователей', placeholder:'Неограниченно'},
+    {name:'clients', label:'Клиентов', placeholder:'Неограниченно'},
+    {name:'modules', label:'Модули', placeholder:'Все + AI'},
+    {name:'status', label:'Статус', type:'select', options:['Активен','По запросу','Отключён']}
+  ], (data) => {
+    const tariffs = loadData(STORAGE_KEYS.tariffs);
+    tariffs.push(data);
+    saveData(STORAGE_KEYS.tariffs, tariffs);
+    renderTariffs();
+    updateStats();
+    showToast('Тариф создан: ' + data.name);
+  });
+}
+
+// ---------- Рендер тарифов ----------
+function renderTariffs() {
+  const tbody = document.getElementById('tariffsTable');
+  if(!tbody) return;
+  const tariffs = loadData(STORAGE_KEYS.tariffs);
+  if(tariffs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:30px;">Тарифов пока нет. Создайте новый.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = tariffs.map(t => `
+    <tr>
+      <td>${escapeHtml(t.name)}</td>
+      <td>${escapeHtml(t.price)}</td>
+      <td>${escapeHtml(t.users)}</td>
+      <td>${escapeHtml(t.clients)}</td>
+      <td>${escapeHtml(t.modules)}</td>
+      <td><span class="badge ${t.status==='Активен'?'b-ok':'b-new'}">${escapeHtml(t.status)}</span></td>
+      <td><button class="btn sm" onclick="deleteTariff('${escapeHtml(t.name)}')">Удалить</button></td>
+    </tr>
+  `).join('');
+}
+
+function deleteTariff(name) {
+  if(!confirm('Удалить тариф "' + name + '"?')) return;
+  const tariffs = loadData(STORAGE_KEYS.tariffs);
+  const filtered = tariffs.filter(t => t.name !== name);
+  saveData(STORAGE_KEYS.tariffs, filtered);
+  renderTariffs();
+  showToast('Тариф удалён');
+}
+
+// ---------- Инициализация ----------
+document.addEventListener('DOMContentLoaded', () => {
+  renderOrders();
+  renderCompanies();
+  renderUsers();
+  renderServices();
+  renderFaq();
+  renderReviews();
+  updateStats();
+
+  document.getElementById('orderSort')?.addEventListener('change', (e) => renderOrders(e.target.value, document.getElementById('orderFilter').value));
+  document.getElementById('orderFilter')?.addEventListener('change', (e) => renderOrders(document.getElementById('orderSort').value, e.target.value));
+  document.getElementById('refreshOrders')?.addEventListener('click', () => { refreshOrders(); });
+});
+
+// ---------- Монстрик виджет ----------
+(function(){
+  const btn=document.getElementById('monsterBtn');
+  const panel=document.getElementById('monsterPanel');
+  if(!btn||!panel) return;
+  const happyKey='po_monster_happy';
+  const energyKey='po_monster_energy';
+  let happy=parseInt(localStorage.getItem(happyKey))||80;
+  let energy=parseInt(localStorage.getItem(energyKey))||60;
+  let open=false;
+  function update(){
+    const h=document.getElementById('monsterHappy');
+    const e=document.getElementById('monsterEnergy');
+    const m=document.getElementById('monsterMsg');
+    if(h) h.textContent=happy;
+    if(e) e.textContent=energy;
+    localStorage.setItem(happyKey,happy);
+    localStorage.setItem(energyKey,energy);
+    if(m){
+      m.textContent=happy>70&&energy>50?'Монстрик доволен! 😊' : happy<30?'Монстрик грустит... 😢' : 'Всё в порядке.';
+    }
+  }
+  btn.onclick=()=>{
+    open=!open;
+    panel.classList.toggle('show',open);
+    if(open) update();
+  };
+  window.monsterFeed=function(){
+    happy=Math.min(100,happy+15);
+    energy=Math.max(0,energy-5);
+    update();
+    toast('Монстрик поел! 🍎');
+  };
+  window.monsterPlay=function(){
+    happy=Math.min(100,happy+10);
+    energy=Math.max(0,energy-10);
+    update();
+    toast('Монстрик поиграл! 🎾');
+  };
+  update();
+  document.addEventListener('click',(ev)=>{
+    if(open&&!btn.contains(ev.target)&&!panel.contains(ev.target)){
+      open=false;
+      panel.classList.remove('show');
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoRtfoliooo — Весь ваш бизнес в одной системе</title>
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-secondary:#11111a;
+  --card:#12121c;
+  --card-elevated:#161624;
+  --text:#f8fafc;
+  --text-secondary:#cbd5e1;
+  --muted:#94a3b8;
+  --border:#242836;
+  --border-hover:#475569;
+  --primary:#8b5cf6;
+  --primary-2:#22d3ee;
+  --primary-glow:rgba(139,92,246,0.45);
+  --nude:#e8dccf;
+  --nude-2:#d8c3b5;
+  --radius:28px;
+  --radius-sm:14px;
+  --shadow:0 30px 60px -15px rgba(0,0,0,0.5);
+  --shadow-lg:0 50px 100px -20px rgba(0,0,0,0.6);
+  --transition:0.5s cubic-bezier(0.4,0,0.2,1);
+  --transition-fast:0.18s cubic-bezier(0.4,0,0.2,1);
+  --font-sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#fafafa;
+  --bg-secondary:#f4f5f7;
+  --card:#ffffff;
+  --card-elevated:#f8fafc;
+  --text:#0f172a;
+  --text-secondary:#334155;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+  --shadow:0 20px 40px -10px rgba(0,0,0,0.06);
+  --shadow-lg:0 30px 60px -15px rgba(0,0,0,0.08);
+  --nude:#f5efe8;
+  --nude-2:#e8ddd4;
+}
+[data-theme="light"] .hero h1{background:linear-gradient(135deg,#0f172a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="light"] .section-head h2{background:linear-gradient(135deg,#0f172a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+
+/* --- Accent swatches (нюдовые включены) --- */
+.acc-bar{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:100;}
+.acc-bar .acc-label{font-size:0.72rem;color:var(--muted);background:var(--card);padding:7px 12px;border-radius:10px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.acc-swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.acc-swatch:hover{transform:scale(1.25);box-shadow:0 0 0 4px rgba(255,255,255,0.3);}
+
+/* --- Buttons --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;cursor:pointer;border:none;transition:all var(--transition);position:relative;overflow:hidden;outline:none;}
+.btn:active{transform:scale(0.96);}
+.btn.premium{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);}
+.btn.premium:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
+.btn.premium:active{transform:scale(0.98);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary);box-shadow:0 0 25px rgba(139,92,246,0.15);}
+.btn.full{width:100%;}
+.btn.big{padding:20px 36px;font-size:1.1rem;}
+.btn.sm{padding:10px 18px;font-size:0.9rem;}
+.btn.outline{border:1px solid var(--border);background:transparent;color:var(--text);}
+.btn.outline:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Кнопка "Подробнее" — выделенная, как основная */
+.btn-detail{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 24px;border-radius:12px;font-weight:700;font-size:0.9rem;cursor:pointer;border:none;transition:all var(--transition-fast);background:var(--card);color:var(--text);border:1px solid var(--border);margin-top:auto;}
+.btn-detail:hover{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,0.1);transform:translateY(-2px);}
+.btn-detail:active{transform:scale(0.97);}
+
+/* Cards grid */
+.text-gradient{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* --- Navbar --- */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;cursor:pointer;}
+.navbar:hover{background:rgba(10,10,15,0.85);}
+[data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.logo span{color:var(--text);}
+.nav-links{position:fixed;inset:60px 0 0 0;background:rgba(10,10,15,0.92);backdrop-filter:blur(24px);flex-direction:column;padding:40px 24px;gap:100px;transform:translateX(-100%);transition:transform .4s cubic-bezier(0.4,0,0.2,1);border-bottom:1px solid var(--border);box-shadow:var(--shadow);z-index:99;}
+[data-theme="light"] .nav-links{background:rgba(250,250,250,0.92);}
+.nav-links.open{transform:translateX(0);}
+.nav-links a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;transition:all var(--transition);text-align:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);border:none;}
+.nav-links a:hover{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;transform:translateY(-2px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
+.nav-links a:active{transform:scale(0.98);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);box-shadow:0 6px 18px rgba(0,0,0,0.18);pointer-events:auto;}
+.theme-toggle:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px);}
+.menu-toggle{display:flex;background:none;border:none;color:var(--text);font-size:1.35rem;cursor:pointer;pointer-events:auto;}
+
+/* --- Hero --- */
+.hero{padding:60px 0 70px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 60% at 30% 20%,rgba(139,92,246,0.25),transparent 55%),radial-gradient(50% 50% at 110% 110%,rgba(34,211,238,0.2),transparent 50%);z-index:0;pointer-events:none;animation:heroGlow 8s ease-in-out infinite;}
+@keyframes heroGlow{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.85;transform:scale(1.08);}}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);color:var(--primary);font-size:0.85rem;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:28px;box-shadow:0 0 20px rgba(139,92,246,0.15);transition:all .3s;}
+.hero-badge:hover{background:rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.5);transform:scale(1.05);box-shadow:0 0 30px rgba(139,92,246,0.25);}
+.hero h1{font-size:3rem;line-height:1.05;margin-bottom:24px;letter-spacing:-1.5px;font-weight:900;background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero h1 .grad{display:inline;}
+.hero p{color:var(--mixed-primary,var(--muted));font-size:1.15rem;max-width:560px;margin-bottom:30px;line-height:1.8;}
+.hero-actions{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap;}
+.hero-links{display:flex;gap:24px;font-size:0.9rem;color:var(--mixed-secondary,var(--muted));}
+.hero-links a:hover{color:var(--text);text-decoration:underline;}
+.hero-visual{display:flex;justify-content:center;position:relative;}
+.hero-visual .floating{animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border:1px solid var(--border);border-radius:36px;padding:48px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:left;position:relative;overflow:hidden;backdrop-filter:blur(24px);}
+[data-theme="light"] .glass{background:linear-gradient(180deg,rgba(0,0,0,0.03),rgba(0,0,0,0.01));}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none;}
+.stat{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;transition:all var(--transition);border:1px solid transparent;background:rgba(255,255,255,0.03);}
+.stat:hover{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.4);transform:translateY(-4px);box-shadow:0 24px 48px rgba(139,92,246,0.15);}
+.stat b{font-size:2.6rem;font-weight:900;color:var(--text);letter-spacing:-1px;}
+.stat span{font-size:0.95rem;color:var(--mixed-primary,var(--muted));}
+
+/* --- Sections --- */
+.section{padding:56px 0;}
+.section.alt{background:var(--bg-secondary);}
+.section-head{text-align:center;max-width:760px;margin:0 auto 44px;}
+.section-head h2{font-size:2.2rem;margin-bottom:12px;letter-spacing:-0.8px;font-weight:900;background:linear-gradient(135deg,#fff,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section-head p{color:var(--mixed-primary,var(--muted));font-size:1.05rem;}
+
+/* Section filter tabs */
+.section-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-16px 0 36px;}
+.stab{padding:10px 22px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.9rem;font-weight:700;cursor:pointer;transition:all var(--transition-fast);}
+.stab:hover{border-color:var(--primary);color:var(--primary);}
+.stab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));border-color:transparent;color:#fff;box-shadow:0 10px 24px var(--primary-glow);}
+.is-hidden{display:none!important;}
+.hidden-by-profile{display:none!important;}
+
+/* Admin-style tabs for sections */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:28px;padding-bottom:8px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{white-space:nowrap;padding:10px 20px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--mixed-primary,var(--muted));font-size:0.88rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.tab:hover{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,0.05);}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));border-color:transparent;color:#fff;box-shadow:0 10px 24px var(--primary-glow);}
+.tabpanel{display:none!important;}
+.tabpanel.active{display:block!important;}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px 20px;transition:all var(--transition);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:14px;pointer-events:auto;}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;}
+.card::after{content:'→';position:absolute;top:16px;right:16px;font-size:1.2rem;color:var(--muted);opacity:0;transition:all .3s;}
+.card:hover{border-color:transparent;transform:translateY(-10px) scale(1.02);box-shadow:var(--shadow-lg);}
+.card:hover::before{opacity:1;}
+.card:hover::after{opacity:1;transform:translateX(4px);}
+.card .ico{font-size:2.4rem;margin-bottom:6px;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.3));transition:transform .3s;}
+.card:hover .ico{transform:scale(1.15) rotate(-3deg);}
+.card h3{font-size:1.35rem;margin-bottom:6px;letter-spacing:-0.3px;}
+.card p{color:var(--muted);font-size:0.95rem;line-height:1.7;}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;}
+.title-row .ico{font-size:1.7rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));margin:0;flex-shrink:0;}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:30px 24px;display:flex;flex-direction:column;position:relative;transition:all var(--transition);cursor:pointer;overflow:hidden;gap:18px;}
+.plan::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;}
+.plan:hover{border-color:transparent;transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg);}
+.plan:hover::before{opacity:1;}
+.plan.popular{border-color:var(--primary);background:linear-gradient(180deg,rgba(139,92,246,0.08),var(--card));z-index:2;}
+.plan.popular::before{opacity:1;}
+.popular .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:6px 20px;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:0.75rem;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;box-shadow:0 8px 20px var(--primary-glow);}
+.plan h3{font-size:1.8rem;margin-bottom:6px;}
+.price{font-size:3.2rem;font-weight:900;margin-bottom:4px;letter-spacing:-1px;}
+.price s{font-size:1rem;font-weight:500;color:var(--muted);margin-left:6px;}
+.plan p{color:var(--muted);font-size:0.95rem;margin-bottom:26px;}
+.features{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;color:var(--muted);font-size:0.95rem;flex:1;}
+.features li{display:flex;align-items:center;gap:10px;position:relative;padding-left:6px;}
+.features li::before{content:'✓';color:var(--primary);font-weight:900;}
+
+/* --- Price list / тарифы --- */
+.price-list{display:grid;gap:30px;}
+.price-cat{margin-bottom:6px;}
+.cat-title{font-size:1.25rem;font-weight:900;margin-bottom:16px;color:var(--text);letter-spacing:-0.3px;}
+.cat-title .ico{margin-right:8px;font-size:1.2rem;}
+.price-item{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,0.02);border:1px solid var(--border);transition:all var(--transition-fast);}
+.price-item:hover{border-color:var(--primary);background:rgba(139,92,246,0.05);transform:translateX(6px);}
+.price-item:last-child{border-bottom:none;}
+.price-item .name{color:var(--text);font-weight:700;font-size:0.98rem;}
+.price-item .desc{color:var(--mixed-primary,var(--muted));font-size:0.88rem;line-height:1.5;max-width:340px;}
+.price-item .cost{font-weight:800;color:var(--primary-2);font-size:1.05rem;white-space:nowrap;}
+.price-table{width:100%;border-collapse:collapse;}
+.price-table td{padding:12px 8px;border-bottom:1px solid var(--border);font-size:0.95rem;vertical-align:top;}
+.price-table td.svc{color:var(--text);font-weight:600;white-space:nowrap;}
+.price-table td.cost{color:var(--primary-2);text-align:right;white-space:nowrap;}
+.package-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.package{background:var(--card);border:2px solid var(--border);border-radius:24px;padding:28px 24px;text-align:center;transition:all var(--transition);position:relative;overflow:hidden;}
+.package::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;}
+.package:hover{border-color:transparent;transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg);}
+.package:hover::before{opacity:1;}
+.package .pkg-name{font-size:1.3rem;font-weight:900;color:var(--text);margin-bottom:8px;letter-spacing:-0.5px;}
+.package .pkg-comp{color:var(--mixed-primary,var(--muted));font-size:0.9rem;line-height:1.5;margin-bottom:16px;}
+.package .pkg-price{font-size:1.8rem;font-weight:900;color:var(--primary);margin-bottom:0;white-space:nowrap;}
+.note{color:var(--mixed-primary,var(--muted));font-size:0.88rem;line-height:1.7;border-top:1px solid var(--border);padding-top:20px;max-width:860px;margin:30px auto 0;text-align:center;}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;}
+.faq-item{border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:14px;transition:all var(--transition-fast);background:rgba(255,255,255,0.02);}
+.faq-item:hover{border-color:var(--primary);box-shadow:0 0 30px rgba(139,92,246,0.1);background:rgba(139,92,246,0.03);}
+.faq-q{padding:20px 26px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:1.05rem;background:transparent;transition:background .2s;}
+.faq-q:hover{background:rgba(255,255,255,0.03);}
+[data-theme="light"] .faq-q:hover{background:#f1f5f9;}
+.q-icon{font-size:1.2rem;color:var(--primary);transition:transform .3s;}
+.faq-a{padding:0 26px 20px;color:var(--mixed-primary,var(--muted));font-size:0.98rem;display:none;border-top:1px solid var(--border);animation:faqIn .4s ease;}
+.faq-a.show{display:block;}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Contacts */
+.contacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:44px;}
+.contact{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px 24px;display:flex;gap:16px;align-items:flex-start;transition:all var(--transition);position:relative;overflow:hidden;}
+.contact:hover{border-color:var(--primary);transform:translateY(-6px);box-shadow:0 24px 48px rgba(139,92,246,0.12);background:rgba(139,92,246,0.03);}
+.contact .ico{font-size:2.2rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));}
+.contact .l{font-size:0.8rem;color:var(--mixed-primary,var(--muted));text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-weight:700;}
+.contact .v{font-size:1rem;color:var(--text);word-break:break-word;}
+
+/* --- Footer (компактный, три столбца) --- */
+footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.foot .brand .logo{display:inline-block;margin-bottom:8px;font-size:1.3rem;cursor:pointer;}
+.foot p{color:var(--mixed-primary,var(--muted));font-size:0.8rem;max-width:200px;line-height:1.6;}
+.foot .t{font-weight:900;margin-bottom:10px;color:var(--text);font-size:0.8rem;letter-spacing:0.3px;text-transform:uppercase;}
+.foot a{display:block;color:var(--mixed-primary,var(--muted));font-size:0.8rem;margin-bottom:6px;transition:all .2s;}
+.foot a:hover{color:var(--primary);transform:translateX(4px);}
+.foot-bottom{margin-top:20px;padding-top:12px;border-top:1px solid var(--border);color:var(--mixed-primary,var(--muted));font-size:0.7rem;text-align:center;}
+
+/* --- Popup overlay & modal --- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:100;display:none;opacity:0;transition:opacity .4s;}
+.overlay.open{display:block;opacity:1;}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);z-index:101;width:90%;max-width:600px;background:var(--card);border:1px solid var(--border);border-radius:32px;padding:40px 32px;display:none;opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shadow-lg);}
+.modal.open{display:block;opacity:1;transform:translate(-50%,-50%) scale(1);}
+.modal .x{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--mixed-primary,var(--muted));font-size:1.8rem;cursor:pointer;line-height:1;}
+.modal .x:hover{color:var(--text);}
+.modal h2{font-size:2rem;margin-bottom:12px;}
+.modal p{color:var(--mixed-primary,var(--muted));margin-bottom:24px;font-size:1rem;line-height:1.7;}
+.modal .detail-grid{display:grid;gap:12px;}
+.modal .detail-row{display:flex;gap:14px;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;}
+.modal .detail-row .k{font-size:0.85rem;color:var(--mixed-primary,var(--muted));min-width:160px;}
+.modal .detail-row .v{font-size:0.95rem;color:var(--text);font-weight:600;}
+.modal-actions{display:flex;flex-direction:column;gap:12px;}
+
+/* Взрослый / Детский выбор */
+.choice-btn{display:flex;align-items:center;justify-content:center;gap:16px;padding:30px;border-radius:24px;border:none;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all var(--transition-fast);text-align:left;width:100%;box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.choice-btn.adult{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 18px 36px var(--primary-glow);}
+.choice-btn.adult:hover{transform:translateY(-4px);filter:brightness(1.1);box-shadow:0 28px 50px rgba(139,92,246,0.6);}
+.choice-btn.child{background:linear-gradient(180deg,var(--card),var(--card-elevated));border:2px solid var(--border);color:var(--text);}
+.choice-btn.child:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-4px);box-shadow:0 24px 48px rgba(139,92,246,0.15);}
+.choice-btn .emoji{font-size:2.2rem;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.4));}
+.choice-btn .label{font-size:1.2rem;}
+.choice-btn .sub{font-size:0.9rem;color:rgba(255,255,255,0.85);margin-top:4px;display:block;}
+.choice-btn.child .sub{color:var(--muted);}
+
+.interactivePulse{box-shadow:0 0 30px rgba(139,92,246,0.5);animation:interactivePulse 2.5s infinite;}
+@keyframes interactivePulse{0%,100%{box-shadow:0 0 30px rgba(139,92,246,0.5);}50%{box-shadow:0 0 50px rgba(139,92,246,0.8);}}
+
+/* Toast */
+.toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .hero-actions{justify-content:center;}
+  .hero-visual{justify-content:center;}
+  .hero h1{font-size:2.6rem;}
+  .glass{grid-template-columns:1fr;gap:24px;padding:30px;}
+  .nav-links{position:fixed;inset:64px 0 0 0;background:rgba(10,10,15,0.92);backdrop-filter:blur(24px);flex-direction:column;padding:40px 24px;gap:100px;transform:translateX(-100%);transition:transform .4s cubic-bezier(0.4,0,0.2,1);border-bottom:1px solid var(--border);box-shadow:var(--shadow);}
+  [data-theme="light"] .nav-links{background:#fff;}
+  .nav-links.open{transform:translateX(0);}
+  .menu-toggle{display:block;}
+  .foot{grid-template-columns:1fr 1fr;gap:36px;}
+  .modal{padding:32px 24px;width:92%;max-width:none;}
+  .stat b{font-size:2rem;}
+  .hero h1{font-size:2.6rem;}
+}
+
+/* --- Desktop nav: horizontal visible links --- */
+@media(min-width:901px){
+  .nav-links{
+    position:static;transform:none;flex-direction:row;background:none;border:none;box-shadow:none;
+    padding:0;gap:16px;inset:auto;height:auto;width:auto;backdrop-filter:none;z-index:auto;
+  }
+  .nav-links a{
+    background:none;color:var(--text);box-shadow:none;padding:8px 16px;font-size:0.9rem;font-weight:600;
+  }
+  .nav-links a:hover{
+    color:var(--primary);transform:none;box-shadow:none;filter:none;background:rgba(139,92,246,0.08);
+  }
+  .menu-toggle{display:none;}
+}
+
+/* --- Scroll progress, reveal, back to top --- */
+.progress-bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:300;box-shadow:0 0 14px var(--primary-glow);pointer-events:none;}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform;}
+.js .reveal.in{opacity:1;transform:none;}
+.to-top{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:18px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(24px);transition:all .35s;}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-4px);}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <a href="index.html" class="logo">Po<span>Rtfoliooo</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Возможности</a>
+      <a href="#industries">Отрасли</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="v2/admin.html">Админ панель</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Тема" style="pointer-events:auto;">🌙 Тема</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Меню" style="pointer-events:auto;">☰</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Новая версия платформы</div>
+      <h1>Весь ваш бизнес.<br><span class="grad">В одной системе.</span></h1>
+      <p>Управляйте компанией, автоматизируйте процессы, работайте с клиентами, финансами и данными. PoRtfoliooo подстраивается под ваш бизнес — от самозанятого до предприятия.</p>
+      <div class="hero-actions">
+        <a href="v2/app.html" class="btn premium big" onclick="location.href='v2/app.html'">Подобрать решение</a>
+        <button class="btn premium big interactivePulse" id="btnInteractive" onclick="openChoice(event)">
+  <span style="font-size:1.4rem;margin-right:8px;">🎮</span> Интерактив
+</button>
+        <a href="v2/app.html" class="btn ghost big" onclick="location.href='v2/app.html'">Возможности</a>
+      </div>
+      <div class="hero-links">
+        <a href="v2/auth.html">Войти</a>
+        <a href="v2/auth.html">Регистрация</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glass">
+        <div class="stat"><b>15+</b><span>модулей управления</span></div>
+        <div class="stat"><b>100%</b><span>изоляция данных компаний</span></div>
+        <div class="stat"><b>24/7</b><span>доступ из любой точки</span></div>
+        <div class="stat"><b>5</b><span>тарифных планов</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Возможности платформы</h2>
+      <p>От CRM и финансов до автоматизации и конструктора сайтов.</p>
+    </div>
+    <div class="tabs" id="featureTabs">
+      <button class="tab active" data-tab="all">Все модули</button>
+      <button class="tab" data-tab="management">Управление</button>
+      <button class="tab" data-tab="commerce">Торговля</button>
+      <button class="tab" data-tab="finance">Финансы</button>
+    </div>
+    <div class="tabpanel active" data-module="all">
+      <div class="grid">
+        <div class="card" data-module="crm" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📊</span><h3>CRM</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="catalog" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📦</span><h3>Каталоги</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="shop" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🛒</span><h3>Магазин</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="finance" data-cat="finance" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💳</span><h3>Финансы</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="warehouse" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏭</span><h3>Склад</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="projects" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📋</span><h3>Проекты</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="documents" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📄</span><h3>Документы</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="automation" data-cat="finance" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">⚡</span><h3>Автоматизация</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" data-module="management">
+      <div class="grid">
+        <div class="card" data-module="crm" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📊</span><h3>CRM</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="projects" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📋</span><h3>Проекты</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="documents" data-cat="management" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📄</span><h3>Документы</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" data-module="commerce">
+      <div class="grid">
+        <div class="card" data-module="catalog" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">📦</span><h3>Каталоги</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="shop" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🛒</span><h3>Магазин</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="warehouse" data-cat="commerce" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏭</span><h3>Склад</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" data-module="finance">
+      <div class="grid">
+        <div class="card" data-module="finance" data-cat="finance" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💳</span><h3>Финансы</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-module="automation" data-cat="finance" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">⚡</span><h3>Автоматизация</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="industries">
+  <div class="container">
+    <div class="section-head">
+      <h2>Возможности платформы</h2>
+      <p>Малый, средний и крупный бизнес — любая сфера.</p>
+    </div>
+    <div class="tabs" id="industryTabs">
+      <button class="tab active" data-tab="all">Все отрасли</button>
+      <button class="tab" data-tab="trade">Торговля и производство</button>
+      <button class="tab" data-tab="services">Услуги и IT</button>
+    </div>
+    <div class="tabpanel active" data-module="all">
+      <div class="grid">
+        <div class="card" data-industry="ecommerce" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🛍️</span><h3>Магазин</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="production" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏭</span><h3>Производство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="agency" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏢</span><h3>Агентство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="services" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💇</span><h3>Услуги</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="it" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💻</span><h3>IT-компания</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="construction" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏗️</span><h3>Строительство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" data-module="trade">
+      <div class="grid">
+        <div class="card" data-industry="ecommerce" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🛍️</span><h3>Магазин</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="production" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏭</span><h3>Производство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="construction" data-cat="trade" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏗️</span><h3>Строительство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" data-module="services">
+      <div class="grid">
+        <div class="card" data-industry="agency" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">🏢</span><h3>Агентство</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="services" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💇</span><h3>Услуги</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+        <div class="card" data-industry="it" data-cat="services" onclick="openDetail(this)">
+          <div class="title-row"><span class="ico">💻</span><h3>IT-компания</h3></div>
+          <button class="btn-detail" onclick="event.stopPropagation();openDetail(this.closest('.card'))">Подробнее</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>Тарифы</h2>
+      <p>Прайс-лист на разработку. Цены — ориентиры для формирования стартового прайса.</p>
+    </div>
+
+    <div class="tabs" id="priceTabs">
+      <button class="tab active" data-tab="all">Все категории</button>
+      <button class="tab" data-tab="sites">Сайты</button>
+      <button class="tab" data-tab="telegram">Telegram-боты</button>
+      <button class="tab" data-tab="automation">Автоматизация</button>
+      <button class="tab" data-tab="design">Дизайн</button>
+      <button class="tab" data-tab="extra">Дополнительные услуги</button>
+      <button class="tab" data-tab="packages">Пакеты</button>
+    </div>
+
+    <div class="tabpanel active" data-module="all">
+      <div class="price-list">
+        <div class="price-cat" data-cat="sites">
+          <div class="cat-title"><span class="ico">🌐</span>1. Сайты</div>
+          <div class="price-item"><div class="name">Лендинг — сайт одной страницы</div><div class="desc">Для презентации компании, услуги или продукта.</div><div class="cost">15 000–30 000 ₽</div></div>
+          <div class="price-item"><div class="name">Корпоративный сайт</div><div class="desc">Главная, услуги, о компании, контакты, формы заявок.</div><div class="cost">30 000–70 000 ₽</div></div>
+          <div class="price-item"><div class="name">Интернет-магазин</div><div class="desc">Каталог, карточки товаров, корзина, заказы, оплата.</div><div class="cost">50 000–120 000 ₽</div></div>
+          <div class="price-item"><div class="name">Веб-платформа / личный кабинет</div><div class="desc">Личный кабинет, база данных, роли, панели управления.</div><div class="cost">80 000–300 000 ₽</div></div>
+        </div>
+        <div class="price-cat" data-cat="telegram">
+          <div class="cat-title"><span class="ico">🤖</span>2. Telegram-боты</div>
+          <div class="price-item"><div class="name">Простой Telegram-бот</div><div class="desc">Кнопки, меню, ответы, информация, контакты.</div><div class="cost">5 000–12 000 ₽</div></div>
+          <div class="price-item"><div class="name">Бот для заявок и записи</div><div class="desc">Анкеты, запись, уведомления, сбор заявок.</div><div class="cost">12 000–25 000 ₽</div></div>
+          <div class="price-item"><div class="name">Бот-магазин</div><div class="desc">Каталог, корзина, оформление заказа, интеграции.</div><div class="cost">20 000–45 000 ₽</div></div>
+          <div class="price-item"><div class="name">AI Telegram-бот</div><div class="desc">Нейросеть, база знаний, ответы клиентам, сценарии.</div><div class="cost">25 000–70 000 ₽</div></div>
+        </div>
+        <div class="price-cat" data-cat="automation">
+          <div class="cat-title"><span class="ico">⚙️</span>3. Автоматизация бизнеса</div>
+          <table class="price-table">
+            <tr><td class="svc">Автоматизация Excel / Google Sheets</td><td class="cost">5 000–20 000 ₽</td></tr>
+            <tr><td class="svc">Автоматическая обработка заявок</td><td class="cost">10 000–25 000 ₽</td></tr>
+            <tr><td class="svc">Интеграция сайта с CRM</td><td class="cost">10 000–30 000 ₽</td></tr>
+            <tr><td class="svc">Настройка CRM</td><td class="cost">10 000–35 000 ₽</td></tr>
+            <tr><td class="svc">Автоматизация документооборота</td><td class="cost">15 000–40 000 ₽</td></tr>
+            <tr><td class="svc">Связка сайта, бота и CRM</td><td class="cost">25 000–70 000 ₽</td></tr>
+            <tr><td class="svc">Комплексная автоматизация компании</td><td class="cost">50 000–200 000 ₽</td></tr>
+          </table>
+        </div>
+        <div class="price-cat" data-cat="design">
+          <div class="cat-title"><span class="ico">🎨</span>4. Дизайн и визуализация</div>
+          <div class="price-item"><div class="name">Дизайн логотипа</div><div class="desc"></div><div class="cost">3 000–10 000 ₽</div></div>
+          <div class="price-item"><div class="name">Дизайн сайта</div><div class="desc"></div><div class="cost">10 000–35 000 ₽</div></div>
+          <div class="price-item"><div class="name">Дизайн карточки маркетплейса</div><div class="desc"></div><div class="cost">1 000–2 500 ₽</div></div>
+          <div class="price-item"><div class="name">Инфографика для маркетплейса</div><div class="desc"></div><div class="cost">1 500–3 000 ₽</div></div>
+          <div class="price-item"><div class="name">Пакет из 5 карточек</div><div class="desc"></div><div class="cost">5 000–12 000 ₽</div></div>
+          <div class="price-item"><div class="name">3D-визуализация продукта</div><div class="desc">за изображение</div><div class="cost">3 000–10 000 ₽</div></div>
+          <div class="price-item"><div class="name">Рекламный баннер</div><div class="desc"></div><div class="cost">1 500–4 000 ₽</div></div>
+        </div>
+        <div class="price-cat" data-cat="extra">
+          <div class="cat-title"><span class="ico">🛠️</span>5. Дополнительные услуги</div>
+          <div class="price-item"><div class="name">Техническая поддержка сайта</div><div class="desc"></div><div class="cost">3 000–10 000 ₽/мес.</div></div>
+          <div class="price-item"><div class="name">Обновление сайта</div><div class="desc"></div><div class="cost">2 000–10 000 ₽</div></div>
+          <div class="price-item"><div class="name">SEO-базовая настройка</div><div class="desc"></div><div class="cost">5 000–15 000 ₽</div></div>
+          <div class="price-item"><div class="name">Подключение домена и хостинга</div><div class="desc"></div><div class="cost">2 000–5 000 ₽</div></div>
+          <div class="price-item"><div class="name">Настройка аналитики</div><div class="desc"></div><div class="cost">3 000–8 000 ₽</div></div>
+          <div class="price-item"><div class="name">Доработка существующего сайта</div><div class="desc"></div><div class="cost">от 3 000 ₽</div></div>
+          <div class="price-item"><div class="name">Обслуживание Telegram-бота</div><div class="desc"></div><div class="cost">2 000–7 000 ₽/мес.</div></div>
+        </div>
+        <div class="price-cat" data-cat="packages">
+          <div class="cat-title"><span class="ico">📦</span>6. Пакетные предложения</div>
+          <div class="package-cards">
+            <div class="package">
+              <div class="pkg-name">START</div>
+              <div class="pkg-comp">Лендинг + форма заявок</div>
+              <div class="pkg-price">20 000 ₽</div>
+            </div>
+            <div class="package">
+              <div class="pkg-name">BUSINESS</div>
+              <div class="pkg-comp">Сайт + Telegram-бот</div>
+              <div class="pkg-price">35 000–55 000 ₽</div>
+            </div>
+            <div class="package">
+              <div class="pkg-name">PRO</div>
+              <div class="pkg-comp">Сайт + бот + CRM</div>
+              <div class="pkg-price">60 000–100 000 ₽</div>
+            </div>
+            <div class="package">
+              <div class="pkg-name">FULL BUSINESS</div>
+              <div class="pkg-comp">Сайт + бот + CRM + автоматизация</div>
+              <div class="pkg-price">100 000–200 000 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">Цены указаны как ориентир. Точная стоимость зависит от сложности проекта, количества интеграций и объёма работ. Окончательная смета формируется после обсуждения вашего ТЗ.</div>
+  </div>
+</section>
+
+<section class="section" id="interactive-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Попробуйте бизнес-симуляцию</h2>
+      <p>Запустите интерактивную мини-игру Business Quest — почувствуйте себя руководителем компании и испытайте инструменты PoRtfoliooo в действии.</p>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;margin-top:24px;flex-wrap:wrap;">
+      <button class="btn premium big" id="btnInteractive2" onclick="openChoice(event)">Интерактив</button>
+      <a href="v2/app.html" class="btn ghost big">Демо-режим</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacts">
+  <div class="container">
+    <div class="section-head" style="text-align:center;">
+      <h2>Остались вопросы?</h2>
+      <p>Напишите нам, подберем решение под ваш бизнес.</p>
+    </div>
+    <div class="contacts">
+      <div class="contact" data-contact="contact">
+        <span class="ico">📞</span><div><div class="l">Телефон</div><div class="v">+7 (999) 000-00-00 <span style="font-size:0.75rem;color:var(--muted);">(не настоящий номер)</span></div></div>
+      </div>
+      <div class="contact" data-contact="contact">
+        <span class="ico">📍</span><div><div class="l">Адрес</div><div class="v">Москва, бизнес-центр</div></div>
+      </div>
+      <div class="contact" data-contact="contact">
+        <span class="ico">✉️</span><div><div class="l">Email 1</div><div class="v">qweallo44067.j@gmail.com</div></div>
+      </div>
+      <div class="contact" data-contact="contact">
+        <span class="ico">✉️</span><div><div class="l">Email 2</div><div class="v">lomonosovasm@yandex.ru</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="v2/admin.html" class="btn premium big">Админ панель</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div class="brand" onclick="location.href='index.html'">
+      <div class="logo">Po<span>Rtfoliooo</span></div>
+      <p>Одна платформа. Любой бизнес.</p>
+    </div>
+    <div class="col"><div class="t">Продукт</div><a href="#features">Возможности</a><a href="#industries">Отрасли</a><a href="#pricing">Тарифы</a><a href="#contacts">Контакты</a></div>
+    <div class="col"><div class="t">Контакты</div><a href="tel:+79990000000">+7 (999) 000-00-00 <span style="font-size:0.7rem;color:var(--muted);">(не настоящий номер)</span></a><a href="mailto:qweallo44067.j@gmail.com">qweallo44067.j@gmail.com</a><a href="mailto:lomonosovasm@yandex.ru">lomonosovasm@yandex.ru</a></div>
+  </div>
+  <div class="foot-bottom">PoRtfoliooo. Все права защищены.</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div id="toast" class="toast"></div>
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Общий popup с подробностями -->
+<div class="modal" id="detailModal">
+  <button class="x" id="closeDetail">✕</button>
+  <h2 id="detailTitle">Подробнее</h2>
+  <p id="detailText"></p>
+  <div id="detailGrid" class="detail-grid"></div>
+  <div class="modal-actions" id="detailActions"></div>
+</div>
+
+<!-- Взрослый / Детский выбор -->
+<div class="modal" id="choiceModal">
+  <button class="x" id="closeChoice">✕</button>
+  <h2>Какой вариант?</h2>
+  <p>Выберите режим взаимодействия с платформой.</p>
+  <div class="modal-actions">
+    <button class="choice-btn adult" id="btnAdult">
+      <span class="emoji">💼</span>
+      <div>
+        <div class="label">Взрослый вариант</div>
+        <div class="sub">Бизнес-симуляция с вопросами и решениями руководителя</div>
+      </div>
+    </button>
+    <button class="choice-btn child" id="btnChild">
+      <span class="emoji">👾</span>
+      <div>
+        <div class="label">Детский вариант</div>
+        <div class="sub">Игрушка с монстриком, без вопросов и анкет</div>
+      </div>
+    </button>
+  </div>
+</div>
+
+<!-- Заказ услуги -->
+<div class="overlay" id="orderOverlay"></div>
+<div class="modal" id="orderModal" style="max-width:600px;">
+  <button class="x" onclick="closeOrderModal()">✕</button>
+  <h2>Оформить заявку</h2>
+  <p>Расскажите о вашем проекте, и мы подготовим коммерческое предложение.</p>
+  <form id="orderForm" style="display:flex;flex-direction:column;gap:14px;">
+    <input type="hidden" id="orderService" name="service" value="">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <input type="text" name="name" placeholder="Ваше имя" required style="flex:1;min-width:200px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:0.95rem;">
+      <input type="tel" name="phone" placeholder="Телефон" required style="flex:1;min-width:200px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:0.95rem;">
+    </div>
+    <input type="email" name="email" placeholder="Email" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:0.95rem;">
+    <textarea name="description" placeholder="Описание задачи (что нужно реализовать)" rows="4" required style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:0.95rem;resize:vertical;"></textarea>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <select name="budget" style="flex:1;min-width:160px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:0.95rem;">
+        <option value="">Бюджет (опционально)</option>
+        <option value="до 50 000">До 50 000 ₽</option>
+        <option value="50 000–150 000">50 000–150 000 ₽</option>
+        <option value="150 000–500 000">150 000–500 000 ₽</option>
+        <option value="от 500 000">От 500 000 ₽</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="button" class="btn ghost full" onclick="closeOrderModal()">Отмена</button>
+      <button type="submit" class="btn premium full">Отправить заявку</button>
+    </div>
+  </form>
+  <div style="margin-top:12px;font-size:0.8rem;color:var(--muted);text-align:center;">
+    Заявка будет отправлена администратору и отображается в админ-панели. Это не публичная оферта.
+  </div>
+</div>
+
+<!-- Демо модал -->
+<div class="overlay" id="demoOverlay"></div>
+<div class="modal" id="demoModal">
+  <button class="x" id="closeDemo">✕</button>
+  <h2>Показать все возможности?</h2>
+  <p>Хотите открыть полный демонстрационный режим со всеми модулями?</p>
+  <div class="modal-actions">
+    <a href="v2/app.html" class="btn premium full">Да, показать всё</a>
+    <a href="v2/app.html" class="btn ghost full">Нет, подобрать решение</a>
+  </div>
+</div>
+
+<div class="acc-bar">
+  <div class="acc-label">Цвет бренда</div>
+  <div id="accSwatches"></div>
+</div>
+
+<script>
+// ---------- Тема ----------
+const toggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+const saved = localStorage.getItem('po_theme');
+if(saved) root.setAttribute('data-theme', saved);
+else root.setAttribute('data-theme', 'dark');
+toggle.innerHTML = root.getAttribute('data-theme')==='dark' ? '☀️ Светлая' : '🌙 Тёмная';
+toggle.onclick = () => {
+  const isDark = root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('po_theme', isDark ? 'light' : 'dark');
+  toggle.innerHTML = isDark ? '🌙 Тёмная' : '☀️ Светлая';
+  toast(isDark ? 'Переключено на светлую тему' : 'Переключено на тёмную тему');
+};
+
+// ---------- Акцентный цвет (включая нюдовые) ----------
+const accents = ['#8b5cf6','#22d3ee','#f472b6','#34d399','#fbbf24','#a855f7','#e8dccf','#d8c3b5'];
+const savedAccent = localStorage.getItem('po_accent');
+if(savedAccent) root.style.setProperty('--primary', savedAccent);
+const accBox = document.getElementById('accSwatches');
+accents.forEach(c=>{
+  const b = document.createElement('button');
+  b.className='acc-swatch'; b.style.backgroundColor=c;
+  if(root.style.getPropertyValue('--primary').trim()===c) b.style.boxShadow='0 0 0 3px rgba(255,255,255,0.4)';
+  b.onclick=()=>{
+    root.style.setProperty('--primary', c);
+    localStorage.setItem('po_accent', c);
+    document.querySelectorAll('.acc-swatch').forEach(x=>x.style.boxShadow='');
+    b.style.boxShadow='0 0 0 3px rgba(255,255,255,0.4)';
+    toast('Акцентный цвет обновлён');
+  };
+  accBox.appendChild(b);
+});
+
+// ---------- Тосты ----------
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+// ---------- Моб меню ----------
+const mt=document.getElementById('menuToggle'), nl=document.getElementById('navLinks');
+mt.onclick=(e)=>{e.stopPropagation();nl.classList.toggle('open');};
+
+// ---------- Прогресс скролла, reveal, наверх, активный раздел ----------
+document.documentElement.classList.add('js');
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML;
+}
+const progressBar=document.getElementById('progressBar'), toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  if(progressBar) progressBar.style.width=(max>0?(st/max*100):0)+'%';
+  if(toTop) toTop.classList.toggle('show',st>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(toTop) toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// Reveal появление при скролле (с задержкой в сетках)
+const revealEls=document.querySelectorAll('.section-head,.grid>.card,.grid>.contact,.price-item,.package,.cat-title,.plan');
+revealEls.forEach(el=>el.classList.add('reveal'));
+document.querySelectorAll('.grid,.package-cards').forEach(g=>{
+  [...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*80)+'ms'));
+});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+} else {
+  revealEls.forEach(el=>el.classList.add('in'));
+}
+
+// Подсветка активного раздела в навигации
+const navAnchors=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+const sectionIds=navAnchors.map(a=>a.getAttribute('href').slice(1)).filter(id=>document.getElementById(id));
+function highlightNav(){
+  let current=sectionIds[0];
+  sectionIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && el.getBoundingClientRect().top<=120) current=id;
+  });
+  navAnchors.forEach(a=>{
+    const href=a.getAttribute('href').slice(1);
+    a.style.color = (href===current)?'var(--primary)':'';
+    a.style.borderColor = (href===current)?'var(--primary)':'';
+  });
+}
+window.addEventListener('scroll',highlightNav,{passive:true}); highlightNav();
+
+// ---------- Popup с подробностями ----------
+const overlay=document.getElementById('overlay');
+const detailModal=document.getElementById('detailModal');
+const closeDetail=document.getElementById('closeDetail');
+const detailTitle=document.getElementById('detailTitle');
+const detailText=document.getElementById('detailText');
+const detailGrid=document.getElementById('detailGrid');
+const detailActions=document.getElementById('detailActions');
+
+const DETAIL_DATA = {
+  crm:{title:'CRM и сделки',text:'Ведение клиентской базы, контактов, сделок и воронок продаж. Назначайте задачи, ставьте напоминания, отслеживайте историю общения с каждым клиентом.',rows:[['Возможности','Клиенты, контакты, воронки, задачи, напоминания'],['Для кого','Отделы продаж, менеджеры, владельцы']]},
+  catalog:{title:'Каталоги',text:'Создавайте каталоги товаров и услуг с характеристиками, категориями, поставщиками и ценами. Удобный поиск и фильтрация.',rows:[['Возможности','Товары, услуги, оборудование, поставщики'],['Для кого','Интернет-магазины, производители, дистрибьюторы']]},
+  shop:{title:'Магазин',text:'Полноценный онлайн-магазин: корзина, оформление заказа, способы доставки, онлайн-оплата, промокоды и уведомления покупателям.',rows:[['Возможности','Корзина, заказы, доставка, оплаты, промокоды'],['Для кого','Ecommerce-бизнес, маркетплейсы']]},
+  finance:{title:'Финансы',text:'Учёт доходов и расходов, выставление счетов, подключение платёжных провайдеров, отчётность и аналитика по денежным потокам.',rows:[['Возможности','Доходы, расходы, счета, провайдеры, отчётность'],['Для кого','Бухгалтерия, финансовый отдел, владельцы']]},
+  warehouse:{title:'Складской учёт',text:'Контроль остатков товара, приход и расход, перемещения между складами, уведомления о низком остатке.',rows:[['Возможности','Остатки, приход, расход, перемещения, уведомления'],['Для кого','Склады, торговые компании, производство']]},
+  projects:{title:'Проекты и задачи',text:'Канбан-доски, календарь, комментарии, вложения, контроль сроков. Управляйте проектами и задачами команды в одном месте.',rows:[['Возможности','Канбан, календарь, комментарии, вложения, сроки'],['Для команды','Руководители проектов, команды, исполнители']]},
+  documents:{title:'Документы',text:'Договоры, счета, акты, коммерческие предложения, шаблоны, экспорт в PDF. Электронное оформление и хранение документов.',rows:[['Возможности','Договоры, счета, акты, КП, шаблоны, PDF'],['Для кого','Юристы, менеджеры, бухгалтерия']]},
+  automation:{title:'Автоматизация',text:'Визуальный конструктор сценариев: событие → условие → действие. Автоматизируйте рутину без программирования.',rows:[['Возможности','Конструктор сценариев, триггеры, действия'],['Для кого','Владельцы, операционные директоры']]},
+  ecommerce:{title:'Магазин',text:'Решение для онлайн-торговли: каталог, корзина, заказы, интеграция с маркетплейсами и платежными системами.',rows:[['Отрасль','Ecommerce'],['Рекомендуемые модули','Каталог, магазин, склад, финансы, CRM']]},
+  production:{title:'Производство',text:'Управление сырьём, производством, складом, поставщиками и задачами на предприятии.',rows:[['Отрасль','Производство'],['Рекомендуемые модули','Склад, финансы, документы, проекты']]},
+  agency:{title:'Агентство',text:'Управление клиентами, проектами, командой, сроками и договорами для маркетинговых и креативных агентств.',rows:[['Отрасль','Агентство'],['Рекомендуемые модули','Проекты, документы, финансы, маркетинг']]},
+  services:{title:'Услуги',text:'Запись клиентов, заявки, расписание, оплата и продажи для салонов и сервисных компаний.',rows:[['Отрасль','Услуги'],['Рекомендуемые модули','Проекты, финансы, сайты, маркетинг']]},
+  it:{title:'IT-компания',text:'Управление проектами, задачами, CRM, документами и автоматизацией для разработчиков и IT-команд.',rows:[['Отрасль','IT-компания'],['Рекомендуемые модули','Проекты, CRM, сайты, маркетинг, автоматизация']]},
+  construction:{title:'Строительство',text:'Учёт объектов, подрядчиков, смет, закупок и графиков строительства.',rows:[['Отрасль','Строительство'],['Рекомендуемые модули','Проекты, склад, финансы, документы']]},
+  contact:{title:'Контакты',text:'Напишите нам, и мы подберем решение под ваш бизнес.',rows:[['Телефон','+7 (999) 000-00-00 (не настоящий номер)'],['Адрес','Москва, бизнес-центр']]}
+};
+
+function openDetail(el){
+  toast('Открыто: подробности');
+  const key = el.getAttribute('data-module') || el.getAttribute('data-industry') || el.getAttribute('data-contact') || el.querySelector('h3')?.textContent || el.querySelector('.l')?.textContent || 'contact';
+  const d = DETAIL_DATA[key];
+  if(!d) return;
+  detailTitle.textContent = d.title;
+  detailText.textContent = d.text;
+  detailGrid.innerHTML = d.rows.map(r=>`<div class="detail-row"><div class="k">${r[0]}</div><div class="v">${r[1]}</div></div>`).join('');
+  detailActions.innerHTML = '';
+  if(key==='crm'||key==='catalog'||key==='shop'||key==='finance'||key==='warehouse'||key==='projects'||key==='documents'||key==='automation'||key==='ecommerce'||key==='production'||key==='agency'||key==='services'||key==='it'||key==='construction'){
+    const b=document.createElement('button'); b.className='btn premium full'; b.textContent='Попробовать в демо'; b.onclick=()=>{closeDetailModal(); location.href='v2/app.html';};
+    detailActions.appendChild(b);
+    const b3=document.createElement('button'); b3.className='btn ghost full'; b3.textContent='Заказать услугу'; b3.onclick=()=>{closeDetailModal(); openOrderConstructor(d.title);};
+    detailActions.appendChild(b3);
+  }
+  const b2=document.createElement('button'); b2.className='btn ghost full'; b2.textContent='Закрыть'; b2.onclick=closeDetailModal;
+  detailActions.appendChild(b2);
+  overlay.classList.add('open');
+  detailModal.classList.add('open');
+}
+function closeDetailModal(){
+  overlay.classList.remove('open');
+  detailModal.classList.remove('open');
+}
+closeDetail.onclick=closeDetailModal;
+overlay.onclick=()=>{closeDetailModal();closeChoiceModal();closeDemoModal();};
+
+// ---------- Взрослый / Детский модал ----------
+const choiceModal=document.getElementById('choiceModal');
+const closeChoice=document.getElementById('closeChoice');
+const btnAdult=document.getElementById('btnAdult');
+const btnChild=document.getElementById('btnChild');
+const btnInteractive1=document.getElementById('btnInteractive');
+const btnInteractive2=document.getElementById('btnInteractive2');
+
+function openChoice(){
+  toast('Выберите режим взаимодействия');
+  if(overlay) overlay.classList.add('open');
+  if(choiceModal) choiceModal.classList.add('open');
+}
+function closeChoiceModal(){
+  if(overlay) overlay.classList.remove('open');
+  if(choiceModal) choiceModal.classList.remove('open');
+}
+[btnInteractive1, btnInteractive2].forEach(b=>{
+  if(b) b.onclick=(e)=>{ e.preventDefault(); e.stopPropagation(); openChoice(); };
+});
+if(closeChoice) closeChoice.onclick=closeChoiceModal;
+if(btnAdult) btnAdult.onclick=()=>{ closeChoiceModal(); location.href='v2/game.html?mode=adult'; };
+if(btnChild) btnChild.onclick=()=>{ closeChoiceModal(); location.href='v2/game.html?mode=child'; };
+
+// ---------- Демо модал ----------
+const demoOverlay=document.getElementById('demoOverlay');
+const demoModal=document.getElementById('demoModal');
+const closeDemo=document.getElementById('closeDemo');
+function openDemoModal(e){ if(e) e.preventDefault(); toast('Открыт демо-режим со всеми модулями'); demoOverlay.classList.add('open'); demoModal.classList.add('open'); }
+function closeDemoModal(){ demoOverlay.classList.remove('open'); demoModal.classList.remove('open'); }
+closeDemo.onclick=closeDemoModal;
+
+// ---------- Админ-стиль табов для разделов ----------
+function setupAdminTabs(tabsId, tabNames){
+  const tabsContainer=document.getElementById(tabsId);
+  const tabs=tabsContainer.querySelectorAll('.tab');
+  const section=tabsContainer.closest('.section');
+  const panels=section.querySelectorAll('.tabpanel');
+  function switchTab(name){
+    tabs.forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+    panels.forEach(p=>{
+      const active = name==='all' || p.dataset.module===name;
+      p.classList.toggle('active',active);
+      if(active){ p.classList.add('in'); p.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')); }
+    });
+    toast('Открыт раздел: '+(tabNames[name]||name));
+  }
+  tabs.forEach(b=>{b.onclick=()=>switchTab(b.dataset.tab);});
+  switchTab('all');
+}
+
+const featureNames={'all':'Все модули','management':'Управление','commerce':'Торговля','finance':'Финансы'};
+const industryNames={'all':'Все отрасли','trade':'Торговля и производство','services':'Услуги и IT'};
+const priceNames={'all':'Все категории','sites':'Сайты','telegram':'Telegram-боты','automation':'Автоматизация','design':'Дизайн','extra':'Дополнительные услуги','packages':'Пакеты'};
+
+setupAdminTabs('featureTabs', featureNames);
+setupAdminTabs('industryTabs', industryNames);
+
+// ---------- Цены: фильтрация внутри одной панели "Все категории" ----------
+const priceTabsContainer = document.getElementById('priceTabs');
+const priceTabs = priceTabsContainer.querySelectorAll('.tab');
+const priceAllPanel = document.querySelector('.tabpanel[data-module="all"]');
+const priceCats = priceAllPanel.querySelectorAll('.price-cat');
+const pricePackages = priceAllPanel.querySelector('.price-cat[data-cat="packages"]');
+function switchPriceTab(name){
+  priceTabs.forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  priceCats.forEach(c=>{
+    const show = name==='all' || c.dataset.cat===name;
+    c.style.display = show ? '' : 'none';
+  });
+  if(pricePackages){
+    pricePackages.style.display = (name==='all' || name==='packages') ? '' : 'none';
+  }
+  toast('Открыт раздел: '+(priceNames[name]||name));
+}
+priceTabs.forEach(b=>{b.onclick=()=>switchPriceTab(b.dataset.tab);});
+switchPriceTab('all');
+
+// ---------- Персонализация под ответы анкетирования ----------
+const savedInd = localStorage.getItem('po_onboarding_industry');
+const savedAns = localStorage.getItem('po_onboarding_answers');
+if(savedInd || savedAns){
+  const ans = savedAns ? JSON.parse(savedAns) : {};
+  const industry = savedInd || ans.industry;
+  const modules = ans.recommendedModules || [];
+  if(ans.name){
+    const h1 = document.querySelector('.hero h1');
+    if(h1) h1.innerHTML = `Весь ваш бизнес.<br><span class="grad">В одной системе.</span><div style="font-size:1rem;color:var(--muted);margin-top:8px;">Компания: ${escapeHtml(ans.name)}</div>`;
+  }
+  document.querySelectorAll('.card[data-module]').forEach(card=>{
+    const mod = card.getAttribute('data-module');
+    if(!modules.includes(mod)) card.classList.add('hidden-by-profile');
+  });
+  document.querySelectorAll('.card[data-industry]').forEach(card=>{
+    const ind = card.getAttribute('data-industry');
+    if(ind !== industry){ card.style.opacity='0.4'; card.style.filter='grayscale(1)'; }
+    else { card.style.borderColor='var(--primary)'; card.style.background='rgba(139,92,246,.12)'; }
+  });
+  if(industry === 'ecommerce' || industry === 'production'){
+    document.querySelectorAll('.plan').forEach(p=>{
+      if(p.querySelector('h3') && p.querySelector('h3').textContent.includes('Business')) p.classList.add('popular');
+    });
+  }
+  const section = document.getElementById('features');
+  if(section){
+    const msg = document.createElement('div');
+    msg.style.cssText='text-align:center;margin-bottom:30px;color:var(--muted);font-size:.9rem;';
+    msg.innerHTML = `На основе ваших ответов показаны только подходящие модули и отрасль: <strong>${escapeHtml(industry)}</strong>.`;
+    section.insertBefore(msg, section.querySelector('.section-head').nextElementSibling);
+  }
+}
+
+// ---------- Конструктор заказа ----------
+function openOrderConstructor(service){
+  const modal = document.getElementById('orderModal');
+  const overlay = document.getElementById('orderOverlay');
+  const serviceInput = document.getElementById('orderService');
+  if(serviceInput) serviceInput.value = service || '';
+  if(overlay) overlay.classList.add('open');
+  if(modal) modal.classList.add('open');
+}
+function closeOrderModal(){
+  const modal = document.getElementById('orderModal');
+  const overlay = document.getElementById('orderOverlay');
+  if(overlay) overlay.classList.remove('open');
+  if(modal) modal.classList.remove('open');
+}
+
+// ---------- Отправка заявки ----------
+document.getElementById('orderForm')?.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const data = Object.fromEntries(fd);
+  const orders = JSON.parse(localStorage.getItem('po_orders')||'[]');
+  orders.push({...data, id: Date.now(), status: 'Новая', created: new Date().toISOString()});
+  localStorage.setItem('po_orders', JSON.stringify(orders));
+  e.target.reset();
+  closeOrderModal();
+  toast('Заявка отправлена. Она отобразится в админ-панели.');
+});
+</script>
+</body>
+</html>

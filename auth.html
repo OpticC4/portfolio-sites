@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход / Регистрация — PoRtfoliooo</title>
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-secondary:#11111a;
+  --card:#12121c;
+  --card-elevated:#161624;
+  --text:#f8fafc;
+  --text-secondary:#cbd5e1;
+  --muted:#94a3b8;
+  --border:#242836;
+  --border-hover:#475569;
+  --primary:#8b5cf6;
+  --primary-2:#22d3ee;
+  --primary-glow:rgba(139,92,246,0.45);
+  --nude:#e8dccf;
+  --nude-2:#d8c3b5;
+  --radius:28px;
+  --radius-sm:14px;
+  --shadow:0 30px 60px -15px rgba(0,0,0,0.5);
+  --shadow-lg:0 50px 100px -20px rgba(0,0,0,0.6);
+  --transition:0.5s cubic-bezier(0.4,0,0.2,1);
+  --transition-fast:0.18s cubic-bezier(0.4,0,0.2,1);
+  --font-sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#fafafa;
+  --bg-secondary:#f4f5f7;
+  --card:#ffffff;
+  --card-elevated:#f8fafc;
+  --text:#0f172a;
+  --text-secondary:#334155;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+  --shadow:0 20px 40px -10px rgba(0,0,0,0.06);
+  --shadow-lg:0 30px 60px -15px rgba(0,0,0,0.08);
+  --nude:#f5efe8;
+  --nude-2:#e8ddd4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;cursor:pointer;border:none;transition:all var(--transition);position:relative;overflow:hidden;outline:none;}
+.btn:active{transform:scale(0.96);}
+.btn.premium{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);}
+.btn.premium:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary);box-shadow:0 0 25px rgba(139,92,246,0.15);}
+.btn.full{width:100%;}
+.btn.big{padding:20px 36px;font-size:1.1rem;}
+.btn.sm{padding:10px 18px;font-size:0.9rem;}
+.btn.outline{border:1px solid var(--border);background:transparent;color:var(--text);}
+.btn.outline:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;cursor:pointer;}
+.navbar:hover{background:rgba(10,10,15,0.85);}
+[data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.logo span{color:var(--text);}
+
+/* Theme */
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);box-shadow:0 6px 18px rgba(0,0,0,0.18);}
+.theme-toggle:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px);}
+
+/* Toast */
+.toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* Floating monster widget */
+.monster-widget{position:fixed;right:24px;bottom:100px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.monster-widget .monster-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,0.4);transition:all .3s;border:none;}
+.monster-widget .monster-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
+.monster-widget .monster-panel{display:none;position:relative;right:70px;width:260px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;}
+.monster-widget .monster-panel.show{display:block;}
+.monster-widget .monster-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.monster-widget .monster-avatar{font-size:2.4rem;}
+.monster-widget .monster-info{display:flex;flex-direction:column;}
+.monster-widget .monster-name{font-weight:700;font-size:1rem;}
+.monster-widget .monster-stats{display:flex;gap:10px;margin-bottom:14px;}
+.monster-widget .monster-stat{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.monster-widget .monster-stat .lbl{font-size:.7rem;color:var(--muted);display:block;margin-bottom:4px;}
+.monster-widget .monster-stat .val{font-weight:800;font-size:1rem;}
+.monster-widget .monster-actions{display:flex;gap:10px;}
+.monster-widget .monster-act{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;}
+.monster-widget .monster-act.feed{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+.monster-widget .monster-act.feed:hover{background:rgba(59,130,246,0.3);color:#fff;}
+.monster-widget .monster-act.play{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+.monster-widget .monster-act.play:hover{background:rgba(245,158,11,0.3);color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+/* Form */
+
+/* Form */
+.form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 28px;box-shadow:var(--shadow-lg);animation:pop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.form h2{font-size:1.7rem;margin-bottom:6px;text-align:center;}
+.form p{color:var(--muted);text-align:center;font-size:.9rem;margin-bottom:26px;}
+.tabs{display:flex;gap:8px;margin-bottom:24px;}
+.tabs button{flex:1;padding:10px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:10px;cursor:pointer;font-weight:600;font-size:.85rem;transition:all .2s;}
+.tabs button.active{color:var(--primary);border-color:var(--primary);}
+.tab{display:none;}
+.tab.active{display:block;}
+.group{margin-bottom:18px;}
+.group label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:7px;font-weight:500;}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.95rem;}
+input:focus{border-color:var(--primary);outline:none;}
+.checkbox{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:.85rem;color:var(--muted);cursor:pointer;}
+.checkbox input{width:auto;}
+.social{display:flex;flex-direction:column;gap:10px;margin:22px 0;}
+.sbtn{border:1px solid var(--border);background:transparent;color:var(--text);padding:10px 14px;border-radius:10px;text-align:left;font-size:.85rem;cursor:pointer;}
+.sbtn:hover{border-color:var(--primary);}
+.div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.78rem;margin:18px 0;}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border);}
+.link{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px;}
+.link a{color:var(--primary);text-decoration:underline;}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:.85rem;display:none;}
+.msg.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#4ade80;}
+.msg.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#f87171;}
+@media(max-width:480px){.form{padding:26px 20px;}}
+/* --- Scroll progress, reveal, back to top --- */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:300;box-shadow:0 0 14px var(--primary-glow);pointer-events:none;}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.js .reveal.in{opacity:1;transform:none;}
+.to-top{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(20px);transition:all .3s;}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{border-color:var(--primary);color:var(--primary);}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div id="toast" class="toast"></div>
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Floating monster widget -->
+<div class="monster-widget">
+  <button class="monster-btn" id="monsterBtn" aria-label="Монстрик">👾</button>
+  <div class="monster-panel" id="monsterPanel">
+    <div class="monster-head">
+      <span class="monster-avatar">👾</span>
+      <div class="monster-info">
+        <div class="monster-name">Порти</div>
+        <div style="font-size:.75rem;color:var(--muted);">Ваш помощник</div>
+      </div>
+    </div>
+    <div class="monster-stats">
+      <div class="monster-stat"><span class="lbl">Счастье</span><span class="val" id="monsterHappy">80</span></div>
+      <div class="monster-stat"><span class="lbl">Энергия</span><span class="val" id="monsterEnergy">60</span></div>
+    </div>
+    <div class="monster-actions">
+      <button class="monster-act feed" id="monsterFeed" onclick="monsterFeed()">Кормить</button>
+      <button class="monster-act play" id="monsterPlay" onclick="monsterPlay()">Играть</button>
+    </div>
+    <div style="margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center;" id="monsterMsg"></div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <a href="index.html" class="logo">Po<span>Rtfoliooo</span></a>
+    <a href="index.html" class="btn ghost sm">На главную</a>
+    <button class="theme-toggle" id="themeToggle">🌙 Тема</button>
+  </div>
+</nav>
+
+<div class="container" style="padding:40px 20px 80px;">
+  <div class="form">
+    <div class="tabs">
+      <button class="active" onclick="showTab('login')">Войти</button>
+      <button onclick="showTab('reg')">Регистрация</button>
+    </div>
+
+    <div class="tab active" id="login">
+      <h2>Вход в систему</h2>
+      <p>Войдите в рабочее пространство PoRtfoliooo</p>
+      <div id="loginMsg" class="msg err"></div>
+      <form onsubmit="return fakeLogin(event)">
+        <div class="group"><label>Email</label><input type="email" placeholder="name@company.ru" required></div>
+        <div class="group"><label>Пароль</label><input type="password" placeholder="••••••••" required></div>
+        <label class="checkbox"><input type="checkbox"> Запомнить меня</label>
+        <button type="submit" class="btn premium full">Войти</button>
+      </form>
+      <div class="social"><button class="sbtn" onclick="toast('Вход через Google')">Продолжить с Google</button></div>
+      <div class="div">Или</div>
+      <div class="link">Нет аккаунта? <a onclick="showTab('reg')">Создать аккаунт</a></div>
+      <div class="link"><a href="#" onclick="toast('Восстановление пароля');return false;">Забыли пароль?</a></div>
+    </div>
+
+    <div class="tab" id="reg">
+      <h2>Создать аккаунт</h2>
+      <p>Присоединяйтесь к бизнес-экосистеме PoRtfoliooo</p>
+      <div id="regMsg" class="msg ok"></div>
+      <form onsubmit="return fakeReg(event)">
+        <div class="group"><label>Имя или компания</label><input type="text" placeholder="ООО «Ромашка»" required></div>
+        <div class="group"><label>Email</label><input type="email" placeholder="name@company.ru" required></div>
+        <div class="group"><label>Пароль</label><input type="password" placeholder="••••••••" required></div>
+        <div class="group"><label>Повторите пароль</label><input type="password" placeholder="••••••••" required></div>
+        <label class="checkbox"><input type="checkbox" required> Я согласен с условиями оферты</label>
+        <button type="submit" class="btn premium full">Создать аккаунт</button>
+      </form>
+      <div class="social"><button class="sbtn" onclick="toast('Вход через Google')">Продолжить с Google</button></div>
+      <div class="div">Или</div>
+      <div class="link">Уже есть аккаунт? <a onclick="showTab('login')">Войти</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- Прогресс скролла, reveal, наверх ----------
+document.documentElement.classList.add('js');
+const progressBar=document.getElementById('progressBar'), toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  if(progressBar) progressBar.style.width=(max>0?(st/max*100):0)+'%';
+  if(toTop) toTop.classList.toggle('show',st>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(toTop) toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const revealEls=document.querySelectorAll('.form,.tabs');
+revealEls.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+} else { revealEls.forEach(el=>el.classList.add('in')); }
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+const root=document.documentElement;
+const tg=document.getElementById('themeToggle');
+const s=localStorage.getItem('po_theme');
+if(s) root.setAttribute('data-theme',s);
+else root.setAttribute('data-theme','dark');
+tg.innerHTML = root.getAttribute('data-theme')==='dark' ? '☀️ Светлая' : '🌙 Тёмная';
+tg.onclick=()=>{
+  const d=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme', d?'light':'dark');
+  localStorage.setItem('po_theme', d?'light':'dark');
+  tg.innerHTML = d?'🌙 Тёмная':'☀️ Светлая';
+  toast(d ? 'Переключено на тёмную тему' : 'Переключено на светлую тему');
+};
+
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById(t).classList.add('active');
+}
+function fakeLogin(e){
+  e.preventDefault();
+  const m=document.getElementById('loginMsg'); m.style.display='block'; m.textContent='Вход выполнен (демо). Переход…';
+  toast('Вход выполнен (демо)');
+  setTimeout(()=>location.href='index.html', 900);
+  return false;
+}
+function fakeReg(e){
+  e.preventDefault();
+  const m=document.getElementById('regMsg'); m.style.display='block'; m.textContent='Аккаунт создан (демо). Переход к анкетированию…';
+  toast('Аккаунт создан (демо)');
+  setTimeout(()=>location.href='onboarding.html', 900);
+  return false;
+}
+
+// ---------- Монстрик виджет ----------
+(function(){
+  const btn=document.getElementById('monsterBtn');
+  const panel=document.getElementById('monsterPanel');
+  if(!btn||!panel) return;
+  const happyKey='po_monster_happy';
+  const energyKey='po_monster_energy';
+  let happy=parseInt(localStorage.getItem(happyKey))||80;
+  let energy=parseInt(localStorage.getItem(energyKey))||60;
+  let open=false;
+  function update(){
+    const h=document.getElementById('monsterHappy');
+    const e=document.getElementById('monsterEnergy');
+    const m=document.getElementById('monsterMsg');
+    if(h) h.textContent=happy;
+    if(e) e.textContent=energy;
+    localStorage.setItem(happyKey,happy);
+    localStorage.setItem(energyKey,energy);
+    if(m){
+      m.textContent=happy>70&&energy>50?'Монстрик доволен! 😊' : happy<30?'Монстрик грустит... 😢' : 'Всё в порядке.';
+    }
+  }
+  btn.onclick=()=>{
+    open=!open;
+    panel.classList.toggle('show',open);
+    if(open) update();
+  };
+  window.monsterFeed=function(){
+    happy=Math.min(100,happy+15);
+    energy=Math.max(0,energy-5);
+    update();
+    toast('Монстрик поел! 🍎');
+  };
+  window.monsterPlay=function(){
+    happy=Math.min(100,happy+10);
+    energy=Math.max(0,energy-10);
+    update();
+    toast('Монстрик поиграл! 🎾');
+  };
+  update();
+  document.addEventListener('click',(ev)=>{
+    if(open&&!btn.contains(ev.target)&&!panel.contains(ev.target)){
+      open=false;
+      panel.classList.remove('show');
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Quest — PoRtfoliooo</title>
+<style>
+:root{
+  --bg:#0b0c10;
+  --card:#13151e;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:#242836;
+  --primary:#8b5cf6;
+  --primary-2:#22d3ee;
+  --success:#4ade80;
+  --warning:#fbbf24;
+  --danger:#f87171;
+  --primary-glow:rgba(139,92,246,0.45);
+  --nude:#e8dccf;
+  --nude-2:#d8c3b5;
+  --radius:18px;
+  --shadow:0 25px 50px -12px rgba(0,0,0,0.6);
+  --tr:.35s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"]{
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --text-secondary:#334155;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --shadow:0 20px 40px -10px rgba(0,0,0,0.08);
+  --nude:#f5efe8;
+  --nude-2:#e8ddd4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+.container{max-width:760px;margin:0 auto;padding:0 16px;}
+a{color:inherit;text-decoration:none;}
+
+/* Тема */
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;cursor:pointer;position:fixed;top:16px;right:16px;z-index:100;}
+
+/* Навигация */
+.navbar{position:sticky;top:0;z-index:100;height:64px;background:rgba(11,12,16,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
+.navbar:hover{background:rgba(11,12,16,.95);}
+[data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px;padding:0 16px;}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:all .25s;width:100%;position:relative;overflow:hidden;}
+.btn:active{transform:scale(0.96);}
+.btn.premium{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 28px rgba(139,92,246,.35);}
+.btn.premium:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary);}
+.btn.sm{padding:8px 14px;font-size:.85rem;width:auto;}
+
+/* Ресурсы */
+.resources{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+.res{flex:1;min-width:130px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid var(--border);border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden;transition:all var(--tr);}
+.res:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 12px 28px rgba(139,92,246,0.1);background:linear-gradient(180deg,rgba(139,92,246,0.08),rgba(255,255,255,0.02));}
+.res::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-2));opacity:0;transition:opacity .3s;}
+.res:hover::before{opacity:1;}
+.res .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:800;}
+.res .val{font-size:1.7rem;font-weight:900;letter-spacing:-0.5px;}
+.delta{font-size:.8rem;font-weight:800;margin-top:3px;transition:.3s;}
+.delta.pos{color:var(--success);}
+.delta.neg{color:var(--danger);}
+
+/* Прогресс */
+.progress-wrap{margin-bottom:26px;}
+.progress-wrap .row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px;font-weight:600;}
+.bar{height:10px;background:var(--border);border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));width:0%;transition:width .8s ease;box-shadow:0 0 16px rgba(139,92,246,0.4);}
+
+/* Карточка испытания */
+.challenge{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:32px 28px;margin-bottom:28px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;transition:all var(--tr);}
+.challenge::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;}
+.challenge:hover{border-color:transparent;transform:translateY(-4px);box-shadow:0 30px 60px rgba(139,92,246,0.15);}
+.challenge:hover::before{opacity:1;}
+.challenge .num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:1.05rem;font-weight:900;margin-bottom:18px;box-shadow:0 6px 16px rgba(139,92,246,0.35);}
+.challenge h3{font-size:1.6rem;margin-bottom:12px;letter-spacing:-0.3px;}
+.challenge p{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:22px;}
+.choice{display:flex;align-items:flex-start;gap:14px;padding:20px 24px;border:1px solid var(--border);background:rgba(255,255,255,0.02);border-radius:20px;color:var(--text);font-size:1rem;cursor:pointer;transition:all var(--tr);position:relative;overflow:hidden;}
+.choice:hover{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,0.07);transform:translateY(-3px) scale(1.01);box-shadow:0 14px 32px rgba(139,92,246,0.14);}
+.choice:active{transform:scale(0.98);}
+.choice.disabled{opacity:0.5;cursor:not-allowed;border-color:#334155;color:#64748b;}
+.choice.selected{border-color:var(--primary);background:rgba(139,92,246,0.16);box-shadow:0 0 0 4px rgba(139,92,246,0.25);transform:translateY(-2px);}
+.choice .ico{font-size:1.5rem;flex-shrink:0;margin-top:2px;}
+.choice .tag{font-size:.72rem;font-weight:900;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:0.4px;}
+.choice .cons{margin-top:12px;font-size:.92rem;color:var(--muted);display:none;padding-left:44px;line-height:1.65;}
+.choice .cons.show{display:block;}
+.choice .cons::before{content:'↳';color:var(--primary);font-weight:900;position:absolute;left:24px;top:16px;}
+
+/* Мини-игры */
+.mini-game{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:24px;box-shadow:var(--shadow);display:none;}
+.mini-game.active{display:block;}
+.mini-game h4{font-size:1.2rem;margin-bottom:14px;color:var(--primary);}
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.item{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:grab;font-size:.85rem;color:var(--muted);transition:all .2s;}
+.item.item-active{border-color:var(--primary);background:rgba(139,92,246,.18);color:var(--primary);cursor:grabbing;transform:scale(1.05);}
+.item .emoji{font-size:1.7rem;display:block;margin-bottom:5px;}
+.shelf{display:flex;gap:12px;background:rgba(0,0,0,.15);border-radius:12px;padding:12px;min-height:85px;align-items:center;justify-content:center;}
+.shelf-slot{width:80px;height:80px;border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;transition:all .3s;}
+.shelf-slot.filled{border-style:solid;border-color:var(--success);background:rgba(34,197,94,.18);color:var(--success);transform:scale(1.05);animation:slotPop .4s ease;}
+
+/* Улучшенный фидбек взрослого режима */
+.choice.btn-click{animation:choiceClick .35s ease;}
+@keyframes choiceClick{0%{transform:scale(1);}30%{transform:scale(0.96);}100%{transform:scale(1);}}
+.choice.flash{border-color:var(--primary-2);box-shadow:0 0 24px rgba(34,211,238,0.35);}
+.resource-pulse{animation:resPulse .6s ease;}
+@keyframes resPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(139,92,246,0.4);}70%{transform:scale(1.03);box-shadow:0 0 0 8px rgba(139,92,246,0);}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(139,92,246,0);}}
+
+/* Эмоции монстрика: устал/злой */
+.monster.tired .monster-body{filter:brightness(0.55);border-radius:50%;}
+.monster.tired .monster-eye{background:#3730a3;}
+.monster.tired .monster-mouth{width:44px;height:12px;border-radius:50%;bottom:48px;background:#5b21b6;box-shadow:none;}
+.monster.tired .monster-brow{background:rgba(0,0,0,0.3);transform:rotate(-8deg) scaleY(0.6);}
+.monster.tired .monster-brow.right{transform:rotate(8deg) scaleY(0.6);}
+.monster.tired .monster-arm{background:#4f46e5;}
+.monster.tired .monster-leg{background:#4338ca;}
+.monster.tired .monster-tail{background:linear-gradient(to bottom,#4f46e5,#4338ca);animation:none;transform:rotate(10deg);}
+
+/* Улучшенные частицы */
+.particle{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:particleFly 1s ease-out forwards;}
+@keyframes particleFly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0;}}
+@keyframes slotPop{0%{transform:scale(0.8);}100%{transform:scale(1.05);}}
+.click-area{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(34,211,238,.08));border:2px dashed var(--primary);border-radius:18px;padding:34px;text-align:center;cursor:pointer;transition:all .3s;margin-bottom:16px;}
+.click-area:hover{background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.18));border-color:var(--primary-2);transform:scale(1.02);}
+.click-area:active{transform:scale(0.98);}
+.click-area .big{font-size:3.5rem;display:block;margin-bottom:10px;}
+.click-area .txt{color:var(--muted);font-size:.95rem;}
+.leads{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.lead{width:76px;height:76px;border-radius:12px;background:var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.8rem;cursor:pointer;transition:all .3s;position:relative;}
+.lead.processing{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 0 25px rgba(139,92,246,.5);animation:pulse 1.5s infinite;}
+.lead.done{background:var(--success);color:#fff;transform:scale(1.15);box-shadow:0 8px 20px rgba(34,197,94,.4);}
+@keyframes pulse{0%,100%{box-shadow:0 0 25px rgba(139,92,246,.5);}50%{box-shadow:0 0 45px rgba(139,92,246,.9);}}
+.funnel{display:flex;flex-direction:column;gap:10px;}
+.funnel-step{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--border);color:var(--muted);font-size:.95rem;cursor:pointer;transition:all .3s;}
+.funnel-step:hover{background:rgba(255,255,255,.03);}
+.funnel-step.active{background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;transform:translateX(5px);box-shadow:0 8px 20px rgba(139,92,246,.3);}
+.funnel-step .drag{font-size:1.4rem;cursor:grab;}
+
+/* Результат */
+.result-panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:30px;display:none;animation:pop .5s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.result-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--success),var(--primary));}
+@keyframes pop{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.result-panel h3{font-size:1.5rem;margin-bottom:10px;}
+.result-panel p{color:var(--muted);font-size:1rem;margin-bottom:20px;line-height:1.6;}
+.changes{display:flex;gap:14px;margin-bottom:24px;flex-wrap:wrap;}
+.change{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:.85rem;min-width:120px;text-align:center;transition:all .3s;}
+.change:hover{transform:translateY(-2px);border-color:var(--primary);}
+.change .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;}
+.change .val{font-size:1.3rem;font-weight:800;}
+.change .val.pos{color:var(--success);}
+.change .val.neg{color:var(--danger);}
+
+/* Финал */
+.final{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:40px 34px;text-align:center;display:none;animation:pop .6s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.final::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(139,92,246,0.12),transparent 60%);pointer-events:none;}
+.final .score{font-size:5rem;font-weight:900;margin-bottom:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:scoreReveal .8s ease-out;}
+@keyframes scoreReveal{from{opacity:0;transform:scale(0.5);}to{opacity:1;transform:scale(1);}}
+.final h2{font-size:2.2rem;margin-bottom:10px;}
+.final p{color:var(--muted);margin-bottom:26px;font-size:1.05rem;line-height:1.6;}
+.achievements{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
+.ach{width:76px;height:76px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:.68rem;color:var(--muted);transition:all .3s;}
+.ach.unlocked{background:rgba(139,92,246,.16);border-color:var(--primary);color:var(--primary);transform:scale(1.15);box-shadow:0 8px 25px rgba(139,92,246,.25);animation:achPop .5s ease-out;}
+@keyframes achPop{from{transform:scale(0.8);}to{transform:scale(1.15);}}
+.ach .ico{font-size:1.8rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:26px;}
+.stat-box{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:left;transition:all .3s;}
+.stat-box:hover{border-color:var(--primary);transform:translateY(-2px);}
+.stat-box .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
+.stat-box .val{font-size:1.4rem;font-weight:800;}
+.recs{background:rgba(139,92,246,.09);border:1px solid rgba(139,92,246,.28);border-radius:16px;padding:22px;margin-bottom:26px;text-align:left;}
+.recs h4{color:var(--primary);margin-bottom:12px;font-size:1.05rem;}
+.recs ul{color:var(--muted);font-size:.95rem;line-height:1.75;padding-left:20px;}
+.recs li{margin-bottom:7px;}
+.final-actions{display:flex;flex-direction:column;gap:12px;}
+
+/* Достижения */
+.ach-screen{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:36px 30px;display:none;}
+.ach-screen h2{font-size:2rem;margin-bottom:8px;}
+.ach-screen p{color:var(--muted);margin-bottom:28px;}
+.ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+.ach-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;transition:all .3s;}
+.ach-item.locked{opacity:.5;filter:grayscale(1);}
+.ach-item.locked:hover{opacity:.7;filter:none;transform:translateY(-4px);}
+.ach-item .ico{font-size:2.4rem;display:block;margin-bottom:9px;}
+.ach-item h4{font-size:1rem;margin-bottom:5px;}
+.ach-item p{font-size:.82rem;color:var(--muted);}
+
+/* Сложность */
+.diff{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:36px 30px;text-align:center;}
+.diff h2{font-size:2rem;margin-bottom:10px;}
+.diff p{color:var(--muted);margin-bottom:28px;}
+.diff-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px;}
+.diff-opt{padding:22px 16px;border:1px solid var(--border);background:transparent;border-radius:16px;color:var(--text);cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.diff-opt:hover{border-color:var(--primary);background:rgba(139,92,246,.05);transform:translateY(-3px);}
+.diff-opt.selected{border-color:var(--primary);background:rgba(139,92,246,.14);color:var(--primary);box-shadow:0 0 0 3px rgba(139,92,246,.25);}
+.diff-opt .lvl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:8px;}
+.diff-opt .name{font-weight:700;font-size:1.05rem;}
+.diff-opt .desc{font-size:.82rem;color:var(--muted);margin-top:8px;}
+
+/* Интро */
+.intro{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:40px 34px;text-align:center;position:relative;overflow:hidden;}
+.intro::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(139,92,246,0.12),transparent 60%);pointer-events:none;}
+.intro .ico{font-size:4.5rem;margin-bottom:18px;display:block;animation:iconBounce 2s ease-in-out infinite;}
+@keyframes iconBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.intro h1{font-size:2.2rem;margin-bottom:12px;letter-spacing:-.5px;}
+.intro p{color:var(--muted);margin-bottom:28px;line-height:1.7;font-size:1.05rem;}
+.features{display:flex;flex-direction:column;gap:14px;text-align:left;margin-bottom:30px;}
+.feature{display:flex;align-items:center;gap:14px;font-size:.95rem;color:var(--muted);padding:8px 12px;border-radius:10px;transition:all .2s;}
+.feature:hover{background:rgba(139,92,246,.06);color:var(--text);}
+.feature .ok{color:var(--success);flex-shrink:0;font-size:1.1rem;}
+
+/* Сообщения */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 24px;color:var(--text);font-size:.95rem;box-shadow:var(--shadow);display:none;z-index:100;animation:toastIn .35s ease;}
+@keyframes toastIn{from{transform:translateX(-50%) translateY(24px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
+.toast.ok{border-left:5px solid var(--success);}
+
+/* Адаптив */
+@media(max-width:600px){.resources{flex-direction:column;}.diff-opts{grid-template-columns:1fr;gap:12px;}.inv-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ===== ДЕТСКИЙ РЕЖИМ: красивый пушистый монстрик ===== */
+.child-mode{background:linear-gradient(180deg,#0f172a,#1e1b4b,#312e81);min-height:100vh;position:relative;overflow:hidden;}
+.child-mode::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(236,72,153,0.18),transparent 45%),radial-gradient(circle at 75% 80%,rgba(139,92,246,0.18),transparent 45%),radial-gradient(circle at 15% 85%,rgba(34,211,238,0.12),transparent 40%);z-index:0;pointer-events:none;}
+.child-mode::after{content:'';position:absolute;inset:-20%;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='4' cy='4' r='1'/%3E%3Ccircle cx='36' cy='36' r='1'/%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3Ccircle cx='12' cy='28' r='1'/%3E%3Ccircle cx='28' cy='12' r='1'/%3E%3C/g%3E%3C/svg%3E");opacity:0.4;z-index:1;pointer-events:none;}
+.child-mode .container{position:relative;z-index:3;}
+.child-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:10px 0;background:rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);}
+.child-mode .theme-toggle{position:static;margin-bottom:0;box-shadow:none;border:none;padding:7px 14px;}
+.child-mode .btn{width:auto;}
+.child-mode .btn.premium{background:linear-gradient(135deg,#f472b6,#ec4899,#db2777);box-shadow:0 12px 28px rgba(236,72,153,0.4);}
+.child-mode .btn.premium:hover{filter:brightness(1.12);transform:translateY(-2px);}
+.child-mode .btn.ghost{color:var(--text);border-color:rgba(255,255,255,0.25);}
+.child-mode .btn.ghost:hover{border-color:var(--primary-2);color:var(--primary-2);box-shadow:0 0 20px rgba(34,211,238,0.15);}
+
+/* --- Монстрик сцена --- */
+.monster-scene{position:relative;width:100%;max-width:300px;height:300px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;perspective:1000px;}
+.monster{position:relative;width:180px;height:180px;cursor:pointer;transition:transform .2s;animation:monsterFloat 4s ease-in-out infinite;transform-style:preserve-3d;}
+.monster:hover{animation:none;transform:scale(1.06);filter:drop-shadow(0 20px 40px rgba(0,0,0,0.4));}
+.monster:active{transform:scale(0.92);}
+.monster.petting{animation:none;transform:scale(1.1) rotate(-3deg);}
+.monster.playing{animation:monsterJump .6s ease;}
+.monster.eating{animation:monsterEat .7s ease;}
+.monster.sleeping{animation:monsterSleep 3s ease-in-out infinite;}
+@keyframes monsterFloat{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-14px) rotate(-1deg);}66%{transform:translateY(-6px) rotate(1deg);}}
+@keyframes monsterJump{0%,100%{transform:translateY(0) scale(1);}30%{transform:translateY(-30px) scale(1.15);}60%{transform:translateY(-10px) scale(1.05);}}
+@keyframes monsterEat{0%,100%{transform:scale(1);}40%{transform:scale(1.14);}60%{transform:scale(0.92);}}
+@keyframes monsterSleep{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+
+ /* Тень под монстром */
+.monster-shadow{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:150px;height:16px;background:rgba(0,0,0,0.35);border-radius:50%;filter:blur(8px);z-index:1;opacity:0;transition:opacity .3s;}
+.monster.sleeping .monster-shadow{opacity:0.35;}
+
+/* Тело — пухлый овал с градиентом */
+.monster-body{position:absolute;inset:10px;background:linear-gradient(145deg,#c084fc,#a855f7,#7c3aed);border-radius:55% 45% 50% 52% / 60% 58% 42% 40%;box-shadow:0 20px 50px rgba(168,85,247,0.55),inset 0 6px 16px rgba(255,255,255,0.35),inset 0 -4px 12px rgba(0,0,0,0.2);z-index:3;transition:all .3s;overflow:hidden;}
+.monster-body::before{content:'';position:absolute;top:22px;left:22px;right:22px;bottom:22px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);pointer-events:none;}
+.monster-body::after{content:'';position:absolute;top:30%;left:28%;width:22px;height:34px;background:rgba(255,255,255,0.28);border-radius:50%;filter:blur(6px);pointer-events:none;}
+.monster-body.sleeping{background:#4f46e5;filter:brightness(0.6);border-radius:50%;}
+
+/* Ушки — мягкие, пушистые */
+.monster-ear{position:absolute;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:36px solid #c084fc;top:-18px;z-index:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2));transition:all .3s;}
+.monster-ear.left{left:26px;transform:rotate(-22deg);transform-origin:bottom center;}
+.monster-ear.right{right:26px;transform:rotate(22deg);transform-origin:bottom center;}
+.monster-ear.sleeping{border-bottom-color:#4338ca;}
+.monster.happy .monster-ear{transform:rotate(-28deg) scale(1.05);}
+.monster.happy .monster-ear.right{transform:rotate(28deg) scale(1.05);}
+
+/* Глаза — большие, выразительные, с бликами */
+.monster-eyes{position:absolute;top:52px;left:34px;right:34px;height:38px;z-index:6;display:flex;justify-content:space-between;align-items:center;}
+.monster-eye{width:40px;height:40px;background:#fff;border-radius:50%;position:relative;overflow:hidden;border:3px solid rgba(0,0,0,0.06);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all .2s;}
+.monster-eye.blink{height:6px;border-radius:50%/100%;background:#fff;}
+.monster-pupil{position:absolute;width:16px;height:16px;background:#222;border-radius:50%;top:12px;left:12px;transition:left .18s,top .18s;box-shadow:inset -2px -2px 5px rgba(255,255,255,0.5),inset 2px 2px 3px rgba(0,0,0,0.1);}
+.monster-pupil::after{content:'';position:absolute;top:3px;left:3px;width:4px;height:4px;background:#fff;border-radius:50%;}
+.monster-eye.sleeping{background:#3730a3;border-color:transparent;}
+.monster-eye.sleeping .monster-pupil{opacity:0;}
+.monster.happy .monster-eye{box-shadow:0 0 20px rgba(236,72,153,0.4);}
+.monster.love .monster-eye{box-shadow:0 0 25px rgba(249,115,22,0.4);}
+
+/* Брови — выражение эмоций */
+.monster-brow{position:absolute;top:44px;width:30px;height:4px;background:rgba(0,0,0,0.15);border-radius:2px;z-index:7;transition:all .2s;}
+.monster-brow.left{left:34px;}
+.monster-brow.right{right:34px;}
+.monster-brow.angry{background:#ef4444;transform:rotate(12deg);}
+.monster-brow.sad{background:rgba(0,0,0,0.25);transform:rotate(-12deg) scaleY(0.5);}
+
+/* Рот — эмоциональный */
+.monster-mouth{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:44px;height:24px;background:#5b21b6;border-radius:50% 50% 40% 40%/100% 100% 60% 60%;z-index:6;transition:all .25s;overflow:hidden;box-shadow:inset 0 2px 6px rgba(0,0,0,0.3);}
+.monster-mouth::after{content:'';position:absolute;inset:-4px -4px auto auto;background:#fff;border-radius:50%;transform:translateX(-10px);opacity:0.9;}
+.monster-mouth.happy{border-radius:50%;height:42px;width:48px;bottom:38px;background:#22c55e;box-shadow:0 0 16px rgba(34,197,94,0.4);}
+.monster-mouth.sleeping{width:52px;height:16px;border-radius:50%;bottom:46px;background:#3730a3;box-shadow:none;}
+.monster-mouth.talking{animation:talkMouth .15s ease-in-out infinite;}
+.monster-mouth.love{background:#f59e0b;border-radius:50%;height:42px;width:48px;bottom:38px;}
+@keyframes talkMouth{0%,100%{height:24px;}50%{height:10px;}}
+
+/* Лапки — мягкие */
+.monster-arm{position:absolute;width:26px;height:52px;background:#c084fc;border-radius:14px;top:80px;z-index:2;transition:all .3s;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.2));}
+.monster-arm.left{left:-10px;transform:rotate(-20deg);transform-origin:top center;}
+.monster-arm.right{right:-10px;transform:rotate(20deg);transform-origin:top center;}
+.monster-arm.sleeping{background:#4f46e5;}
+.monster-arm.petting{animation:none;transform:rotate(-8deg);}
+.monster-arm.right.petting{transform:rotate(8deg);}
+.monster-arm::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#c084fc;border-radius:50%;}
+
+/* Ножки */
+.monster-leg{position:absolute;width:20px;height:38px;background:#7c3aed;border-radius:10px 10px 6px 6px;bottom:2px;z-index:2;}
+.monster-leg.left{left:46px;}
+.monster-leg.right{right:46px;}
+.monster-leg.sleeping{background:#4338ca;}
+.monster.standing .monster-leg{height:42px;}
+
+/* Хвост */
+.monster-tail{position:absolute;width:16px;height:52px;background:linear-gradient(to bottom,#c084fc,#7c3aed);border-radius:8px;top:88px;right:-8px;transform:rotate(25deg);transform-origin:top right;animation:tailWag 3.5s ease-in-out infinite;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2));}
+@keyframes tailWag{0%,100%{transform:rotate(25deg);}50%{transform:rotate(55deg);}}
+.monster-tail.sleeping{background:linear-gradient(to bottom,#4f46e5,#4338ca);animation:none;transform:rotate(10deg);}
+
+/* Румянец */
+.monster-blush{position:absolute;width:18px;height:12px;background:rgba(244,114,182,0.6);border-radius:50%;top:92px;z-index:4;opacity:0;transition:opacity .3s,transform .3s;filter:blur(2px);}
+.monster-blush.left{left:34px;transform:scale(0.8);}
+.monster-blush.right{right:34px;transform:scale(0.8);}
+.monster.happy .monster-blush{opacity:1;transform:scale(1.1);}
+.monster.love .monster-blush{opacity:1;background:rgba(249,115,22,0.7);}
+
+/* Искры */
+.monster-sparkles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:7;}
+.monster-sparkles .sparkle{position:absolute;font-size:1.4rem;animation:sparkle 1.4s ease-in-out infinite;}
+@keyframes sparkle{0%,100%{transform:scale(0) rotate(0deg);opacity:0;}50%{transform:scale(1.2) rotate(140deg);opacity:1;}}
+
+/* Речевой пузырь */
+.child-speech{position:absolute;top:-60px;left:50%;transform:translate(-50%,0);background:#fff;color:#0f172a;padding:12px 20px;border-radius:20px 20px 20px 6px;font-size:.95rem;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 12px 32px rgba(0,0,0,0.25);z-index:10;border:2px solid #f472b6;}
+.child-speech.show{opacity:1;transform:translate(-50%,-10px);}
+.child-speech::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);border-width:9px;border-style:solid;border-color:#fff transparent transparent transparent;}
+.child-speech::before{content:'';position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);border-width:11px;border-style:solid;border-color:#f472b6 transparent transparent transparent;}
+
+/* Статы */
+.child-stats{display:flex;gap:12px;margin-bottom:16px;justify-content:center;flex-wrap:wrap;}
+.child-stat{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:12px 16px;min-width:100px;text-align:center;transition:all .3s;backdrop-filter:blur(8px);}
+.child-stat:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.35);transform:translateY(-3px);}
+.child-stat .lbl{font-size:.72rem;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;display:block;font-weight:700;}
+.child-stat .val{font-size:1.5rem;font-weight:900;color:#fff;}
+.child-stat .bar{height:6px;background:rgba(255,255,255,0.18);border-radius:4px;margin-top:6px;overflow:hidden;}
+.child-stat .bar-fill{height:100%;background:linear-gradient(90deg,#f472b6,#ec4899,#8b5cf6,#22d3ee);width:80%;transition:width .6s ease;border-radius:4px;}
+
+/* Кнопки действий */
+.child-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.child-act{padding:14px 8px;border-radius:16px;border:none;font-weight:800;font-size:.78rem;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;overflow:hidden;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.9);backdrop-filter:blur(8px);}
+.child-act:active{transform:scale(0.92);}
+.child-act:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.4);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.child-act.feed{border-color:rgba(59,130,246,0.45);color:#60a5fa;background:rgba(59,130,246,0.18);}
+.child-act.feed:hover{background:rgba(59,130,246,0.35);color:#fff;border-color:#93c5fd;}
+.child-act.play{border-color:rgba(245,158,11,0.45);color:#fbbf24;background:rgba(245,158,11,0.18);}
+.child-act.play:hover{background:rgba(245,158,11,0.35);color:#fff;border-color:#fdba74;}
+.child-act.sleep{border-color:rgba(34,197,94,0.45);color:#4ade80;background:rgba(34,197,94,0.18);}
+.child-act.sleep:hover{background:rgba(34,197,94,0.35);color:#fff;border-color:#86efac;}
+.child-act.talk{border-color:rgba(139,92,246,0.45);color:#a78bfa;background:rgba(139,92,246,0.18);}
+.child-act.talk:hover{background:rgba(139,92,246,0.35);color:#fff;border-color:#c4b5fd;}
+.child-act .emoji{font-size:1.6rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));}
+.child-act .name{font-size:.78rem;font-weight:900;letter-spacing:0.2px;}
+.child-act .sub{font-size:.62rem;color:rgba(255,255,255,0.6);}
+
+/* Сообщение */
+.child-msg{text-align:center;margin-bottom:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);font-size:1rem;color:#fff;min-height:56px;display:flex;align-items:center;justify-content:center;transition:all .35s;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+
+/* Достижения */
+.child-ach{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);}
+.child-ach h3{color:#fff;font-size:1.15rem;margin-bottom:12px;text-align:center;}
+.child-ach-list{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.child-ach-item{width:56px;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:rgba(255,255,255,0.5);font-size:.58rem;transition:all .35s;}
+.child-ach-item.unlocked{border-color:#f472b6;color:#f472b6;background:rgba(244,114,182,0.2);transform:scale(1.15);box-shadow:0 6px 18px rgba(244,114,182,0.35);animation:achPop .5s ease-out;}
+@keyframes achPop{from{transform:scale(0.7);opacity:0;}to{transform:scale(1.15);opacity:1;}}
+
+/* Партиклы */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+.particle{position:absolute;width:8px;height:8px;border-radius:50%;animation:particleFly 1.2s ease-out forwards;}
+@keyframes particleFly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0;}}
+
+/* Блокировка кнопок */
+.choice-btn-loading{opacity:.7;pointer-events:none;}
+.toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* Floating monster widget */
+.monster-widget{position:fixed;right:24px;bottom:100px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.monster-widget .monster-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,0.4);transition:all .3s;border:none;}
+.monster-widget .monster-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
+.monster-widget .monster-panel{display:none;position:relative;right:70px;width:260px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;}
+.monster-widget .monster-panel.show{display:block;}
+.monster-widget .monster-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.monster-widget .monster-avatar{font-size:2.4rem;}
+.monster-widget .monster-info{display:flex;flex-direction:column;}
+.monster-widget .monster-name{font-weight:700;font-size:1rem;}
+.monster-widget .monster-stats{display:flex;gap:10px;margin-bottom:14px;}
+.monster-widget .monster-stat{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.monster-widget .monster-stat .lbl{font-size:.7rem;color:var(--muted);display:block;margin-bottom:4px;}
+.monster-widget .monster-stat .val{font-weight:800;font-size:1rem;}
+.monster-widget .monster-actions{display:flex;gap:10px;}
+.monster-widget .monster-act{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;}
+.monster-widget .monster-act.feed{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+.monster-widget .monster-act.feed:hover{background:rgba(59,130,246,0.3);color:#fff;}
+.monster-widget .monster-act.play{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+.monster-widget .monster-act.play:hover{background:rgba(245,158,11,0.3);color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+/* --- Scroll progress, reveal, back to top --- */
+
+/* --- Scroll progress, reveal, back to top --- */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:300;box-shadow:0 0 14px var(--primary-glow);pointer-events:none;}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.js .reveal.in{opacity:1;transform:none;}
+.to-top{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(20px);transition:all .3s;}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{border-color:var(--primary);color:var(--primary);}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Floating monster widget -->
+<div class="monster-widget">
+  <button class="monster-btn" id="monsterBtn" aria-label="Монстрик">👾</button>
+  <div class="monster-panel" id="monsterPanel">
+    <div class="monster-head">
+      <span class="monster-avatar">👾</span>
+      <div class="monster-info">
+        <div class="monster-name">Порти</div>
+        <div style="font-size:.75rem;color:var(--muted);">Ваш помощник</div>
+      </div>
+    </div>
+    <div class="monster-stats">
+      <div class="monster-stat"><span class="lbl">Счастье</span><span class="val" id="monsterHappy">80</span></div>
+      <div class="monster-stat"><span class="lbl">Энергия</span><span class="val" id="monsterEnergy">60</span></div>
+    </div>
+    <div class="monster-actions">
+      <button class="monster-act feed" id="monsterFeed" onclick="monsterFeed()">Кормить</button>
+      <button class="monster-act play" id="monsterPlay" onclick="monsterPlay()">Играть</button>
+    </div>
+    <div style="margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center;" id="monsterMsg"></div>
+  </div>
+</div>
+
+<div id="gameToast" style="position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);display:none;"></div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <a href="index.html" class="logo" onclick="location.href='index.html'">Po<span>Rtfoliooo</span></a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">🌙 Тема</button>
+      <a href="index.html" class="btn ghost sm">На главную</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container" style="padding-top:24px;padding-bottom:60px;">
+
+  <!-- Экран выбора режима -->
+  <div id="screen-mode" style="text-align:center;padding:70px 20px;">
+    <span class="ico" style="font-size:4.5rem;display:block;margin-bottom:20px;">🎮</span>
+    <h1 id="modeTitle">Business Quest</h1>
+    <p id="modeSub" style="color:var(--muted);max-width:520px;margin:0 auto 36px;line-height:1.75;font-size:1.05rem;">Выберите режим: бизнес-симуляция с решениями руководителя, или спокойная игрушка с монстриком.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:360px;margin:0 auto;">
+      <button class="btn premium full" onclick="startMode('adult')">
+        <span style="font-size:1.5rem;margin-right:10px;">💼</span> Взрослый вариант — бизнес-симуляция
+      </button>
+      <button class="btn ghost full" onclick="startMode('child')">
+        <span style="font-size:1.5rem;margin-right:10px;">👾</span> Детский вариант — игра с монстриком
+      </button>
+    </div>
+  </div>
+
+  <!-- Взрослый режим: интро -->
+  <div id="screen-intro" class="intro" style="display:none;position:relative;">
+    <button class="btn ghost sm" style="position:absolute;top:16px;left:16px;width:auto;" onclick="backToMode()">← Назад</button>
+    <span class="ico">🎮</span>
+    <h1>Business Quest</h1>
+    <p>Интерактивная бизнес-симуляция: управляйте компанией, принимайте решения и попробуйте инструменты PoRtfoliooo в действии.</p>
+    <div class="features">
+      <div class="feature"><span class="ok">✓</span> 5 интерактивных испытаний с мини-играми</div>
+      <div class="feature"><span class="ok">✓</span> Виртуальный бюджет, время и репутация</div>
+      <div class="feature"><span class="ok">✓</span> Система достижений и уровней</div>
+      <div class="feature"><span class="ok">✓</span> Случайные события и сценарии</div>
+      <div class="feature"><span class="ok">✓</span> Персональные рекомендации в конце</div>
+    </div>
+    <div class="diff-opts" style="margin-bottom:24px;">
+      <div class="diff-opt selected" data-diff="easy"><span class="lvl">Лёгкий</span><span class="name">Старт</span><span class="desc">+20% ресурсов</span></div>
+      <div class="diff-opt" data-diff="medium"><span class="lvl">Средний</span><span class="name">Предприниматель</span><span class="desc">Стандарт</span></div>
+      <div class="diff-opt" data-diff="hard"><span class="lvl">Сложный</span><span class="name">Титул</span><span class="desc">-20% ресурсов</span></div>
+    </div>
+    <button class="btn premium full" onclick="startGame()">Начать игру</button>
+  </div>
+
+  <!-- Взрослый режим: игра -->
+  <div id="screen-game" style="display:none;">
+    <div style="display:flex;justify-content:flex-start;margin-bottom:16px;">
+      <button class="btn ghost sm" style="width:auto;" onclick="backToMode()">← Назад к выбору режима</button>
+    </div>
+    <div class="resources">
+      <div class="res" id="res-budget"><div class="lbl">Бюджет</div><div class="val count" id="val-budget">100 000</div><div class="delta" id="delta-budget"></div></div>
+      <div class="res" id="res-time"><div class="lbl">Время</div><div class="val count" id="val-time">100</div><div class="delta" id="delta-time"></div></div>
+      <div class="res" id="res-rep"><div class="lbl">Репутация</div><div class="val count" id="val-rep">50</div><div class="delta" id="delta-rep"></div></div>
+      <div class="res" id="res-level"><div class="lbl">Уровень</div><div class="val count" id="val-level">1</div><div class="delta" id="delta-level"></div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="row"><span id="prog-lbl">Испытание 1 из 5</span><span id="prog-pct">0%</span></div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    </div>
+    <div id="challenge-container"></div>
+    <div id="result-panel" class="result-panel"></div>
+  </div>
+
+  <!-- Детский режим -->
+  <div id="screen-child" class="child-mode" style="display:none;">
+    <div class="child-header">
+      <div class="logo" style="font-size:1.1rem;">Po<span>Rtfoliooo</span></div>
+      <button class="btn ghost sm" onclick="backToMode()">← Назад</button>
+    </div>
+    <div class="child-stats">
+      <div class="child-stat"><span class="lbl">Счастье</span><span class="val" id="child-happy">80</span><div class="bar"><div class="bar-fill" id="child-happy-bar"></div></div></div>
+      <div class="child-stat"><span class="lbl">Сытость</span><span class="val" id="child-full">70</span><div class="bar"><div class="bar-fill" id="child-full-bar"></div></div></div>
+      <div class="child-stat"><span class="lbl">Энергия</span><span class="val" id="child-energy">60</span><div class="bar"><div class="bar-fill" id="child-energy-bar"></div></div></div>
+    </div>
+    <div class="child-msg" id="child-msg">Привет! Я твой монстрик. Поиграй со мной!</div>
+      <div class="monster-scene" id="monster-scene">
+        <div class="monster-shadow"></div>
+        <div class="child-speech" id="childSpeech"></div>
+        <div class="monster" id="monster" onclick="petMonster()">
+          <div class="monster-ear left"></div>
+          <div class="monster-ear right"></div>
+          <div class="monster-arm left"></div>
+          <div class="monster-arm right"></div>
+          <div class="monster-brow left"></div>
+          <div class="monster-brow right"></div>
+          <div class="monster-eyes">
+            <div class="monster-eye" id="eyeL"><div class="monster-pupil" id="pupilL"></div></div>
+            <div class="monster-eye" id="eyeR"><div class="monster-pupil" id="pupilR"></div></div>
+          </div>
+          <div class="monster-body" id="monsterBody">
+            <div class="monster-blush left"></div>
+            <div class="monster-blush right"></div>
+            <div class="monster-mouth" id="monsterMouth"></div>
+          </div>
+          <div class="monster-leg left"></div>
+          <div class="monster-leg right"></div>
+          <div class="monster-tail"></div>
+          <div class="monster-sparkles" id="happy"></div>
+        </div>
+      </div>
+    <div class="child-actions">
+      <button class="child-act feed" id="btnFeed" onclick="feedMonster()">
+        <span class="emoji">🍎</span><span class="name">Кормить</span><span class="sub">+сытость</span>
+      </button>
+      <button class="child-act play" id="btnPlay" onclick="playMonster()">
+        <span class="emoji">🎾</span><span class="name">Играть</span><span class="sub">+счастье</span>
+      </button>
+      <button class="child-act talk" id="btnTalk" onclick="talkMonster()">
+        <span class="emoji">💬</span><span class="name">Говорить</span><span class="sub">болтать</span>
+      </button>
+      <button class="child-act sleep" id="btnSleep" onclick="sleepMonster()">
+        <span class="emoji">😴</span><span class="name">Спать</span><span class="sub">+энергия</span>
+      </button>
+    </div>
+    <div class="child-ach">
+      <h3>Достижения монстрика</h3>
+      <div class="child-ach-list" id="childAchList"></div>
+    </div>
+  </div>
+
+  <!-- Экран результатов (взрослый) -->
+  <div id="screen-final" class="final">
+    <button class="btn ghost sm" style="position:absolute;top:16px;left:16px;width:auto;" onclick="backToMode()">← Назад</button>
+    <div class="score" id="final-score">0</div>
+    <h2 id="final-title">Компания завершила квест</h2>
+    <p id="final-sub">Ваш виртуальный бизнес прошёл все испытания.</p>
+    <div class="achievements" id="final-ach"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="lbl">Итоговый счёт</div><div class="val" id="st-score">0</div></div>
+      <div class="stat-box"><div class="lbl">Бюджет</div><div class="val" id="st-budget">0</div></div>
+      <div class="stat-box"><div class="lbl">Репутация</div><div class="val" id="st-rep">0</div></div>
+      <div class="stat-box"><div class="lbl">Уровень</div><div class="val" id="st-level">1</div></div>
+    </div>
+    <div class="recs" id="final-recs">
+      <h4>Рекомендуемые инструменты PoRtfoliooo</h4>
+      <ul id="recs-list"></ul>
+    </div>
+    <div class="final-actions">
+      <button class="btn premium full" onclick="restartGame()">Играть снова</button>
+      <button class="btn ghost full" onclick="showAchievements()">Мои достижения</button>
+      <button class="btn ghost full" onclick="location.href='../onboarding.html'">Подобрать инструменты для моего бизнеса</button>
+      <button class="btn ghost full" onclick="location.href='../index.html'">Вернуться на главную</button>
+    </div>
+  </div>
+
+  <!-- Экран достижений (взрослый) -->
+  <div id="screen-ach" class="ach-screen">
+    <button class="btn ghost sm" style="width:auto;position:absolute;top:24px;left:24px;" onclick="showFinal()">← Назад к результатам</button>
+    <h2>Достижения</h2>
+    <p>Разблокированные награды за прохождение Business Quest</p>
+    <div class="ach-list" id="ach-list"></div>
+    <div style="margin-top:28px;">
+      <button class="btn premium full" onclick="restartGame()">Играть снова</button>
+      <button class="btn ghost full" onclick="showFinal()">К результатам</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="particles" id="particles"></div>
+
+<script>
+// ---------- Прогресс скролла, reveal, наверх ----------
+document.documentElement.classList.add('js');
+const progressBar=document.getElementById('progressBar'), toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  if(progressBar) progressBar.style.width=(max>0?(st/max*100):0)+'%';
+  if(toTop) toTop.classList.toggle('show',st>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(toTop) toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const revealEls=document.querySelectorAll('.card,.stat,.ach-item,.choice-btn');
+revealEls.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+} else { revealEls.forEach(el=>el.classList.add('in')); }
+
+/* ---------- Тема ---------- */
+const root=document.documentElement;
+const tg=document.getElementById('themeToggle');
+const s=localStorage.getItem('po_theme');
+if(s) root.setAttribute('data-theme',s);
+else root.setAttribute('data-theme','dark');
+tg.innerHTML = root.getAttribute('data-theme')==='dark' ? '☀️ Светлая' : '🌙 Тёмная';
+tg.onclick=()=>{
+  const d=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme', d?'light':'dark');
+  localStorage.setItem('po_theme', d?'light':'dark');
+  tg.innerHTML = d?'🌙 Тёмная':'☀️ Светлая';
+  showToast(d ? 'Переключено на тёмную тему' : 'Переключено на светлую тему');
+};
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+/* ---------- Партикл-эффекты ---------- */
+function spawnParticles(x, y, count = 8, color = '#8b5cf6') {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.backgroundColor = color;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    const tx = (Math.random() - 0.5) * 140;
+    const ty = (Math.random() - 0.5) * 140 - 50;
+    p.style.setProperty('--tx', tx + 'px');
+    p.style.setProperty('--ty', ty + 'px');
+    p.style.animationDelay = (Math.random() * 0.25) + 's';
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 1150);
+  }
+}
+
+/* ---------- Режим взрослый/детский ---------- */
+const urlParams = new URLSearchParams(location.search);
+const forcedMode = urlParams.get('mode');
+
+function startMode(mode){
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, 14, '#8b5cf6');
+  document.getElementById('screen-mode').style.display='none';
+  if(mode==='child'){
+    document.getElementById('screen-child').style.display='block';
+    initChildMode();
+  } else {
+    document.getElementById('screen-intro').style.display='block';
+  }
+}
+if(forcedMode==='child' || forcedMode==='adult'){
+  document.getElementById('screen-mode').style.display='none';
+  if(forcedMode==='child'){
+    document.getElementById('screen-child').style.display='block';
+    initChildMode();
+  } else {
+    document.getElementById('screen-intro').style.display='block';
+  }
+}
+function backToMode(){
+  document.getElementById('screen-intro').style.display='none';
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-final').style.display='none';
+  document.getElementById('screen-child').style.display='none';
+  document.getElementById('screen-ach').style.display='none';
+  document.getElementById('screen-mode').style.display='block';
+}
+
+/* ---------- Взрослый режим: состояние ---------- */
+const state = {
+  diff: 'easy',
+  budget: 100000,
+  time: 100,
+  rep: 50,
+  level: 1,
+  score: 0,
+  step: 0,
+  maxStep: 5,
+  choices: [],
+  unlocked: new Set(),
+  events: [],
+  history: []
+};
+
+const DIFF_MOD = {
+  easy: {budget:1.2, time:1.2, rep:1.0},
+  medium: {budget:1.0, time:1.0, rep:1.0},
+  hard: {budget:0.8, time:0.8, rep:1.0}
+};
+
+const ACHIEVEMENTS = [
+  {id:'first', name:'Первый шаг', icon:'🎯', desc:'Пройти первое испытание', cond:s=>s.step>=1},
+  {id:'finisher', name:'Финишер', icon:'🏁', desc:'Пройти все 5 испытаний', cond:s=>s.step>=5},
+  {id:'rich', name:'Бюджетный эксперт', icon:'💰', desc:'Завершить с бюджетом выше 150 000', cond:s=>s.budget>150000},
+  {id:'rep', name:'Лучшая репутация', icon:'⭐', desc:'Завершить с репутацией выше 80', cond:s=>s.rep>80},
+  {id:'time', name:'Эффективный менеджер', icon:'⏱️', desc:'Завершить с временем выше 70', cond:s=>s.time>70},
+  {id:'lucky', name:'Везунчик', icon:'🍀', desc:'Получить положительное случайное событие', cond:s=>s.events.some(e=>e.good)}
+];
+
+const CHALLENGES = [
+  {
+    id:1,
+    title:'Испытание 1: Управление заявками',
+    text:'Клиенты шлют заявки — нужно быстро определить, какие взять в работу. Кликните по заявкам, чтобы обработать их (нужно 3 шт.).',
+    mini: 'leads',
+    choices:[
+      {text:'Обработать быстро — CRM с автооткликом', tag:'CRM', cons:{budget:-15000, rep:+15, time:-10, score:+25}, msg:'CRM с фильтрами и поиском сортирует заявки. Менеджеры работают эффективнее.'},
+      {text:'Обработать вручную — перезвонить каждому', tag:'Ручная работа', cons:{budget:0, rep:+5, time:-20, score:+10}, msg:'Время ушло на обзвон, часть клиентов устала ждать.'},
+      {text:'Игнорировать часть заявок', tag:'Риск', cons:{budget:0, rep:-15, time:+10, score:-10}, msg:'Клиенты ушли к конкурентам из-за бездействия.'}
+    ]
+  },
+  {
+    id:2,
+    title:'Испытание 2: Складской учёт',
+    text:'Товар поступил на склад. Перетащите коробки на полки, чтобы разместить их правильно (нужно 3 шт.).',
+    mini: 'warehouse',
+    choices:[
+      {text:'Автоматизировать складской учёт', tag:'Склад', cons:{budget:-20000, rep:+10, time:-5, score:+25}, msg:'Остатки под контролем, остаток ниже нормы — уведомление пришло вовремя.'},
+      {text:'Учитывать в Excel вручную', tag:'Excel', cons:{budget:0, rep:-5, time:-15, score:+5}, msg:'Ошибка в остатках — товар закончился неожиданно.'},
+      {text:'Не учитывать остатки', tag:'Без учёта', cons:{budget:-10000, rep:-10, time:+10, score:-15}, msg:'Перепродали то, чего нет на складе.'}
+    ]
+  },
+  {
+    id:3,
+    title:'Испытание 3: Воронка продаж',
+    text:'Постройте воронку продаж — перетащите этапы в правильном порядке (Лид → Сделка → Оплата → Доставка).',
+    mini: 'funnel',
+    choices:[
+      {text:'Настроить автоматизацию воронки', tag:'Автоматизация', cons:{budget:-15000, rep:+15, time:-5, score:+30}, msg:'Сделки перетекают между этапами без участия менеджеров.'},
+      {text:'Вести воронку в блокноте', tag:'Блокнот', cons:{budget:0, rep:-10, time:-10, score:+5}, msg:'Сделки теряются между этапами.'},
+      {text:'Не использовать воронку', tag:'Без воронки', cons:{budget:0, rep:-15, time:+10, score:-10}, msg:'Не понятно, на каком этапе заказ.'}
+    ]
+  },
+  {
+    id:4,
+    title:'Испытание 4: Финансовое планирование',
+    text:'Решите, как распределить бюджет на месяц. Кликните на приоритетные статьи расходов.',
+    choices:[
+      {text:'Инвестировать в маркетинг и привлечение клиентов', tag:'Маркетинг', cons:{budget:-30000, rep:+10, time:-5, score:+25}, msg:'Приток новых клиентов покрыл затраты на рекламу.'},
+      {text:'Нанять сотрудников и развивать команду', tag:'Команда', cons:{budget:-40000, rep:+5, time:-10, score:+20}, msg:'Команда выросла, но бюджет сократился.'},
+      {text:'Сохранить деньги на Unexpected расходы', tag:'Резерв', cons:{budget:-5000, rep:0, time:+5, score:+10}, msg:'Безопасность есть, но рост медленный.'}
+    ]
+  },
+  {
+    id:5,
+    title:'Испытание 5: Крупный клиент и документы',
+    text:'Крупный сетевик хочет договор. Юристы заняты — используйте шаблоны документов и подпишите сейчас, или подождите?',
+    choices:[
+      {text:'Использовать шаблоны и подписать сейчас', tag:'Документы', cons:{budget:+100000, rep:+25, time:-15, score:+40}, msg:'Договор подписан через конструктор документов. Крупный клиент в базе!'},
+      {text:'Подождать юристов месяц', tag:'Ожидание', cons:{budget:0, rep:-10, time:+10, score:+5}, msg:'Клиент ушёл к конкурентам.'},
+      {text:'Отказаться из-за риска', tag:'Безопасность', cons:{budget:0, rep:+5, time:+5, score:-10}, msg:'Репутация сохранена, но упущена выгода.'}
+    ]
+  }
+];
+
+const RANDOM_EVENTS = [
+  {text:'Ваш пост в соцсетях стал вирусным. Пришли новые лиды!', good:true, cons:{budget:+10000, rep:+10, score:+10}},
+  {text:'Технический сбой на сайте на 2 часа.', good:false, cons:{budget:-5000, rep:-5, time:-5, score:-5}},
+  {text:'Партнёр рекомендовал вашу компанию коллегам.', good:true, cons:{rep:+15, score:+10}},
+  {text:'Конкурент снизил цены. Клиенты сомневаются.', good:false, cons:{budget:-10000, rep:-5, score:-10}}
+];
+
+function applyDifficulty(){
+  const m = DIFF_MOD[state.diff];
+  state.budget = Math.floor(100000 * m.budget);
+  state.time = Math.floor(100 * m.time);
+  state.rep = Math.floor(50 * m.rep);
+  state.level = 1;
+  state.score = 0;
+  state.step = 0;
+  state.choices = [];
+  state.unlocked = new Set();
+  state.events = [];
+  state.history = [];
+}
+
+function clamp(v,min=0,max=999999){return Math.max(min,Math.min(max,v));}
+
+function updateResources(deltas, el){
+  if(deltas.budget!==0){state.budget=clamp(state.budget+deltas.budget);}
+  if(deltas.time!==0){state.time=clamp(state.time+deltas.time,0,1000);}
+  if(deltas.rep!==0){state.rep=clamp(state.rep+deltas.rep,0,100);}
+  if(deltas.score!==0){state.score=clamp(state.score+deltas.score);}
+  state.level = 1 + Math.floor(state.score/50);
+
+  animateValue('val-budget', state.budget);
+  animateValue('val-time', state.time);
+  animateValue('val-rep', state.rep);
+  animateValue('val-level', state.level);
+
+  showDelta('delta-budget', deltas.budget);
+  showDelta('delta-time', deltas.time);
+  showDelta('delta-rep', deltas.rep);
+  showDelta('delta-level', state.level - (el? parseInt(el.dataset.prevLevel||1) : 1));
+
+  document.getElementById('val-budget').classList.add('updating');
+  setTimeout(()=>document.getElementById('val-budget').classList.remove('updating'), 400);
+
+  updateProgress();
+  checkAchievements();
+}
+
+function showDelta(id, v){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.textContent = (v>0?'+':'') + v;
+  el.className = 'delta ' + (v>0?'pos': v<0?'neg':'');
+  el.style.opacity='1';
+  setTimeout(()=>el.style.opacity='0', 1500);
+}
+
+function animateValue(id, target){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.textContent = target;
+}
+
+function updateProgress(){
+  const pct = (state.step/state.maxStep)*100;
+  document.getElementById('bar-fill').style.width = pct+'%';
+  document.getElementById('prog-lbl').textContent = `Испытание ${state.step} из ${state.maxStep}`;
+  document.getElementById('prog-pct').textContent = Math.round(pct)+'%';
+}
+
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(a=>{
+    if(!state.unlocked.has(a.id) && a.cond(state)){
+      state.unlocked.add(a.id);
+      showToast('Достижение разблокировано: '+a.name+' '+a.icon);
+      spawnParticles(window.innerWidth/2, 80, 10, '#8b5cf6');
+    }
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast ok';
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none', 2500);
+}
+
+function renderGame(){
+  if(state.step >= state.maxStep){
+    showFinal();
+    return;
+  }
+  const ch = CHALLENGES[state.step];
+  
+  let miniHtml = '';
+  if(ch.mini === 'leads'){
+    miniHtml = `
+      <div class="mini-game" id="mini-${ch.mini}">
+        <h4>📥 Обработка заявок</h4>
+        <div class="click-area" id="leads-area" onclick="handleLeadClick(this)">
+          <span class="big">📬</span>
+          <div class="txt">Нажмите на заявку, чтобы обработать</div>
+          <div style="margin-top:10px;font-size:.85rem;color:var(--muted);" id="leads-count">Обработано: <span id="leads-num">0</span>/3</div>
+        </div>
+        <div class="leads" id="leads-container">
+          <div class="lead" data-id="1">👤</div>
+          <div class="lead" data-id="2">👤</div>
+          <div class="lead" data-id="3">👤</div>
+          <div class="lead" data-id="4">👤</div>
+          <div class="lead" data-id="5">👤</div>
+        </div>
+        <div style="font-size:.85rem;color:var(--muted);">Цель: обработать 3 заявки из 5</div>
+      </div>
+    `;
+  } else if(ch.mini === 'warehouse'){
+    miniHtml = `
+      <div class="mini-game" id="mini-${ch.mini}">
+        <h4>📦 Складской учёт</h4>
+        <p style="color:var(--muted);font-size:.95rem;margin-bottom:14px;">Перетащите коробки на пустые полки (нужно 3 шт.):</p>
+        <div class="inv-grid">
+          <div class="item" draggable="true" ondragstart="dragStart(event)" data-item="box1"><span class="emoji">📦</span>Коробка A</div>
+          <div class="item" draggable="true" ondragstart="dragStart(event)" data-item="box2"><span class="emoji">📦</span>Коробка B</div>
+          <div class="item" draggable="true" ondragstart="dragStart(event)" data-item="box3"><span class="emoji">📦</span>Коробка C</div>
+          <div class="item" draggable="true" ondragstart="dragStart(event)" data-item="box4"><span class="emoji">📦</span>Коробка D</div>
+        </div>
+        <div class="shelf">
+          <div class="shelf-slot" id="slot1" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          <div class="shelf-slot" id="slot2" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          <div class="shelf-slot" id="slot3" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--muted);">Размещено: <span id="warehouse-count">0</span>/3</div>
+      </div>
+    `;
+  } else if(ch.mini === 'funnel'){
+    miniHtml = `
+      <div class="mini-game" id="mini-${ch.mini}">
+        <h4>🔄 Воронка продаж</h4>
+        <p style="color:var(--muted);font-size:.95rem;margin-bottom:14px;">Перетащите этапы в правильном порядке:</p>
+        <div class="funnel">
+          <div class="funnel-step" draggable="true" ondragstart="dragStart(event)" data-item="lead"><span class="drag">🎯</span>Лид</div>
+          <div class="funnel-step" draggable="true" ondragstart="dragStart(event)" data-item="deal"><span class="drag">🤝</span>Сделка</div>
+          <div class="funnel-step" draggable="true" ondragstart="dragStart(event)" data-item="pay"><span class="drag">💳</span>Оплата</div>
+          <div class="funnel-step" draggable="true" ondragstart="dragStart(event)" data-item="ship"><span class="drag">🚚</span>Доставка</div>
+        </div>
+        <div style="font-size:.85rem;color:var(--muted);">Порядок: Лид → Сделка → Оплата → Доставка</div>
+      </div>
+    `;
+  }
+
+  document.getElementById('challenge-container').innerHTML = `
+    <div class="challenge">
+      <div class="num">${ch.id}</div>
+      <h3>${ch.title}</h3>
+      <p>${ch.text}</p>
+      ${miniHtml}
+      <div class="choices">
+        ${ch.choices.map((c,i)=>`
+          <div class="choice" onclick="choose(${state.step},${i})" ${ch.mini?'disabled':''}>
+            <span class="ico">${['💼','⚡','⚠️','📦','🤝','📄'][i%6]}</span>
+            <span>${c.text}</span>
+            <span class="tag">${c.tag}</span>
+            <div class="cons" id="cons-${state.step}-${i}">
+              ${c.msg}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('result-panel').style.display='none';
+  document.getElementById('val-budget').dataset.prevLevel = state.level;
+  
+  if(ch.mini){
+    document.querySelectorAll('.choice').forEach(c=>c.classList.add('disabled'));
+  }
+}
+
+let draggedItem = null;
+let leadsProcessed = 0;
+let warehousePlaced = 0;
+
+function dragStart(e){
+  draggedItem = e.target;
+  e.dataTransfer.setData('item', e.target.dataset.item);
+  setTimeout(()=>e.target.classList.add('item-active'), 0);
+}
+
+function allowDrop(e){
+  e.preventDefault();
+}
+
+function drop(e){
+  e.preventDefault();
+  const slot = e.target.closest('.shelf-slot');
+  if(!slot || slot.classList.contains('filled')) return;
+  const itemId = e.dataTransfer.getData('item');
+  const item = document.querySelector(`.item[data-item="${itemId}"]`);
+  if(!item) return;
+  slot.classList.add('filled');
+  slot.innerHTML = item.querySelector('.emoji').textContent;
+  item.style.display='none';
+  warehousePlaced++;
+  document.getElementById('warehouse-count').textContent = warehousePlaced;
+  const rect = slot.getBoundingClientRect();
+  spawnParticles(rect.left + 40, rect.top + 40, 6, '#4ade80');
+  if(warehousePlaced >= 3){
+    unlockChoices('warehouse');
+  }
+}
+
+function handleLeadClick(el){
+  if(leadsProcessed >= 3) return;
+  const container = document.getElementById('leads-container');
+  const leads = container.querySelectorAll('.lead');
+  let processed = 0;
+  leads.forEach(l=>{
+    if(!l.classList.contains('done') && !l.classList.contains('processing') && processed < 3){
+      l.classList.add('processing');
+      const rect = l.getBoundingClientRect();
+      spawnParticles(rect.left + 38, rect.top + 38, 4, '#8b5cf6');
+      setTimeout(()=>{
+        l.classList.remove('processing');
+        l.classList.add('done');
+        leadsProcessed++;
+        document.getElementById('leads-num').textContent = leadsProcessed;
+        if(leadsProcessed >= 3){
+          unlockChoices('leads');
+        }
+      }, 800);
+      processed++;
+    }
+  });
+}
+
+function unlockChoices(type){
+  document.querySelectorAll('.choice').forEach(c=>{
+    c.classList.remove('disabled');
+  });
+  showToast('Мини-испытание пройдено! Можно выбирать решение.');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, 10, '#22d3ee');
+}
+
+let currentChoiceIndex = -1;
+let currentChallengeIdx = -1;
+
+function choose(ci, choiceIdx){
+  currentChallengeIdx = ci;
+  currentChoiceIndex = choiceIdx;
+  const ch = CHALLENGES[ci];
+  const c = ch.choices[choiceIdx];
+
+  document.querySelectorAll('.choice').forEach((el,i)=>{
+    el.classList.remove('selected');
+    el.querySelector('.cons').classList.remove('show');
+    if(i===choiceIdx){
+      el.classList.add('selected','btn-click','flash');
+      el.querySelector('.cons').classList.add('show');
+      el.querySelector('.cons').innerHTML = '<b>Последствия:</b> ' + c.msg;
+      const rect = el.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width/2, rect.top + rect.height/2, 10, '#8b5cf6');
+    }
+  });
+
+  setTimeout(()=>{
+    if(document.getElementById('btn-continue')) return;
+    const btn = document.createElement('button');
+    btn.id='btn-continue';
+    btn.className='btn premium btn-cont';
+    btn.textContent='Продолжить →';
+    btn.onclick = ()=> applyChoice(ci, choiceIdx);
+    document.querySelector('.choices').appendChild(btn);
+  }, 600);
+}
+
+function applyChoice(ci, choiceIdx){
+  const ch = CHALLENGES[ci];
+  const c = ch.choices[choiceIdx];
+
+  if(Math.random()<0.3){
+    const ev = RANDOM_EVENTS[Math.floor(Math.random()*RANDOM_EVENTS.length)];
+    state.events.push(ev);
+    if(ev.good){
+      showToast('🎉 ' + ev.text);
+      spawnParticles(window.innerWidth/2, 80, 10, '#fbbf24');
+    } else {
+      showToast('⚠️ ' + ev.text);
+    }
+  }
+
+  applyResourceDelta(c.cons);
+  state.choices.push({ch:ch.id, choice:choiceIdx});
+  state.step++;
+  state.history.push({challenge:ch.title, choice:c.text, cons:c.cons});
+
+  const saved = JSON.stringify([...state.unlocked]);
+  localStorage.setItem('po_achievements', saved);
+
+  const rp = document.getElementById('result-panel');
+  const consHtml = [];
+  if(c.cons.budget!==0) consHtml.push(`<div class="change"><span class="lbl">Бюджет</span><span class="val ${c.cons.budget>0?'pos':c.cons.budget<0?'neg':''}">${c.cons.budget>0?'+':''}${c.cons.budget}</span></div>`);
+  if(c.cons.rep!==0) consHtml.push(`<div class="change"><span class="lbl">Репутация</span><span class="val ${c.cons.rep>0?'pos':c.cons.rep<0?'neg':''}">${c.cons.rep>0?'+':''}${c.cons.rep}</span></div>`);
+  if(c.cons.time!==0) consHtml.push(`<div class="change"><span class="lbl">Время</span><span class="val ${c.cons.time>0?'pos':c.cons.time<0?'neg':''}">${c.cons.time>0?'+':''}${c.cons.time}</span></div>`);
+  if(c.cons.score!==0) consHtml.push(`<div class="change"><span class="lbl">Очки</span><span class="val pos">+${c.cons.score}</span></div>`);
+
+  rp.innerHTML = `
+    <h3>Результат выбора</h3>
+    <p>${c.msg}</p>
+    <div class="changes">${consHtml.join('')}</div>
+    <button class="btn premium btn-cont" onclick="nextStep()">Следующее испытание →</button>
+  `;
+  rp.style.display='block';
+  document.getElementById('btn-continue').remove();
+  updateResources({budget:c.cons.budget,time:c.cons.time,rep:c.cons.rep,score:c.cons.score}, null);
+}
+
+function applyResourceDelta(d){
+  if(!d) return;
+  if(d.budget!==0){ state.budget=clamp(state.budget+d.budget); pulseRes('val-budget'); }
+  if(d.time!==0){ state.time=clamp(state.time+d.time,0,1000); pulseRes('val-time'); }
+  if(d.rep!==0){ state.rep=clamp(state.rep+d.rep,0,100); pulseRes('val-rep'); }
+  if(d.score!==0){ state.score=clamp(state.score+d.score); pulseRes('val-level'); }
+  state.level = 1 + Math.floor(state.score/50);
+  animateValue('val-budget', state.budget);
+  animateValue('val-time', state.time);
+  animateValue('val-rep', state.rep);
+  animateValue('val-level', state.level);
+  updateProgress();
+  checkAchievements();
+}
+function pulseRes(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.classList.add('resource-pulse');
+  setTimeout(()=>el.classList.remove('resource-pulse'),600);
+}
+
+function nextStep(){
+  document.getElementById('result-panel').style.display='none';
+  leadsProcessed = 0;
+  warehousePlaced = 0;
+  renderGame();
+}
+
+function startGame(){
+  applyDifficulty();
+  updateResources({budget:0,time:0,rep:0,score:0}, null);
+  document.getElementById('screen-intro').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  renderGame();
+}
+
+function restartGame(){
+  applyDifficulty();
+  leadsProcessed = 0;
+  warehousePlaced = 0;
+  document.getElementById('screen-final').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  renderGame();
+}
+
+function showFinal(){
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-final').style.display='block';
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, 24, '#8b5cf6');
+
+  const bonus = Math.floor((state.budget/100000)*20) + state.rep + Math.floor(state.time);
+  const total = state.score + bonus;
+  document.getElementById('final-score').textContent = total;
+  document.getElementById('st-score').textContent = total;
+  document.getElementById('st-budget').textContent = state.budget.toLocaleString()+' ₽';
+  document.getElementById('st-rep').textContent = state.rep;
+  document.getElementById('st-level').textContent = state.level;
+
+  const achBox = document.getElementById('final-ach');
+  achBox.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const unlocked = state.unlocked.has(a.id);
+    achBox.innerHTML += `
+      <div class="ach ${unlocked?'unlocked':''}">
+        <span class="ico">${a.icon}</span>
+        <div style="font-weight:700;font-size:.8rem;">${a.name}</div>
+        <div style="font-size:.7rem;opacity:.7;">${unlocked?'Получено':'Заблокировано'}</div>
+      </div>
+    `;
+  });
+
+  const recs = [];
+  if(state.rep<60) recs.push('CRM — для управления клиентами и репутацией');
+  if(state.budget<120000) recs.push('Финансы — для планирования бюджета и доходов');
+  if(state.time<60) recs.push('Автоматизация — для экономии времени на рутину');
+  if(state.level<2) recs.push('Проекты и задачи — для управления командой');
+  if(recs.length===0) recs.push('Все модули платформы подходят вашему уровню');
+
+  document.getElementById('recs-list').innerHTML = recs.map(r=>`<li>• ${r}</li>`).join('');
+
+  document.getElementById('final-title').textContent = total>150 ? 'Отличный результат!' : total>100 ? 'Хороший старт' : 'Есть куда расти';
+  document.getElementById('final-sub').textContent = total>150 ?
+    'Ваша виртуальная компания процветает. Вы уверенно принимаете решения.' :
+    total>100 ?
+    'Вы справляетесь с большинством задач, но есть точки роста.' :
+    'Некоторые решения требуют пересмотра. Попробуйте ещё раз!';
+}
+
+function showAchievements(){
+  document.getElementById('screen-final').style.display='none';
+  document.getElementById('screen-ach').style.display='block';
+  const list = document.getElementById('ach-list');
+  list.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const unlocked = state.unlocked.has(a.id);
+    list.innerHTML += `
+      <div class="ach-item ${unlocked?'': 'locked'}">
+        <span class="ico">${a.icon}</span>
+        <h4>${a.name}</h4>
+        <p>${a.desc}</p>
+      </div>
+    `;
+  });
+}
+
+const savedAch = localStorage.getItem('po_achievements');
+if(savedAch){
+  try{ state.unlocked = new Set(JSON.parse(savedAch)); }catch(e){}
+}
+
+document.querySelectorAll('.diff-opt').forEach(el=>{
+  el.onclick=()=>{
+    document.querySelectorAll('.diff-opt').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    state.diff = el.dataset.diff;
+  };
+});
+
+/* ---------- Детский режим: монстрик Talking Tom стиль ---------- */
+let childState = {
+  happy: 80,
+  full: 70,
+  energy: 60,
+  achievements: new Set(),
+  feedCount: 0,
+  playCount: 0,
+  sleepCount: 0,
+  talkTimer: 0
+};
+
+const CHILD_ACHIEVEMENTS = [
+  {id:'first_feed', name:'Первое кормление', icon:'🍎', cond:s=>s.feedCount>=1},
+  {id:'first_play', name:'Первая игра', icon:'🎾', cond:s=>s.playCount>=1},
+  {id:'first_sleep', name:'Первый сон', icon:'😴', cond:s=>s.sleepCount>=1},
+  {id:'happy_max', name:'Максимальное счастье', icon:'✨', cond:s=>s.happy>=100},
+  {id:'full_max', name:'Полный живот', icon:'🍽️', cond:s=>s.full>=100},
+  {id:'energy_max', name:'Полная энергия', icon:'⚡', cond:s=>s.energy>=100}
+];
+
+function initChildMode(){
+  childState = {
+    happy: 80,
+    full: 70,
+    energy: 60,
+    achievements: new Set(),
+    feedCount: 0,
+    playCount: 0,
+    sleepCount: 0,
+    talkTimer: 0
+  };
+  const saved = localStorage.getItem('po_child_ach');
+  if(saved){
+    try{
+      const arr = JSON.parse(saved);
+      childState.achievements = new Set(arr);
+    }catch(e){}
+  }
+  updateChildUI();
+  renderChildAchievements();
+  startChildDecay();
+  startBlinking();
+  startTalkLoop();
+  initEyeTracking();
+}
+
+function initEyeTracking(){
+  document.addEventListener('mousemove',(e)=>{
+    if(document.getElementById('screen-child').style.display === 'none') return;
+    const scene = document.getElementById('monster-scene') || document.querySelector('.monster-scene');
+    if(!scene) return;
+    const rect = scene.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    const dx = Math.min(1,Math.max(-1,(e.clientX - cx)/60));
+    const dy = Math.min(1,Math.max(-1,(e.clientY - cy)/60));
+    const pupils = document.querySelectorAll('.monster-pupil');
+    pupils.forEach(p=>{
+      p.style.left = (9 + dx*6) + 'px';
+      p.style.top = (9 + dy*4) + 'px';
+    });
+  });
+}
+
+function startTalkLoop(){
+  setInterval(()=>{
+    if(document.getElementById('screen-child').style.display === 'none') return;
+    if(childState.energy < 20) return;
+    if(Math.random() < 0.25){
+      talkMonster();
+    }
+  }, 6000);
+}
+
+function startBlinking(){
+  setInterval(()=>{
+    if(document.getElementById('screen-child').style.display === 'none') return;
+    const eyes = [document.getElementById('eyeL'), document.getElementById('eyeR')];
+    eyes.forEach(eye=>eye.classList.add('blink'));
+    setTimeout(()=>eyes.forEach(eye=>eye.classList.remove('blink')), 150);
+  }, 3200);
+}
+
+function showSpeech(text, ms=2200){
+  const s = document.getElementById('childSpeech');
+  if(!s) return;
+  s.textContent = text;
+  s.classList.add('show');
+  setTimeout(()=>s.classList.remove('show'), ms);
+}
+
+function updateChildUI(){
+  document.getElementById('child-happy').textContent = Math.round(childState.happy);
+  document.getElementById('child-full').textContent = Math.round(childState.full);
+  document.getElementById('child-energy').textContent = Math.round(childState.energy);
+  document.getElementById('child-happy-bar').style.width = childState.happy+'%';
+  document.getElementById('child-full-bar').style.width = childState.full+'%';
+  document.getElementById('child-energy-bar').style.width = childState.energy+'%';
+
+  const monster = document.getElementById('monster');
+  const body = document.getElementById('monsterBody');
+  const mouth = document.getElementById('monsterMouth');
+  const happy = document.getElementById('happy');
+  const msg = document.getElementById('child-msg');
+
+    if(childState.energy < 20){
+    monster.classList.add('sleeping');
+    body.classList.add('sleeping');
+    mouth.classList.add('sleeping');
+    mouth.classList.remove('happy','talking','love');
+    happy.style.opacity = '0';
+    msg.textContent = 'Монстрик хочет спать... Zzz 😴';
+    showSpeech('Сплю... не буди💤', 1500);
+  } else if(childState.energy < 40){
+    monster.classList.remove('sleeping');
+    body.classList.remove('sleeping');
+    mouth.classList.remove('sleeping');
+    monster.classList.add('tired');
+    happy.style.opacity = '0';
+    msg.textContent = 'Монстрику немного уставший... 😐';
+  } else {
+    monster.classList.remove('sleeping','tired');
+    body.classList.remove('sleeping');
+    mouth.classList.remove('sleeping');
+    if(childState.happy >= 95 && childState.full >= 80){
+      msg.textContent = 'Монстрик обожает тебя! 💘';
+      mouth.classList.add('love');
+      monster.classList.add('love');
+      monster.classList.remove('happy');
+      showSparkles();
+      showSpeech('Ты лучший друг! 💘', 2500);
+    } else if(childState.happy >= 80 && childState.full >= 60){
+      msg.textContent = 'Монстрик счастлив! 💖';
+      mouth.classList.add('happy');
+      monster.classList.add('happy');
+      monster.classList.remove('love');
+      showSparkles();
+      showSpeech('Я так тебя люблю! 💖', 2000);
+    } else if(childState.happy < 40){
+      msg.textContent = 'Монстрику грустно... Поиграй со мной!';
+      mouth.classList.remove('happy','love');
+      monster.classList.remove('happy','love');
+      happy.style.opacity = '0';
+      showSpeech('Поиграй со мной... 😢', 2000);
+    } else if(childState.full < 40){
+      msg.textContent = 'Монстрику хочется есть...';
+      mouth.classList.remove('happy','love');
+      monster.classList.remove('happy','love');
+      happy.style.opacity = '0';
+      showSpeech('Кушать хочу... 🍎', 2000);
+    } else {
+      msg.textContent = 'Привет! Я твой монстрик. Поиграй со мной!';
+      mouth.classList.remove('happy','love');
+      monster.classList.remove('happy','love');
+      happy.style.opacity = '0';
+    }
+  }
+}
+
+function showSparkles(){
+  const happy = document.getElementById('happy');
+  happy.innerHTML = '';
+  for(let i=0;i<10;i++){
+    const sp = document.createElement('div');
+    sp.className='sparkle';
+    sp.style.left = (Math.random()*100)+'%';
+    sp.style.top = (Math.random()*100)+'%';
+    sp.style.animationDelay = (Math.random()*1.2)+'s';
+    happy.appendChild(sp);
+  }
+  happy.style.opacity = '1';
+  spawnParticles(210, 210, 12, '#f472b6');
+}
+
+function petMonster(){
+  const monster = document.getElementById('monster');
+  const eyes = [document.getElementById('eyeL'), document.getElementById('eyeR')];
+  const mouth = document.getElementById('monsterMouth');
+  const arms = document.querySelectorAll('.monster-arm');
+  monster.classList.add('petting');
+  arms.forEach(a=>a.classList.add('petting'));
+  eyes.forEach(e=>e.classList.add('blink'));
+  mouth.classList.remove('happy','sleeping','talking');
+  setTimeout(()=>{
+    monster.classList.remove('petting');
+    arms.forEach(a=>a.classList.remove('petting'));
+    eyes.forEach(e=>e.classList.remove('blink'));
+  }, 500);
+  spawnParticles(window.innerWidth/2, window.innerHeight/2 - 60, 18, '#f472b6');
+  childState.happy = Math.min(100, childState.happy + 12);
+  childState.energy = Math.max(0, childState.energy - 3);
+  updateChildUI();
+  const p = childState.happy >= 95 ? 'Ай, как приятно! 💘' : 'Ой, приятно! Муррр 😺';
+  showSpeech(p, 2200);
+  checkChildAchievements();
+}
+
+function talkMonster(){
+  const mouth = document.getElementById('monsterMouth');
+  mouth.classList.add('talking');
+  setTimeout(()=>mouth.classList.remove('talking'), 900);
+  const phrases = ['Привет!','Муррр','Я тебя люблю!','Гав!','Играем?','Кушать хочу!','Спать хочу...','Ты лучший!','Ура!','Приятно!','Хорошего дня!','Мяу!'];
+  const p = phrases[Math.floor(Math.random()*phrases.length)];
+  showSpeech(p, 1400);
+  childState.happy = Math.min(100, childState.happy + 4);
+  updateChildUI();
+}
+
+function feedMonster(){
+  if(childState.energy < 15){
+    document.getElementById('child-msg').textContent = 'Монстрик слишком устал, чтобы есть...';
+    showSpeech('Слишком устал... 😴', 1500);
+    return;
+  }
+  const monster = document.getElementById('monster');
+  const body = document.getElementById('monsterBody');
+  const mouth = document.getElementById('monsterMouth');
+  monster.classList.add('eating');
+  mouth.classList.add('surprise');
+  setTimeout(()=>monster.classList.remove('eating'), 700);
+  setTimeout(()=>mouth.classList.remove('surprise'), 700);
+  const rect = document.getElementById('btnFeed').getBoundingClientRect();
+  spawnParticles(rect.left + rect.width/2, rect.top + rect.height/2, 14, '#60a5fa');
+  childState.full = Math.min(100, childState.full + 30);
+  childState.happy = Math.min(100, childState.happy + 14);
+  childState.energy = Math.max(0, childState.energy - 6);
+  childState.feedCount++;
+  document.getElementById('child-msg').textContent = 'Ням-ням! Вкусно! 🍎';
+  updateChildUI();
+  showSpeech('Вкусно! Спасибо! 😋', 2000);
+  checkChildAchievements();
+}
+
+function playMonster(){
+  if(childState.energy < 15){
+    document.getElementById('child-msg').textContent = 'Монстрик слишком устал, чтобы играть...';
+    showSpeech('Слишком устал... 😴', 1500);
+    return;
+  }
+  const monster = document.getElementById('monster');
+  const rect = document.getElementById('btnPlay').getBoundingClientRect();
+  spawnParticles(rect.left + rect.width/2, rect.top + rect.height/2, 14, '#fbbf24');
+  monster.classList.add('playing');
+  setTimeout(()=>monster.classList.remove('playing'), 500);
+  childState.happy = Math.min(100, childState.happy + 25);
+  childState.full = Math.max(0, childState.full - 14);
+  childState.energy = Math.max(0, childState.energy - 18);
+  childState.playCount++;
+  document.getElementById('child-msg').textContent = 'Ура! Играем! 🎾';
+  updateChildUI();
+  showSparkles();
+  showSpeech('Ура! Играем! 🎾', 2000);
+  checkChildAchievements();
+}
+
+function sleepMonster(){
+  const monster = document.getElementById('monster');
+  const rect = document.getElementById('btnSleep').getBoundingClientRect();
+  spawnParticles(rect.left + rect.width/2, rect.top + rect.height/2, 10, '#4ade80');
+  monster.classList.add('sleeping');
+  const body = document.getElementById('monsterBody');
+  const mouth = document.getElementById('monsterMouth');
+  const eyes = [document.getElementById('eyeL'), document.getElementById('eyeR')];
+  body.classList.add('sleeping');
+  mouth.classList.add('sleeping');
+  eyes.forEach(e=>e.classList.add('sleeping'));
+  setTimeout(()=>{
+    monster.classList.remove('sleeping');
+    body.classList.remove('sleeping');
+    mouth.classList.remove('sleeping');
+    eyes.forEach(e=>e.classList.remove('sleeping'));
+  }, 2500);
+  childState.energy = Math.min(100, childState.energy + 50);
+  childState.happy = Math.min(100, childState.happy + 14);
+  childState.full = Math.max(0, childState.full - 6);
+  childState.sleepCount++;
+  document.getElementById('child-msg').textContent = 'Спокойной ночи... Zzz 😴';
+  updateChildUI();
+  showSpeech('Спокойной ночи... Zzz 😴', 2000);
+  checkChildAchievements();
+}
+
+function startChildDecay(){
+  setInterval(()=>{
+    if(document.getElementById('screen-child').style.display === 'none') return;
+    childState.happy = Math.max(0, childState.happy - 0.7);
+    childState.full = Math.max(0, childState.full - 0.7);
+    if(childState.energy > 20){
+      childState.energy = Math.max(0, childState.energy - 0.35);
+    }
+    updateChildUI();
+  }, 3000);
+}
+
+function checkChildAchievements(){
+  CHILD_ACHIEVEMENTS.forEach(a=>{
+    if(!childState.achievements.has(a.id) && a.cond(childState)){
+      childState.achievements.add(a.id);
+      const arr = [...childState.achievements];
+      localStorage.setItem('po_child_ach', JSON.stringify(arr));
+      renderChildAchievements();
+      showToast('Достижение монстрика: '+a.name+' '+a.icon);
+      spawnParticles(window.innerWidth/2, 180, 12, '#f472b6');
+    }
+  });
+  localStorage.setItem('po_child_ach', JSON.stringify([...childState.achievements]));
+}
+
+function renderChildAchievements(){
+  const list = document.getElementById('childAchList');
+  list.innerHTML = '';
+  CHILD_ACHIEVEMENTS.forEach(a=>{
+    const unlocked = childState.achievements.has(a.id);
+    list.innerHTML += `
+      <div class="child-ach-item ${unlocked?'unlocked':''}">
+        <span class="ico">${a.icon}</span>
+        <div style="font-size:.66rem;">${a.name}</div>
+      </div>
+    `;
+  });
+}
+
+// Фолбэк: если ни один экран не виден, показать выбор режима
+setTimeout(()=>{
+  const screens = ['screen-mode','screen-intro','screen-game','screen-child','screen-final','screen-ach'];
+  let anyVisible = false;
+  screens.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && el.style.display !== 'none') anyVisible = true;
+  });
+  if(!anyVisible){
+    document.getElementById('screen-mode').style.display = 'block';
+  }
+}, 100);
+
+// ---------- Монстрик виджет ----------
+(function(){
+  const btn=document.getElementById('monsterBtn');
+  const panel=document.getElementById('monsterPanel');
+  if(!btn||!panel) return;
+  const happyKey='po_monster_happy';
+  const energyKey='po_monster_energy';
+  let happy=parseInt(localStorage.getItem(happyKey))||80;
+  let energy=parseInt(localStorage.getItem(energyKey))||60;
+  let open=false;
+  function update(){
+    const h=document.getElementById('monsterHappy');
+    const e=document.getElementById('monsterEnergy');
+    const m=document.getElementById('monsterMsg');
+    if(h) h.textContent=happy;
+    if(e) e.textContent=energy;
+    localStorage.setItem(happyKey,happy);
+    localStorage.setItem(energyKey,energy);
+    if(m){
+      m.textContent=happy>70&&energy>50?'Монстрик доволен! 😊' : happy<30?'Монстрик грустит... 😢' : 'Всё в порядке.';
+    }
+  }
+  btn.onclick=()=>{
+    open=!open;
+    panel.classList.toggle('show',open);
+    if(open) update();
+  };
+  window.monsterFeed=function(){
+    happy=Math.min(100,happy+15);
+    energy=Math.max(0,energy-5);
+    update();
+    toast('Монстрик поел! 🍎');
+  };
+  window.monsterPlay=function(){
+    happy=Math.min(100,happy+10);
+    energy=Math.max(0,energy-10);
+    update();
+    toast('Монстрик поиграл! 🎾');
+  };
+  update();
+  document.addEventListener('click',(ev)=>{
+    if(open&&!btn.contains(ev.target)&&!panel.contains(ev.target)){
+      open=false;
+      panel.classList.remove('show');
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

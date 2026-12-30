@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoRtfoliooo — Анкета и демо</title>
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-secondary:#11111a;
+  --card:#12121c;
+  --card-elevated:#161624;
+  --text:#f8fafc;
+  --text-secondary:#cbd5e1;
+  --muted:#94a3b8;
+  --border:#242836;
+  --border-hover:#475569;
+  --primary:#8b5cf6;
+  --primary-2:#22d3ee;
+  --primary-glow:rgba(139,92,246,0.45);
+  --nude:#e8dccf;
+  --nude-2:#d8c3b5;
+  --radius:28px;
+  --radius-sm:14px;
+  --shadow:0 30px 60px -15px rgba(0,0,0,0.5);
+  --shadow-lg:0 50px 100px -20px rgba(0,0,0,0.6);
+  --transition:0.5s cubic-bezier(0.4,0,0.2,1);
+  --transition-fast:0.18s cubic-bezier(0.4,0,0.2,1);
+  --font-sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#fafafa;
+  --bg-secondary:#f4f5f7;
+  --card:#ffffff;
+  --card-elevated:#f8fafc;
+  --text:#0f172a;
+  --text-secondary:#334155;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+  --shadow:0 20px 40px -10px rgba(0,0,0,0.06);
+  --shadow-lg:0 30px 60px -15px rgba(0,0,0,0.08);
+  --nude:#f5efe8;
+  --nude-2:#e8ddd4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;cursor:pointer;border:none;transition:all var(--transition);position:relative;overflow:hidden;outline:none;}
+.btn:active{transform:scale(0.96);}
+.btn.premium{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);}
+.btn.premium:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary);box-shadow:0 0 25px rgba(139,92,246,0.15);}
+.btn.full{width:100%;}
+.btn.big{padding:20px 36px;font-size:1.1rem;}
+.btn.sm{padding:10px 18px;font-size:0.9rem;}
+.btn.outline{border:1px solid var(--border);background:transparent;color:var(--text);}
+.btn.outline:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Blobs */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.6;animation:float 14s ease-in-out infinite;}
+.blob-1{top:-10%;left:-10%;width:600px;height:600px;background:var(--primary);animation-delay:0s;}
+.blob-2{bottom:-10%;right:-10%;width:500px;height:500px;background:var(--primary-2);animation-delay:-4s;}
+.blob-3{top:30%;left:40%;width:400px;height:400px;background:rgba(139,92,246,0.25);animation-delay:-8s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-60px) scale(1.1);}}
+
+/* Navbar */
+/* --- Navbar --- */
+.navbar{position:sticky;top:0;z-index:100;height:64px;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
+.navbar:hover{background:rgba(10,10,15,0.85);}
+[data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px;padding:0 20px;}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;flex-shrink:0;}
+.logo span{color:var(--text);}
+.nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;flex:1;max-width:620px;}
+.nav-links a,.nav-links button{padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.9rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.nav-links a:hover,.nav-links button:hover{border-color:var(--primary);color:var(--primary);}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.85rem;cursor:pointer;transition:all .2s;}
+.theme-toggle:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Onboarding form */
+.form{background:var(--card);border:1px solid var(--border);border-radius:32px;padding:40px 32px;box-shadow:var(--shadow-lg);animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.step{display:none;animation:fade .35s ease;}
+.step.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.header{margin-bottom:30px;}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--primary);font-size:.8rem;font-weight:700;margin-bottom:14px;}
+h2{font-size:1.9rem;margin-bottom:10px;letter-spacing:-0.5px;}
+p.sub{color:var(--muted);font-size:1rem;}
+.prog{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:14px 0 28px;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));width:0%;transition:width .6s ease;border-radius:4px;}
+.q{font-weight:700;font-size:1.15rem;margin-bottom:14px;color:var(--text);}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:22px;}
+.opt{cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px;border:1px solid var(--border);background:transparent;border-radius:16px;color:var(--text);font-size:.95rem;transition:all .2s;}
+.opt:hover{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,.04);}
+.opt input{width:18px;height:18px;accent-color:var(--primary);flex-shrink:0;}
+.opt.selected{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,.09);box-shadow:0 0 0 3px rgba(139,92,246,.15);}
+input.text{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:1rem;}
+input.text:focus{border-color:var(--primary);outline:none;}
+select{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:1rem;}
+select:focus{border-color:var(--primary);outline:none;}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;}
+
+/* Result */
+.result{background:var(--card-elevated);border:1px solid var(--border);border-radius:24px;padding:36px;text-align:center;}
+.result b{font-size:3rem;display:block;margin-bottom:8px;color:var(--text);}
+.result p{color:var(--muted);font-size:1rem;margin-bottom:24px;}
+.kv{display:flex;justify-content:space-between;font-size:.95rem;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.kv b{color:var(--text);}
+
+/* Leader avatars */
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px;}
+.leader-opt{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 14px;border:1px solid var(--border);background:transparent;border-radius:20px;color:var(--text);transition:all .2s;position:relative;overflow:hidden;}
+.leader-opt:hover{border-color:var(--primary);background:rgba(139,92,246,.04);}
+.leader-opt.selected{border-color:var(--primary);background:rgba(139,92,246,.13);box-shadow:0 0 0 3px rgba(139,92,246,.18);}
+.leader-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;box-shadow:0 14px 28px rgba(139,92,246,0.35);border:3px solid transparent;transition:all .2s;}
+.leader-opt.selected .leader-avatar{border-color:var(--primary);transform:scale(1.15);}
+.leader-name{font-weight:800;font-size:.95rem;color:var(--text);}
+.leader-role{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.4;}
+.check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;opacity:0;transition:opacity .2s;}
+.leader-opt.selected .check{opacity:1;}
+
+/* Modules preview */
+.modules-preview{margin-top:26px;padding-top:20px;border-top:1px solid var(--border);text-align:left;}
+.modules-preview h4{font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.module-list{display:flex;flex-wrap:wrap;gap:8px;}
+.module-chip{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.82rem;}
+.module-chip.active{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,.08);}
+
+/* Demo layout */
+.app{display:flex;height:calc(100vh - 72px);overflow:hidden;}
+aside{width:260px;background:var(--card);border-right:1px solid var(--border);flex-shrink:0;padding:24px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+aside .brand{font-weight:900;font-size:1.4rem;letter-spacing:-.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;display:block;cursor:pointer;}
+aside .nav-head{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:10px 0 4px;font-weight:800;}
+aside a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;color:var(--muted);font-size:.9rem;transition:all .2s;cursor:pointer;}
+aside a:hover,aside a.active{background:rgba(139,92,246,.1);color:var(--primary);}
+main{flex:1;overflow-y-auto;padding:28px 40px;background:var(--bg);}
+
+/* Page header */
+.page-title{font-size:1.7rem;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px;}
+.page-sub{color:var(--muted);font-size:.95rem;margin-bottom:24px;}
+
+/* Demo tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:28px;padding-bottom:8px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{white-space:nowrap;padding:9px 18px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.9rem;cursor:pointer;transition:all .2s;}
+.tab.active{border-color:var(--primary);color:var(--primary);background:rgba(139,92,246,.08);}
+.tabpanel{display:none;}
+.tabpanel.active{display:block;}
+
+/* Demo banner */
+.demo-banner{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:#22d3ee;padding:12px 18px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:.88rem;margin-bottom:22px;}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;}
+.stat b{font-size:1.9rem;font-weight:800;}
+.stat span{font-size:.85rem;color:var(--muted);}
+
+/* Form card */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;}
+.form-card h4{margin-bottom:16px;font-size:1.1rem;}
+.input-group{display:flex;gap:10px;margin-bottom:12px;align-items:center;}
+input{flex:1;padding:11px 16px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.95rem;}
+input:focus{border-color:var(--primary);outline:none;}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin-bottom:26px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem;}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px;}
+tr:hover{background:rgba(255,255,255,.03);}
+
+/* Badge */
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;}
+.b-new{background:rgba(245,158,11,.15);color:#fbbf24;}
+.b-ok{background:rgba(34,197,94,.15);color:#4ade80;}
+.b-ship{background:rgba(59,130,246,.15);color:#60a5fa;}
+.b-del{background:rgba(239,68,68,.15);color:#f87171;}
+
+/* Personalization banner */
+.personal-banner{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:var(--text);padding:14px 18px;border-radius:12px;margin-bottom:22px;font-size:.9rem;}
+
+/* Toast */
+#toast,#demoToast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);display:none;}
+#toast.show,#demoToast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+
+/* Floating monster widget */
+.monster-widget{position:fixed;right:24px;bottom:100px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.monster-widget .monster-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,0.4);transition:all .3s;border:none;}
+.monster-widget .monster-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
+.monster-widget .monster-panel{display:none;position:relative;right:70px;width:260px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;}
+.monster-widget .monster-panel.show{display:block;}
+.monster-widget .monster-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.monster-widget .monster-avatar{font-size:2.4rem;}
+.monster-widget .monster-info{display:flex;flex-direction:column;}
+.monster-widget .monster-name{font-weight:700;font-size:1rem;}
+.monster-widget .monster-stats{display:flex;gap:10px;margin-bottom:14px;}
+.monster-widget .monster-stat{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.monster-widget .monster-stat .lbl{font-size:.7rem;color:var(--muted);display:block;margin-bottom:4px;}
+.monster-widget .monster-stat .val{font-weight:800;font-size:1rem;}
+.monster-widget .monster-actions{display:flex;gap:10px;}
+.monster-widget .monster-act{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;}
+.monster-widget .monster-act.feed{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+.monster-widget .monster-act.feed:hover{background:rgba(59,130,246,0.3);color:#fff;}
+.monster-widget .monster-act.play{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+.monster-widget .monster-act.play:hover{background:rgba(245,158,11,0.3);color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+/* Scroll progress, back to top */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:300;box-shadow:0 0 14px var(--primary-glow);pointer-events:none;}
+.to-top{position:fixed;right:24px;bottom:24px;width:52px;height:52px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(22px);transition:all .3s;}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{border-color:var(--primary);color:var(--primary);}
+
+@media(max-width:900px){.app{flex-direction:column;height:auto;}aside{width:100%;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;overflow-x:auto;padding:12px;}main{padding:20px;}}
+@media(max-width:600px){.nav{flex-direction:column;gap:12px;}}
+</style>
+</head>
+<body>
+
+<div class="blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div id="progressBar"></div>
+<div id="toast"></div>
+<div id="demoToast"></div>
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Floating monster widget -->
+<div class="monster-widget">
+  <button class="monster-btn" id="monsterBtn" aria-label="Монстрик">👾</button>
+  <div class="monster-panel" id="monsterPanel">
+    <div class="monster-head">
+      <span class="monster-avatar">👾</span>
+      <div class="monster-info">
+        <div class="monster-name">Порти</div>
+        <div style="font-size:.75rem;color:var(--muted);">Ваш помощник</div>
+      </div>
+    </div>
+    <div class="monster-stats">
+      <div class="monster-stat"><span class="lbl">Счастье</span><span class="val" id="monsterHappy">80</span></div>
+      <div class="monster-stat"><span class="lbl">Энергия</span><span class="val" id="monsterEnergy">60</span></div>
+    </div>
+    <div class="monster-actions">
+      <button class="monster-act feed" id="monsterFeed" onclick="monsterFeed()">Кормить</button>
+      <button class="monster-act play" id="monsterPlay" onclick="monsterPlay()">Играть</button>
+    </div>
+    <div style="margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center;" id="monsterMsg"></div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <a href="index.html" class="logo">Po<span>Rtfoliooo</span></a>
+    <div class="nav-links">
+      <a href="app.html" class="btn ghost sm">Анкета + демо</a>
+      <a href="admin.html" class="btn ghost sm">Админ</a>
+      <a href="auth.html" class="btn ghost sm">Вход</a>
+      <a href="game.html" class="btn ghost sm">Игра</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Тема">🌙 Тема</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container" style="padding:56px 20px 120px;">
+
+  <!-- ========== ONBOARDING VIEW ========== -->
+  <div id="onboarding-view">
+    <div class="form">
+      <div class="header">
+        <div class="badge">Шаг <span id="curStep">1</span> из 5 · Подбор решения</div>
+        <h2>Подберём решение под ваш бизнес</h2>
+        <p class="sub">Ответьте на 5 вопросов — система составит персональную конфигурацию и демо-рабочее пространство.</p>
+      </div>
+      <div class="prog"><div id="progBar" class="prog-bar" style="width:20%;"></div></div>
+
+      <form id="onboardForm" novalidate>
+        <!-- Step 1: Роль -->
+        <div id="s1" class="step">
+          <div class="q">Кто вы в компании?</div>
+          <div class="leader-grid" id="leaderGrid">
+            <div class="leader-opt" onclick="selectLeader(this, 'owner')">
+              <div class="leader-avatar">👑</div>
+              <div class="leader-name">Владелец</div>
+              <div class="leader-role">Принимает все решения</div>
+              <div class="check">✓</div>
+            </div>
+            <div class="leader-opt" onclick="selectLeader(this, 'ceo')">
+              <div class="leader-avatar">💼</div>
+              <div class="leader-name">Генеральный директор</div>
+              <div class="leader-role">Руководит компанией</div>
+              <div class="check">✓</div>
+            </div>
+            <div class="leader-opt" onclick="selectLeader(this, 'manager')">
+              <div class="leader-avatar">📊</div>
+              <div class="leader-name">Менеджер</div>
+              <div class="leader-role">Отдел продаж и клиенты</div>
+              <div class="check">✓</div>
+            </div>
+            <div class="leader-opt" onclick="selectLeader(this, 'accountant')">
+              <div class="leader-avatar">💰</div>
+              <div class="leader-name">Бухгалтер</div>
+              <div class="leader-role">Финансы и отчётность</div>
+              <div class="check">✓</div>
+            </div>
+            <div class="leader-opt" onclick="selectLeader(this, 'ops')">
+              <div class="leader-avatar">⚙️</div>
+              <div class="leader-name">Операционный директор</div>
+              <div class="leader-role">Процессы и операции</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div style="font-size:.88rem;color:var(--muted);margin-top:10px;">Это поможет подобрать нужные модули под вашу роль.</div>
+        </div>
+
+        <!-- Step 2: Отрасль -->
+        <div id="s2" class="step">
+          <div class="q">Чем занимается ваша компания?</div>
+          <div class="opts" id="q1">
+            <label class="opt"><input type="radio" name="ind" value="ecommerce"> Интернет-магазин</label>
+            <label class="opt"><input type="radio" name="ind" value="production"> Производство</label>
+            <label class="opt"><input type="radio" name="ind" value="agency"> Агентство</label>
+            <label class="opt"><input type="radio" name="ind" value="services"> Сфера услуг</label>
+            <label class="opt"><input type="radio" name="ind" value="it"> IT-компания</label>
+            <label class="opt"><input type="radio" name="ind" value="construction"> Строительство</label>
+            <label class="opt"><input type="radio" name="ind" value="other"> Другое</label>
+          </div>
+        </div>
+
+        <!-- Step 3: Название и размер -->
+        <div id="s3" class="step">
+          <div class="q">Как называется компания?</div>
+          <input type="text" name="name" class="text" placeholder="ООО «Ромашка»">
+          <div style="display:flex;gap:14px;margin-top:20px;">
+            <div style="flex:1;"><div class="q" style="margin-bottom:8px;">Размер компании</div><select name="size"><option>Микро (1–5)</option><option>Малый (6–50)</option><option>Средний (51–250)</option><option>Крупный (250+)</option></select></div>
+            <div style="flex:1;"><div class="q" style="margin-bottom:8px;">Регион</div><input type="text" name="region" class="text" placeholder="г. Москва"></div>
+          </div>
+        </div>
+
+        <!-- Step 4: Инструменты -->
+        <div id="s4" class="step">
+          <div class="q">Есть ли действующий сайт?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="site" value="yes"> Да</label>
+            <label class="opt"><input type="radio" name="site" value="no"> Нет</label>
+          </div>
+          <div class="q" style="margin-top:4px;">Как компания получает клиентов?</div>
+          <div class="opts" id="qsrc">
+            <label class="opt"><input type="checkbox" name="src" value="website"> Сайт / SEO</label>
+            <label class="opt"><input type="checkbox" name="src" value="social"> Социальные сети</label>
+            <label class="opt"><input type="checkbox" name="src" value="ads"> Контекстная реклама</label>
+            <label class="opt"><input type="checkbox" name="src" value="referral"> Рекомендации</label>
+            <label class="opt"><input type="checkbox" name="src" value="marketplace"> Маркетплейсы</label>
+          </div>
+          <div class="q" style="margin-top:4px;">Используется ли складской учёт?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="warehouse" value="yes"> Да</label>
+            <label class="opt"><input type="radio" name="warehouse" value="no"> Нет</label>
+          </div>
+          <div class="modules-preview" id="modulesPreview" style="display:none;">
+            <h4>Рекомендуемые модули:</h4>
+            <div class="module-list" id="moduleList"></div>
+          </div>
+        </div>
+
+        <!-- Step 5: Результат -->
+        <div id="s5" class="step">
+          <div class="result">
+            <b>✓</b>
+            <p>Ваша персональная конфигурация готова.</p>
+            <div class="kv"><span>Ваша роль</span><span id="rRole">—</span></div>
+            <div class="kv"><span>Отрасль</span><span id="rInd">—</span></div>
+            <div class="kv"><span>Компания</span><span id="rName">—</span></div>
+            <div class="kv"><span>Размер</span><span id="rSize">—</span></div>
+            <div class="kv"><span>Рекомендовано модулей</span><span id="rMod">—</span></div>
+            <div style="margin-top:30px;display:flex;gap:10px;flex-direction:column;">
+              <button type="button" class="btn premium full big" onclick="goToDemo()">Перейти к демо-решению</button>
+              <button type="button" class="btn ghost full" onclick="restartOnboarding()">Пройти анкету заново</button>
+              <button type="button" class="btn ghost full" onclick="prev()">Назад</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="nav">
+        <button type="button" class="btn ghost sm" id="btnPrev" style="display:none;" onclick="prev()">Назад</button>
+        <button type="button" class="btn premium" id="btnNext" onclick="next()">Далее</button>
+      </div>
+      <p style="text-align:center;margin-top:18px;font-size:.9rem;color:var(--muted);">Не хотите проходить опрос? <a href="#" onclick="goToDemo()" style="color:var(--primary);text-decoration:underline;">Смотреть все возможности</a></p>
+    </div>
+  </div>
+
+  <!-- ========== DEMO VIEW ========== -->
+  <div id="demo-view" style="display:none;">
+    <nav class="navbar">
+      <div class="container nav-flex">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="logo" onclick="switchView('onboarding')">Po<span>Rtfoliooo</span></div>
+          <div class="nav-sub">Демо-режим · Тестовые данные</div>
+        </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggleDemo">🌙 Тема</button>
+          <button class="btn ghost sm" onclick="resetDemo()">Сбросить демо</button>
+          <a href="index.html" class="btn ghost sm">На главную</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="app">
+      <aside>
+        <div class="brand" onclick="switchView('onboarding')">Po<span>Rtfoliooo</span></div>
+        <div class="nav-head">Модули</div>
+        <a href="javascript:void(0)" class="tab-link active" data-tab="home">📊 Главная</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="catalog">📦 Каталог</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="crm">📊 CRM</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="orders">🛒 Заказы</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="finance">💳 Финансы</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="warehouse">🏭 Склад</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="projects">📋 Проекты</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="analytics">📈 Аналитика</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="docs">📄 Документы</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="automation">⚡ Автоматизация</a>
+        <a href="javascript:void(0)" class="tab-link" data-tab="marketing">📢 Маркетинг</a>
+      </aside>
+
+      <main>
+        <div class="container" style="padding-top:20px;">
+          <div class="demo-banner"><strong>Демонстрационный режим</strong> — все данные тестовые. Реальные платежи и сообщения отключены.</div>
+
+          <div class="page-title">Тестовое рабочее пространство</div>
+          <div class="page-sub" id="pageSub">Компания «ТехноМаркет Демо» · Интернет-магазин · г. Москва</div>
+
+          <div class="tabs" id="modTabs">
+            <button class="tab active" data-tab="home" data-module="home">Главная</button>
+            <button class="tab" data-tab="catalog" data-module="catalog">Каталог</button>
+            <button class="tab" data-tab="crm" data-module="crm">CRM</button>
+            <button class="tab" data-tab="orders" data-module="shop">Заказы</button>
+            <button class="tab" data-tab="finance" data-module="finance">Финансы</button>
+            <button class="tab" data-tab="warehouse" data-module="warehouse">Склад</button>
+            <button class="tab" data-tab="projects" data-module="projects">Проекты</button>
+            <button class="tab" data-tab="analytics" data-module="home">Аналитика</button>
+            <button class="tab" data-tab="docs" data-module="documents">Документы</button>
+            <button class="tab" data-tab="automation" data-module="automation">Автоматизация</button>
+            <button class="tab" data-tab="marketing" data-module="marketing">Маркетинг</button>
+          </div>
+
+          <!-- Home -->
+          <div class="tabpanel active" id="tab-home" data-module="home">
+            <div class="stats">
+              <div class="stat"><b id="statClients">1 240</b><span>Клиентов</span></div>
+              <div class="stat"><b id="statOrders">3 420</b><span>Заказов</span></div>
+              <div class="stat"><b id="statRevenue">4 850 000 ₽</b><span>Выручка</span></div>
+              <div class="stat"><b id="statStaff">24</b><span>Сотрудников</span></div>
+            </div>
+            <div class="form-card">
+              <h4>Быстрый старт</h4>
+              <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px;">Попробуйте функции: добавьте товар, создайте клиента, смените статус заказа.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn premium" onclick="addProd()">Добавить товар</button>
+                <button class="btn ghost" onclick="addCust()">Создать клиента</button>
+                <button class="btn ghost" onclick="showToastModule('Новый заказ')">Новый заказ</button>
+                <button class="btn ghost" onclick="showToastModule('Создание задачи')">Создать задачу</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catalog -->
+          <div class="tabpanel" id="tab-catalog" data-module="catalog">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h2 style="font-size:1.3rem;">Каталог товаров</h2>
+              <button class="btn premium sm" onclick="addProd()">+ Добавить товар</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Товар</th><th>Арт.</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Статус</th><th>Действие</th></tr></thead>
+                <tbody id="prodTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CRM -->
+          <div class="tabpanel" id="tab-crm" data-module="crm">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h2 style="font-size:1.3rem;">Клиенты CRM</h2>
+              <button class="btn premium sm" onclick="addCust()">+ Добавить клиента</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Клиент</th><th>Тип</th><th>Телефон</th><th>Email</th><th>Город</th><th>Статус</th><th>Действие</th></tr></thead>
+                <tbody id="custTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Orders -->
+          <div class="tabpanel" id="tab-orders" data-module="shop">
+            <h2 style="font-size:1.3rem; margin-bottom:18px;">Заказы</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Номер</th><th>Клиент</th><th>Статус</th><th>Сумма</th><th>Дата</th></tr></thead>
+                <tbody id="ordTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Finance -->
+          <div class="tabpanel" id="tab-finance" data-module="finance">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Финансовый учёт</h2>
+            <div class="stats">
+              <div class="stat"><b style="color:#4ade80;" id="statIncome">4 850 000 ₽</b><span>Доходы</span></div>
+              <div class="stat"><b style="color:#f87171;" id="statExpenses">1 240 000 ₽</b><span>Расходы</span></div>
+              <div class="stat"><b style="color:#60a5fa;" id="statProfit">3 610 000 ₽</b><span>Чистая прибыль</span></div>
+            </div>
+            <div class="form-card">
+              <h4>Платёжные провайдеры</h4>
+              <p style="color:var(--muted);font-size:.9rem;">ЮKassa, Stripe, CloudPayments подключаются через адаптеры. Данные банковских карт не хранятся.</p>
+            </div>
+          </div>
+
+          <!-- Warehouse -->
+          <div class="tabpanel" id="tab-warehouse" data-module="warehouse">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Складской учёт</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Товар</th><th>Склад</th><th>Остаток</th><th>Зарезервировано</th><th>Доступно</th><th>Мин. остаток</th></tr></thead>
+                <tbody>
+                  <tr><td>Смартфон X100</td><td>Основной склад</td><td>42</td><td>5</td><td>37</td><td>10</td></tr>
+                  <tr><td>Ноутбук ProBook 15</td><td>Основной склад</td><td>18</td><td>2</td><td>16</td><td>5</td></tr>
+                  <tr><td>Офисное кресло Ergo</td><td>Склад B</td><td>6</td><td>1</td><td>5</td><td>10</td></tr>
+                  <tr><td>Монитор 27" 4K</td><td>Основной склад</td><td>0</td><td>0</td><td>0</td><td>5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="tabpanel" id="tab-projects" data-module="projects">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Проекты и задачи</h2>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <div class="form-card" style="flex:1;min-width:240px;">
+                <h4 style="margin-bottom:10px;">Редизайн сайта клиента</h4>
+                <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Статус: В процессе</p>
+                <div style="display:flex;gap:8px;">
+                  <span class="badge b-new">Приоритет: Высокий</span>
+                  <span class="badge b-ship">Срок: 30.12</span>
+                </div>
+              </div>
+              <div class="form-card" style="flex:1;min-width:240px;">
+                <h4 style="margin-bottom:10px;">Внедрение CRM</h4>
+                <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Статус: Планируется</p>
+                <div style="display:flex;gap:8px;">
+                  <span class="badge b-new">Приоритет: Средний</span>
+                  <span class="badge b-ship">Срок: 15.01</span>
+                </div>
+              </div>
+              <div class="form-card" style="flex:1;min-width:240px;">
+                <h4 style="margin-bottom:10px;">Настройка склада</h4>
+                <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Статус: Завершён</p>
+                <div style="display:flex;gap:8px;">
+                  <span class="badge b-ok">Готово</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics -->
+          <div class="tabpanel" id="tab-analytics" data-module="home">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Аналитика</h2>
+            <div class="stats">
+              <div class="stat"><b id="statOrderSum">4 850 000 ₽</b><span>Сумма заказов</span></div>
+              <div class="stat"><b id="statAvgCheck">1 418 ₽</b><span>Средний чек</span></div>
+              <div class="stat"><b>+12%</b><span>Рост к прошлому месяцу</span></div>
+            </div>
+          </div>
+
+          <!-- Documents -->
+          <div class="tabpanel" id="tab-docs" data-module="documents">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Документы</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Договор поставки №101</div><div style="color:var(--muted);font-size:.85rem;">Договор · ООО «Ромашка»</div></div>
+                <span class="badge b-ok">Подписан</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Счет на оплату №205</div><div style="color:var(--muted);font-size:.85rem;">Счет · ООО «Ромашка»</div></div>
+                <span class="badge b-ok">Оплачен</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Коммерческое предложение</div><div style="color:var(--muted);font-size:.85rem;">КП · ЗАО «СтройГрупп»</div></div>
+                <span class="badge b-new">Черновик</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Automation -->
+          <div class="tabpanel" id="tab-automation" data-module="automation">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Автоматизация</h2>
+            <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px;">Конструктор сценариев: Событие → Условие → Действие.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Новый заказ → уведомить менеджера</div><div style="color:var(--muted);font-size:.85rem;">Новый заказ → Уведомление</div></div>
+                <span class="badge b-ok">Активно</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Оплата получена → изменить статус заказа</div><div style="color:var(--muted);font-size:.85rem;">Оплата → Статус заказа</div></div>
+                <span class="badge b-ok">Активно</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <div><div style="font-weight:600;">Остаток ниже нормы → уведомить админа</div><div style="color:var(--muted);font-size:.85rem;">Склад → Уведомление</div></div>
+                <span class="badge" style="background:var(--border);color:var(--muted);">Выключено</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marketing -->
+          <div class="tabpanel" id="tab-marketing" data-module="marketing">
+            <h2 style="font-size:1.3rem; margin-bottom:20px;">Маркетинг</h2>
+            <div class="stats">
+              <div class="stat"><b>0</b><span>Рассылок (демо)</span></div>
+              <div class="stat"><b>4</b><span>Сегментов клиентов</span></div>
+              <div class="stat"><b>6</b><span>Шаблонов писем</span></div>
+            </div>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:16px;">Реальные рассылки подключаются через почтовые сервисы с проверкой согласий.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---------- Общий: скролл, reveal, наверх, тема ----------
+document.documentElement.classList.add('js');
+const progressBar=document.getElementById('progressBar'), toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  if(progressBar) progressBar.style.width=(max>0?(st/max*100):0)+'%';
+  if(toTop) toTop.classList.toggle('show',st>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(toTop) toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+function toast(msg, elId='toast'){
+  const t=document.getElementById(elId);
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML;
+}
+
+const root=document.documentElement;
+function initTheme(toggleId){
+  const tg=document.getElementById(toggleId);
+  if(!tg) return;
+  const s=localStorage.getItem('po_theme');
+  if(s) root.setAttribute('data-theme',s);
+  else root.setAttribute('data-theme','dark');
+  tg.innerHTML = root.getAttribute('data-theme')==='dark' ? '☀️ Светлая' : '🌙 Тёмная';
+  tg.onclick=()=>{
+    const d=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme', d?'light':'dark');
+    localStorage.setItem('po_theme', d?'light':'dark');
+    tg.innerHTML = d?'🌙 Тёмная':'☀️ Светлая';
+    toast(d ? 'Переключено на тёмную тему' : 'Переключено на светлую тему');
+  };
+}
+initTheme('themeToggle');
+initTheme('themeToggleDemo');
+
+// ---------- Переключение видов ----------
+function switchView(view){
+  const ov=document.getElementById('onboarding-view');
+  const dv=document.getElementById('demo-view');
+  if(view==='demo'){
+    ov.style.display='none';
+    dv.style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    dv.style.display='none';
+    ov.style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+function goToDemo(){ switchView('demo'); }
+
+// ---------- ONBOARDING ----------
+const steps=['s1','s2','s3','s4','s5'];
+let cur=0;
+const answers={};
+let selectedLeader=null;
+
+const LEADER_ROLES = {
+  owner: {name:'Владелец компании', role:'Принимает все стратегические решения', modules:['crm','finance','documents','projects','automation']},
+  ceo: {name:'Генеральный директор', role:'Руководит всей компанией', modules:['crm','finance','projects','automation','analytics']},
+  manager: {name:'Менеджер по продажам', role:'Работает с клиентами и сделками', modules:['crm','catalog','shop','projects']},
+  accountant: {name:'Бухгалтер', role:'Ведёт финансы и отчётность', modules:['finance','documents','warehouse']},
+  ops: {name:'Операционный директор', role:'Контролирует процессы и операции', modules:['warehouse','projects','automation','finance']}
+};
+
+function render(){
+  steps.forEach((st,i)=>{document.getElementById(st).classList.toggle('active', i===cur);});
+  document.getElementById('curStep').textContent=cur+1;
+  document.getElementById('progBar').style.width = ((cur+1)/steps.length*100)+'%';
+  document.getElementById('btnPrev').style.display = cur===0?'none':'inline-flex';
+  document.getElementById('btnNext').style.display = cur===steps.length-1?'none':'inline-flex';
+  if(cur===steps.length-1){
+    fillResult();
+    const ind = document.querySelector('input[name="ind"]:checked');
+    answers.industry = ind ? ind.value : 'other';
+    answers.recommendedModules = computeModules(answers);
+    localStorage.setItem('po_onboarding_answers', JSON.stringify(answers));
+    localStorage.setItem('po_onboarding_industry', answers.industry);
+  }
+}
+function sel(label){
+  label.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  label.classList.add('selected');
+}
+document.querySelectorAll('.opt').forEach(o=>{
+  o.onclick=(e)=>{
+    e.stopPropagation();
+    sel(o);
+    const inp=o.querySelector('input');
+    if(inp.type==='checkbox'){ inp.checked=!inp.checked; answers[inp.name]=answers[inp.name]||[]; if(inp.checked) answers[inp.name].push(inp.value); else answers[inp.name]=answers[inp.name].filter(v=>v!==inp.value); }
+    else answers[inp.name]=inp.value;
+    if(cur===3) updateModulePreview();
+    toast('Выбрано: '+(inp.value||inp.name));
+  };
+});
+
+function selectLeader(el, role){
+  document.querySelectorAll('.leader-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedLeader = role;
+  answers.role = role;
+  if(cur===3) updateModulePreview();
+  toast('Роль: '+(LEADER_ROLES[role]?LEADER_ROLES[role].name:role));
+}
+
+function updateModulePreview(){
+  const preview = document.getElementById('modulesPreview');
+  const list = document.getElementById('moduleList');
+  const mods = new Set();
+  if(selectedLeader && LEADER_ROLES[selectedLeader]){
+    LEADER_ROLES[selectedLeader].modules.forEach(m=>mods.add(m));
+  }
+  const ind = document.querySelector('input[name="ind"]:checked');
+  const industry = ind ? ind.value : '';
+  const site = answers.site;
+  const warehouse = answers.warehouse;
+  if(industry === 'ecommerce'){ mods.add('shop'); mods.add('catalog'); mods.add('warehouse'); }
+  if(industry === 'production'){ mods.add('warehouse'); mods.add('finance'); mods.add('projects'); mods.add('documents'); }
+  if(industry === 'agency'){ mods.add('projects'); mods.add('documents'); mods.add('finance'); mods.add('marketing'); }
+  if(industry === 'services'){ mods.add('projects'); mods.add('finance'); mods.add('sites'); mods.add('marketing'); }
+  if(industry === 'it'){ mods.add('projects'); mods.add('crm'); mods.add('sites'); mods.add('marketing'); mods.add('automation'); }
+  if(industry === 'construction'){ mods.add('projects'); mods.add('warehouse'); mods.add('finance'); mods.add('documents'); }
+  if(site === 'yes'){ mods.add('shop'); mods.add('sites'); }
+  if(warehouse === 'yes'){ mods.add('warehouse'); }
+  mods.add('crm'); mods.add('documents'); mods.add('projects'); mods.add('automation');
+  list.innerHTML = [...mods].map(m=>`<span class="module-chip">${m}</span>`).join('');
+  preview.style.display = 'block';
+}
+
+function next(){
+  if(cur===0){
+    if(!selectedLeader){toast('Выберите свою роль в компании');return;}
+  }
+  if(cur===1){
+    const sel1=document.querySelector('input[name="ind"]:checked');
+    if(!sel1){toast('Выберите отрасль');return;}
+  }
+  if(cur===2){
+    const nameInput = document.querySelector('input[name="name"]');
+    if(!nameInput || !nameInput.value.trim()){toast('Введите название компании');return;}
+  }
+  if(cur===3){
+    const siteSel = document.querySelector('input[name="site"]:checked');
+    const whSel = document.querySelector('input[name="warehouse"]:checked');
+    if(!siteSel){toast('Укажите, есть ли у вас сайт');return;}
+    if(!whSel){toast('Укажите, используется ли складской учёт');return;}
+  }
+  document.querySelectorAll('#'+steps[cur]+' input.text,#'+steps[cur]+' select').forEach(el=>{answers[el.name]=el.value;});
+  document.querySelectorAll('#'+steps[cur]+' input[type="radio"]:checked,#'+steps[cur]+' input[type="checkbox"]:checked').forEach(el=>{
+    if(el.type==='checkbox'){ answers[el.name]=answers[el.name]||[]; if(!answers[el.name].includes(el.value)) answers[el.name].push(el.value); }
+    else answers[el.name]=el.value;
+  });
+  if(cur<steps.length-1){cur++;render();}
+}
+
+function prev(){
+  if(cur>0){cur--;render();}
+}
+
+function computeModules(ans){
+  const modules = new Set(['crm', 'documents', 'projects', 'automation']);
+  if(ans.site === 'yes' || ans.industry === 'ecommerce') modules.add('shop');
+  if(ans.warehouse === 'yes') modules.add('warehouse');
+  if(ans.industry !== 'none') modules.add('finance');
+  if(ans.industry === 'production'){ modules.add('warehouse'); modules.add('finance'); modules.add('documents'); modules.add('projects'); }
+  if(ans.industry === 'agency'){ modules.add('projects'); modules.add('documents'); modules.add('finance'); modules.add('marketing'); }
+  if(ans.industry === 'services'){ modules.add('projects'); modules.add('finance'); modules.add('sites'); modules.add('marketing'); }
+  if(ans.industry === 'it'){ modules.add('projects'); modules.add('crm'); modules.add('sites'); modules.add('marketing'); modules.add('automation'); }
+  return Array.from(modules);
+}
+
+function fillResult(){
+  const role = answers.role;
+  const ind=document.querySelector('input[name="ind"]:checked');
+  document.getElementById('rRole').textContent = role ? (LEADER_ROLES[role]?LEADER_ROLES[role].name:role) : '—';
+  document.getElementById('rInd').textContent = ind ? ind.parentElement.textContent.trim() : '—';
+  document.getElementById('rName').textContent = answers.name || '—';
+  document.getElementById('rSize').textContent = answers.size || '—';
+  document.getElementById('rMod').textContent = (answers.recommendedModules||[]).length + ' модулей';
+}
+
+function restartOnboarding(){
+  localStorage.removeItem('po_onboarding_answers');
+  localStorage.removeItem('po_onboarding_industry');
+  cur=0;
+  selectedLeader=null;
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  document.querySelectorAll('.leader-opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('input[name="ind"]').forEach(i=>i.checked=false);
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('input[name="site"],input[name="warehouse"]').forEach(i=>i.checked=false);
+  document.querySelectorAll('input[name="src"]').forEach(i=>i.checked=false);
+  const mp=document.getElementById('modulesPreview'); if(mp) mp.style.display='none';
+  render();
+  toast('Анкета сброшена. Начните заново.');
+}
+
+// ---------- DEMO ----------
+const DEMO_KEYS = { products: 'po_demo_products', customers: 'po_demo_customers', orders: 'po_demo_orders' };
+function loadData(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; } }
+function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+if(!localStorage.getItem(DEMO_KEYS.products)) {
+  saveData(DEMO_KEYS.products, [
+    {name:'Смартфон X100', sku:'SM-001', category:'Электроника', price:59990, stock:42, status:'В наличии'},
+    {name:'Ноутбук ProBook 15', sku:'NB-005', category:'Электроника', price:129990, stock:18, status:'В наличии'},
+    {name:'Наушники AirBuds', sku:'HP-012', category:'Аксессуары', price:8990, stock:120, status:'В наличии'},
+    {name:'Офисное кресло Ergo', sku:'CH-030', category:'Мебель', price:24990, stock:6, status:'Запасы заканчиваются'},
+    {name:'Монитор 27" 4K', sku:'MN-008', category:'Электроника', price:34990, stock:0, status:'Нет в наличии'}
+  ]);
+}
+if(!localStorage.getItem(DEMO_KEYS.customers)) {
+  saveData(DEMO_KEYS.customers, [
+    {name:'ООО «Ромашка»', type:'Компания', phone:'+7 (495) 111-22-33', email:'info@romashka.ru', city:'Москва', status:'Клиент'},
+    {name:'Иван Петров', type:'Физ. лицо', phone:'+7 (900) 123-45-67', email:'ivan@example.com', city:'СПб', status:'Клиент'},
+    {name:'ЗАО «СтройГрупп»', type:'Компания', phone:'+7 (495) 222-33-44', email:'sales@stroy.ru', city:'Москва', status:'Перспектива'},
+    {name:'Марина Сидорова', type:'Физ. лицо', phone:'+7 (900) 987-65-43', email:'maria@mail.ru', city:'Екатеринбург', status:'Лид'},
+    {name:'ООО «ЛогистикПро»', type:'Компания', phone:'+7 (495) 333-44-55', email:'ops@logist.pro', city:'Казань', status:'Клиент'}
+  ]);
+}
+if(!localStorage.getItem(DEMO_KEYS.orders)) {
+  saveData(DEMO_KEYS.orders, [
+    {id:'ORD-1001', customer:'ООО «Ромашка»', status:'Оплачен', amount:129990, date:'20.12.2026'},
+    {id:'ORD-1002', customer:'Иван Петров', status:'Отправлен', amount:68980, date:'21.12.2026'},
+    {id:'ORD-1003', customer:'ЗАО «СтройГрупп»', status:'Новый', amount:24990, date:'22.12.2026'},
+    {id:'ORD-1004', customer:'Марина Сидорова', status:'Новый', amount:8990, date:'23.12.2026'},
+    {id:'ORD-1005', customer:'ООО «ЛогистикПро»', status:'Доставлен', amount:174980, date:'23.12.2026'}
+  ]);
+}
+
+function renderProducts(){
+  const tbody=document.getElementById('prodTable');
+  if(!tbody) return;
+  const products=loadData(DEMO_KEYS.products);
+  tbody.innerHTML=products.map((p,i)=>`<tr>
+    <td>${escapeHtml(p.name)}</td>
+    <td>${escapeHtml(p.sku)}</td>
+    <td>${escapeHtml(p.category)}</td>
+    <td>${Number(p.price||0).toLocaleString()} ₽</td>
+    <td>${p.stock}</td>
+    <td><span class="badge ${p.status==='В наличии'?'b-ok':p.status==='Нет в наличии'?'b-del':'b-new'}">${escapeHtml(p.status)}</span></td>
+    <td><button class="btn outline sm" onclick="deleteProd(${i})" style="padding:6px 12px;font-size:.8rem;">Удалить</button></td>
+  </tr>`).join('');
+  document.getElementById('statClients').textContent = loadData(DEMO_KEYS.customers).length.toLocaleString();
+  document.getElementById('statOrders').textContent = loadData(DEMO_KEYS.orders).length.toLocaleString();
+  const revenue = loadData(DEMO_KEYS.orders).reduce((sum,o)=>sum+(Number(o.amount)||0),0);
+  document.getElementById('statRevenue').textContent = revenue.toLocaleString() + ' ₽';
+  document.getElementById('statStaff').textContent = '24';
+}
+function renderCustomers(){
+  const tbody=document.getElementById('custTable');
+  if(!tbody) return;
+  const customers=loadData(DEMO_KEYS.customers);
+  tbody.innerHTML=customers.map((c,i)=>`<tr>
+    <td>${escapeHtml(c.name)}</td>
+    <td>${escapeHtml(c.type)}</td>
+    <td>${escapeHtml(c.phone)}</td>
+    <td>${escapeHtml(c.email)}</td>
+    <td>${escapeHtml(c.city)}</td>
+    <td><span class="badge b-ok">${escapeHtml(c.status)}</span></td>
+    <td><button class="btn outline sm" onclick="deleteCust(${i})" style="padding:6px 12px;font-size:.8rem;">Удалить</button></td>
+  </tr>`).join('');
+}
+function renderOrders(){
+  const tbody=document.getElementById('ordTable');
+  if(!tbody) return;
+  const orders=loadData(DEMO_KEYS.orders);
+  tbody.innerHTML=orders.map((o,i)=>`<tr>
+    <td>${escapeHtml(o.id)}</td>
+    <td>${escapeHtml(o.customer)}</td>
+    <td><select data-idx="${i}" onchange="updateOrderStatus(this)">
+      <option ${o.status==='Новый'?'selected':''}>Новый</option>
+      <option ${o.status==='Оплачен'?'selected':''}>Оплачен</option>
+      <option ${o.status==='Отправлен'?'selected':''}>Отправлен</option>
+      <option ${o.status==='Доставлен'?'selected':''}>Доставлен</option>
+    </select></td>
+    <td>${Number(o.amount||0).toLocaleString()} ₽</td>
+    <td>${escapeHtml(o.date)}</td>
+  </tr>`).join('');
+  const revenue = orders.reduce((sum,o)=>sum+(Number(o.amount)||0),0);
+  document.getElementById('statOrderSum').textContent = revenue.toLocaleString() + ' ₽';
+  const avg = orders.length ? Math.round(revenue/orders.length) : 0;
+  document.getElementById('statAvgCheck').textContent = avg.toLocaleString() + ' ₽';
+  const income = orders.filter(o=>o.status==='Оплачен'||o.status==='Доставлен').reduce((sum,o)=>sum+(Number(o.amount)||0),0);
+  document.getElementById('statIncome').textContent = income.toLocaleString() + ' ₽';
+  document.getElementById('statExpenses').textContent = Math.round(income*0.25).toLocaleString() + ' ₽';
+  document.getElementById('statProfit').textContent = Math.round(income*0.75).toLocaleString() + ' ₽';
+}
+
+function addProd(){
+  const n=prompt('Название товара:'); if(!n) return;
+  const sku=prompt('Артикул','SKU-'+Date.now());
+  const cat=prompt('Категория','Электроника');
+  const p=prompt('Цена','0');
+  const st=prompt('Остаток','0');
+  const products = loadData(DEMO_KEYS.products);
+  products.push({name:n, sku:sku, category:cat, price:Number(p)||0, stock:Number(st)||0, status: Number(st)>0 ? 'В наличии' : 'Нет в наличии'});
+  saveData(DEMO_KEYS.products, products);
+  renderProducts();
+  toast('Каталог — товар добавлен','demoToast');
+}
+function deleteProd(i){
+  if(!confirm('Удалить товар?')) return;
+  const products = loadData(DEMO_KEYS.products);
+  products.splice(i,1);
+  saveData(DEMO_KEYS.products, products);
+  renderProducts();
+  toast('Товар удалён','demoToast');
+}
+function addCust(){
+  const n=prompt('Имя / Компания:'); if(!n) return;
+  const type=prompt('Тип (Компания/Физ. лицо)','Компания');
+  const ph=prompt('Телефон',''); const em=prompt('Email','');
+  const city=prompt('Город','');
+  const status=prompt('Статус (Клиент/Лид/Перспектива)','Лид');
+  const customers = loadData(DEMO_KEYS.customers);
+  customers.push({name:n, type:type, phone:ph, email:em, city:city, status:status});
+  saveData(DEMO_KEYS.customers, customers);
+  renderCustomers();
+  toast('CRM — клиент добавлен','demoToast');
+}
+function deleteCust(i){
+  if(!confirm('Удалить клиента?')) return;
+  const customers = loadData(DEMO_KEYS.customers);
+  customers.splice(i,1);
+  saveData(DEMO_KEYS.customers, customers);
+  renderCustomers();
+  toast('Клиент удалён','demoToast');
+}
+function updateOrderStatus(select){
+  const i=Number(select.getAttribute('data-idx'));
+  const status=select.value;
+  const orders=loadData(DEMO_KEYS.orders);
+  if(orders[i]){ orders[i].status=status; saveData(DEMO_KEYS.orders, orders); renderOrders(); toast('Статус заказа изменён','demoToast'); }
+}
+
+function resetDemo() {
+  if(!confirm('Сбросить все демонстрационные данные к исходному состоянию?')) return;
+  localStorage.removeItem(DEMO_KEYS.products);
+  localStorage.removeItem(DEMO_KEYS.customers);
+  localStorage.removeItem(DEMO_KEYS.orders);
+  location.reload();
+}
+
+// ---------- Tabs ----------
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.tabpanel');
+const sidebarLinks=document.querySelectorAll('.tab-link');
+const tabNames={'home':'Главная','catalog':'Каталог','crm':'CRM','shop':'Заказы','finance':'Финансы','warehouse':'Склад','projects':'Проекты','analytics':'Аналитика','docs':'Документы','automation':'Автоматизация','marketing':'Маркетинг'};
+
+function switchTab(dt){
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+dt).classList.add('active');
+  sidebarLinks.forEach(x=>x.classList.remove('active'));
+  const sl=document.querySelector('.tab-link[data-tab="'+dt+'"]');
+  if(sl) sl.classList.add('active');
+  const tb=document.querySelector('.tab[data-tab="'+dt+'"]');
+  if(tb) tb.classList.add('active');
+  showToastModule(tabNames[dt]||dt);
+  if(dt==='catalog') renderProducts();
+  if(dt==='crm') renderCustomers();
+  if(dt==='orders') renderOrders();
+}
+function showToastModule(name){ toast('Открыт модуль: '+name,'demoToast'); }
+
+tabs.forEach(b=>{b.onclick=()=>switchTab(b.dataset.tab);});
+sidebarLinks.forEach(l=>{
+  l.onclick=(e)=>{ e.preventDefault(); switchTab(l.getAttribute('data-tab')); };
+});
+
+// ---------- Personalization (demo) ----------
+const savedAnsDemo = localStorage.getItem('po_onboarding_answers');
+if(savedAnsDemo){
+  try {
+    const ans = JSON.parse(savedAnsDemo);
+    const modules = ans.recommendedModules || [];
+    const industry = ans.industry || '';
+    document.querySelectorAll('.tab[data-module]').forEach(tab=>{
+      const mod = tab.getAttribute('data-module');
+      if(!modules.includes(mod)) tab.style.display='none';
+    });
+    document.querySelectorAll('.tabpanel[data-module]').forEach(panel=>{
+      const mod = panel.getAttribute('data-module');
+      if(!modules.includes(mod)) panel.style.display='none';
+    });
+    const visibleTabs = document.querySelectorAll('.tab[data-module]:not([style*="display:none"])');
+    if(visibleTabs.length > 0){
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+      visibleTabs[0].classList.add('active');
+      document.getElementById('tab-'+visibleTabs[0].getAttribute('data-tab')).classList.add('active');
+      sidebarLinks.forEach(x=>x.classList.remove('active'));
+      const sl=document.querySelector('.tab-link[data-tab="'+visibleTabs[0].getAttribute('data-tab')+'"]');
+      if(sl) sl.classList.add('active');
+    }
+    if(ans.name){
+      const sub = document.getElementById('pageSub');
+      if(sub) sub.textContent = `Компания «${escapeHtml(ans.name)}» · ${escapeHtml(industry)} · г. Москва`;
+    }
+    const msg = document.createElement('div');
+    msg.className='personal-banner';
+    msg.innerHTML = `<strong>Персонализированный демо-режим:</strong> показаны только модули, подходящие для ${escapeHtml(industry)}.`;
+    const container = document.querySelector('.container');
+    const banner = document.querySelector('.demo-banner');
+    if(container && banner) container.insertBefore(msg, banner.nextSibling);
+  } catch(e){ console.warn('personalization parse failed', e); }
+}
+
+// ---------- Init ----------
+render();
+renderProducts();
+renderCustomers();
+renderOrders();
+
+// ---------- Монстрик виджет ----------
+(function(){
+  const btn=document.getElementById('monsterBtn');
+  const panel=document.getElementById('monsterPanel');
+  if(!btn||!panel) return;
+  const happyKey='po_monster_happy';
+  const energyKey='po_monster_energy';
+  let happy=parseInt(localStorage.getItem(happyKey))||80;
+  let energy=parseInt(localStorage.getItem(energyKey))||60;
+  let open=false;
+  function update(){
+    const h=document.getElementById('monsterHappy');
+    const e=document.getElementById('monsterEnergy');
+    const m=document.getElementById('monsterMsg');
+    if(h) h.textContent=happy;
+    if(e) e.textContent=energy;
+    localStorage.setItem(happyKey,happy);
+    localStorage.setItem(energyKey,energy);
+    if(m){
+      m.textContent=happy>70&&energy>50?'Монстрик доволен! 😊' : happy<30?'Монстрик грустит... 😢' : 'Всё в порядке.';
+    }
+  }
+  btn.onclick=()=>{
+    open=!open;
+    panel.classList.toggle('show',open);
+    if(open) update();
+  };
+  window.monsterFeed=function(){
+    happy=Math.min(100,happy+15);
+    energy=Math.max(0,energy-5);
+    update();
+    toast('Монстрик поел! 🍎');
+  };
+  window.monsterPlay=function(){
+    happy=Math.min(100,happy+10);
+    energy=Math.max(0,energy-10);
+    update();
+    toast('Монстрик поиграл! 🎾');
+  };
+  update();
+  document.addEventListener('click',(ev)=>{
+    if(open&&!btn.contains(ev.target)&&!panel.contains(ev.target)){
+      open=false;
+      panel.classList.remove('show');
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
