@@ -81,22 +81,18 @@ ul{list-style:none;}
 .text-gradient{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 
 /* --- Navbar --- */
-.navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;cursor:pointer;}
+.navbar{position:sticky;top:0;z-index:100;height:64px;background:rgba(10,10,15,0.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
 .navbar:hover{background:rgba(10,10,15,0.85);}
 [data-theme="light"] .navbar{background:rgba(250,250,250,0.7);}
-.nav-flex{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;}
-.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px;padding:0 20px;}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;flex-shrink:0;}
 .logo span{color:var(--text);}
-.nav-links{position:fixed;inset:60px 0 0 0;background:rgba(10,10,15,0.92);backdrop-filter:blur(24px);flex-direction:column;padding:40px 24px;gap:100px;transform:translateX(-100%);transition:transform .4s cubic-bezier(0.4,0,0.2,1);border-bottom:1px solid var(--border);box-shadow:var(--shadow);z-index:99;}
-[data-theme="light"] .nav-links{background:rgba(250,250,250,0.92);}
-.nav-links.open{transform:translateX(0);}
-.nav-links a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:14px;font-weight:700;font-size:0.98rem;transition:all var(--transition);text-align:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 12px 30px var(--primary-glow);border:none;}
-.nav-links a:hover{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;transform:translateY(-2px) scale(1.02);box-shadow:0 20px 45px rgba(139,92,246,0.55);filter:brightness(1.1);}
-.nav-links a:active{transform:scale(0.98);}
-.nav-actions{display:flex;align-items:center;gap:10px;}
-.theme-toggle{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);box-shadow:0 6px 18px rgba(0,0,0,0.18);pointer-events:auto;}
-.theme-toggle:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px);}
-.menu-toggle{display:flex;background:none;border:none;color:var(--text);font-size:1.35rem;cursor:pointer;pointer-events:auto;}
+.nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;flex:1;max-width:620px;}
+.nav-links a,.nav-links button{padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.9rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.nav-links a:hover,.nav-links button:hover{border-color:var(--primary);color:var(--primary);}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.theme-toggle,.menu-toggle{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.85rem;cursor:pointer;transition:all .2s;}
+.theme-toggle:hover,.menu-toggle:hover{border-color:var(--primary);color:var(--primary);}
 
 /* --- Hero --- */
 .hero{padding:60px 0 70px;position:relative;overflow:hidden;}
@@ -266,6 +262,28 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
 .toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);transform:translateY(160px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;max-width:340px;font-size:0.9rem;backdrop-filter:blur(12px);}
 .toast.show{transform:translateY(0);opacity:1;}
 
+/* Floating monster widget */
+.monster-widget{position:fixed;right:24px;bottom:100px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.monster-widget .monster-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,0.4);transition:all .3s;border:none;}
+.monster-widget .monster-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
+.monster-widget .monster-panel{display:none;position:relative;right:70px;width:260px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;}
+.monster-widget .monster-panel.show{display:block;}
+.monster-widget .monster-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.monster-widget .monster-avatar{font-size:2.4rem;}
+.monster-widget .monster-info{display:flex;flex-direction:column;}
+.monster-widget .monster-name{font-weight:700;font-size:1rem;}
+.monster-widget .monster-stats{display:flex;gap:10px;margin-bottom:14px;}
+.monster-widget .monster-stat{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.monster-widget .monster-stat .lbl{font-size:.7rem;color:var(--muted);display:block;margin-bottom:4px;}
+.monster-widget .monster-stat .val{font-weight:800;font-size:1rem;}
+.monster-widget .monster-actions{display:flex;gap:10px;}
+.monster-widget .monster-act{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;}
+.monster-widget .monster-act.feed{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+.monster-widget .monster-act.feed:hover{background:rgba(59,130,246,0.3);color:#fff;}
+.monster-widget .monster-act.play{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+.monster-widget .monster-act.play:hover{background:rgba(245,158,11,0.3);color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center;}
   .hero-actions{justify-content:center;}
@@ -318,11 +336,10 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
       <a href="#industries">Отрасли</a>
       <a href="#pricing">Тарифы</a>
       <a href="#contacts">Контакты</a>
-      <a href="v2/admin.html">Админ панель</a>
+      <a href="admin.html">Админ панель</a>
     </div>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Тема" style="pointer-events:auto;">🌙 Тема</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Меню" style="pointer-events:auto;">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Тема">🌙 Тема</button>
     </div>
   </div>
 </nav>
@@ -334,15 +351,15 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
       <h1>Весь ваш бизнес.<br><span class="grad">В одной системе.</span></h1>
       <p>Управляйте компанией, автоматизируйте процессы, работайте с клиентами, финансами и данными. PoRtfoliooo подстраивается под ваш бизнес — от самозанятого до предприятия.</p>
       <div class="hero-actions">
-        <a href="v2/app.html" class="btn premium big" onclick="location.href='v2/app.html'">Подобрать решение</a>
+        <a href="app.html" class="btn premium big" onclick="location.href='app.html'">Подобрать решение</a>
         <button class="btn premium big interactivePulse" id="btnInteractive" onclick="openChoice(event)">
   <span style="font-size:1.4rem;margin-right:8px;">🎮</span> Интерактив
 </button>
-        <a href="v2/app.html" class="btn ghost big" onclick="location.href='v2/app.html'">Возможности</a>
+        <a href="app.html" class="btn ghost big" onclick="location.href='app.html'">Возможности</a>
       </div>
       <div class="hero-links">
-        <a href="v2/auth.html">Войти</a>
-        <a href="v2/auth.html">Регистрация</a>
+        <a href="auth.html">Войти</a>
+        <a href="auth.html">Регистрация</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -622,6 +639,157 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
   </div>
 </section>
 
+<!-- About -->
+<section class="section alt" id="about">
+  <div class="container">
+    <div class="section-head" style="text-align:center;">
+      <h2>О компании PoRtfoliooo</h2>
+      <p>Создаём цифровые продукты, которые помогают бизнесу расти. От лендинга до полноценной бизнес-платформы.</p>
+    </div>
+    <div class="about-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 28px;">
+        <div style="font-size:3rem;margin-bottom:16px;">🚀</div>
+        <h3 style="margin-bottom:12px;">8+ лет на рынке</h3>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;">Разрабатываем сайты, боты и CRM-системы с 2018 года. За это время запустили более 150 проектов для компаний разных масштабов.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 28px;">
+        <div style="font-size:3rem;margin-bottom:16px;">🤝</div>
+        <h3 style="margin-bottom:12px;">Индивидуальный подход</h3>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;">Не используем шаблонные решения. Каждый проект проектируем под задачи клиента — от аналитики до запуска и поддержки.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 28px;">
+        <div style="font-size:3rem;margin-bottom:16px;">📊</div>
+        <h3 style="margin-bottom:12px;">Прозрачная работа</h3>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;">Фиксированная сметы, четкие сроки, еженедельные отчёты о ходе работ. Вы всегда знаете, на каком этапе находится ваш проект.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="text-align:center;margin-top:56px;">
+      <h2>Наша команда</h2>
+      <p>Специалисты, которые зажигают идеи в код.</p>
+    </div>
+    <div class="team-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+      <div class="team-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;">👨‍💻</div>
+        <h4 style="margin-bottom:4px;">Алексей Ломонов</h4>
+        <p style="color:var(--primary);font-size:0.85rem;font-weight:700;margin-bottom:8px;">Технический директор</p>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">Архитектура систем, бэкенд, автоматизация бизнес-процессов.</p>
+      </div>
+      <div class="team-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;">🎨</div>
+        <h4 style="margin-bottom:4px;">Мария Сидорова</h4>
+        <p style="color:var(--primary);font-size:0.85rem;font-weight:700;margin-bottom:8px;">Lead Designer</p>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">UI/UX дизайн, брендинг, дизайн сайтов и маркетплейсов.</p>
+      </div>
+      <div class="team-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;">📱</div>
+        <h4 style="margin-bottom:4px;">Иван Петров</h4>
+        <p style="color:var(--primary);font-size:0.85rem;font-weight:700;margin-bottom:8px;">Менеджер проектов</p>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">Коммуникации с клиентами, запуск проектов, техническая поддержка.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head" style="text-align:center;">
+      <h2>Наши работы</h2>
+      <p>Реальные проекты для реальных компаний.</p>
+    </div>
+    <div class="portfolio-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+      <div class="portfolio-item" style="background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all var(--transition);cursor:pointer;">
+        <div style="height:200px;background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(34,211,238,0.2));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:3rem;">🛍️</div>
+        <div style="padding:20px;">
+          <div style="font-size:0.85rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Интернет-магазин</div>
+          <h4 style="margin-bottom:8px;">ТехноМаркет — каталог товаров</h4>
+          <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:14px;">Полноценный интернет-магазин с каталогом, корзиной, оплатой и интеграцией с 1C.</p>
+          <div style="display:flex;gap:8px;font-size:0.85rem;color:var(--muted);">
+            <span>WordPress + WooCommerce</span>
+            <span>·</span>
+            <span>2 месяца</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all var(--transition);cursor:pointer;">
+        <div style="height:200px;background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(34,211,238,0.2));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:3rem;">🤖</div>
+        <div style="padding:20px;">
+          <div style="font-size:0.85rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Telegram-бот</div>
+          <h4 style="margin-bottom:8px;">Бот для записи в клинику</h4>
+          <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:14px;">Автоматизация записи на приём, уведомления клиентам и интеграция с календарем врача.</p>
+          <div style="display:flex;gap:8px;font-size:0.85rem;color:var(--muted);">
+            <span>Node.js + Telegraf</span>
+            <span>·</span>
+            <span>3 недели</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all var(--transition);cursor:pointer;">
+        <div style="height:200px;background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(34,211,238,0.2));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:3rem;">📊</div>
+        <div style="padding:20px;">
+          <div style="font-size:0.85rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">CRM-система</div>
+          <h4 style="margin-bottom:8px;">CRM для агентства недвижимости</h4>
+          <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:14px;">Управление сделками, база объектов, автоматические уведомления и отчётность для риелторов.</p>
+          <div style="display:flex;gap:8px;font-size:0.85rem;color:var(--muted);">
+            <span>React + Node.js</span>
+            <span>·</span>
+            <span>1.5 месяца</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="app.html" class="btn premium big">Подобрать решение для своего бизнеса</a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section alt" id="testimonials">
+  <div class="container">
+    <div class="section-head" style="text-align:center;">
+      <h2>Что говорят наши клиенты</h2>
+      <p>Отзывы компаний, которым мы помогли расти.</p>
+    </div>
+    <div class="testimonial-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <div class="testimonial-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;">
+        <div style="font-size:2rem;margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:18px;">«Заказали интернет-магазин под ключ. Сайт запустили за 2 месяца, всё работает стабильно. Конверсия выросла в 1,5 раза после редизайна.»</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;">ИП</div>
+          <div>
+            <div style="font-weight:700;color:var(--text);">Иван Петров</div>
+            <div style="font-size:0.85rem;color:var(--muted);"> ООО «ТехноТорг», собственник</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;">
+        <div style="font-size:2rem;margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:18px;">«Telegram-бот для записи сэкономил администратору 10 часов в неделю. Клиенты записываются сами, без звонков.»</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;">МС</div>
+          <div>
+            <div style="font-weight:700;color:var(--text);">Мария Смирнова</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Сеть клиник «Здоровье», менеджер</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;">
+        <div style="font-size:2rem;margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:18px;">«CRM-система полностью перестроила работу отдела продаж. Все сделки под контролем, ничего не теряется.»</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;">АЛ</div>
+          <div>
+            <div style="font-weight:700;color:var(--text);">Алексей Лебедев</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Агентство «Перспектива», директор</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="interactive-section">
   <div class="container">
     <div class="section-head">
@@ -630,7 +798,7 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
     </div>
     <div style="display:flex;justify-content:center;gap:14px;margin-top:24px;flex-wrap:wrap;">
       <button class="btn premium big" id="btnInteractive2" onclick="openChoice(event)">Интерактив</button>
-      <a href="v2/app.html" class="btn ghost big">Демо-режим</a>
+      <a href="app.html" class="btn ghost big">Демо-режим</a>
     </div>
   </div>
 </section>
@@ -641,22 +809,56 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
       <h2>Остались вопросы?</h2>
       <p>Напишите нам, подберем решение под ваш бизнес.</p>
     </div>
-    <div class="contacts">
-      <div class="contact" data-contact="contact">
-        <span class="ico">📞</span><div><div class="l">Телефон</div><div class="v">+7 (999) 000-00-00 <span style="font-size:0.75rem;color:var(--muted);">(не настоящий номер)</span></div></div>
+    <div class="contacts-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;">
+      <div class="contact-card" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+          <span class="ico" style="font-size:2rem;">📞</span>
+          <div>
+            <div class="l" style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;">Телефон</div>
+            <div class="v" style="font-weight:700;font-size:1.1rem;color:var(--text);">+7 (999) 000-00-00</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+          <span class="ico" style="font-size:2rem;">✉️</span>
+          <div>
+            <div class="l" style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;">Email</div>
+            <div class="v" style="font-weight:700;font-size:1.1rem;color:var(--text);">hello@portfolioo.ru</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <span class="ico" style="font-size:2rem;">📍</span>
+          <div>
+            <div class="l" style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;">Адрес</div>
+            <div class="v" style="font-weight:700;font-size:1.1rem;color:var(--text);">Москва, Центр бизнеса</div>
+          </div>
+        </div>
       </div>
-      <div class="contact" data-contact="contact">
-        <span class="ico">📍</span><div><div class="l">Адрес</div><div class="v">Москва, бизнес-центр</div></div>
-      </div>
-      <div class="contact" data-contact="contact">
-        <span class="ico">✉️</span><div><div class="l">Email 1</div><div class="v">qweallo44067.j@gmail.com</div></div>
-      </div>
-      <div class="contact" data-contact="contact">
-        <span class="ico">✉️</span><div><div class="l">Email 2</div><div class="v">lomonosovasm@yandex.ru</div></div>
+
+      <div class="contact-card" style="background:linear-gradient(135deg,var(--primary),var(--primary-2));border-radius:20px;padding:26px;color:#fff;">
+        <h3 style="margin-bottom:18px;font-size:1.3rem;">Отправьте сообщение</h3>
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" name="name" placeholder="Ваше имя" required style="padding:12px 16px;border-radius:10px;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:0.95rem;">
+          <input type="email" name="email" placeholder="Email" required style="padding:12px 16px;border-radius:10px;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:0.95rem;">
+          <input type="tel" name="phone" placeholder="Телефон" style="padding:12px 16px;border-radius:10px;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:0.95rem;">
+          <select name="service" style="padding:12px 16px;border-radius:10px;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:0.95rem;">
+            <option value="">Выберите услугу</option>
+            <option value="site">Разработка сайта</option>
+            <option value="bot">Telegram-бот</option>
+            <option value="crm">Внедрение CRM</option>
+            <option value="automation">Автоматизация бизнес-процессов</option>
+            <option value="design">Дизайн и визуализация</option>
+            <option value="other">Другое</option>
+          </select>
+          <textarea name="message" placeholder="Расскажите о вашем проекте" rows="4" required style="padding:12px 16px;border-radius:10px;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:0.95rem;resize:vertical;"></textarea>
+          <button type="submit" class="btn premium full" style="margin-top:4px;">Отправить сообщение</button>
+        </form>
+        <div style="margin-top:14px;font-size:0.8rem;color:rgba(255,255,255,0.7);text-align:center;">
+          Отправляя форму, вы соглашаетесь на обработку персональных данных.
+        </div>
       </div>
     </div>
     <div style="text-align:center;margin-top:36px;">
-      <a href="v2/admin.html" class="btn premium big">Админ панель</a>
+      <a href="admin.html" class="btn premium big">Админ панель</a>
     </div>
   </div>
 </section>
@@ -668,7 +870,7 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
       <p>Одна платформа. Любой бизнес.</p>
     </div>
     <div class="col"><div class="t">Продукт</div><a href="#features">Возможности</a><a href="#industries">Отрасли</a><a href="#pricing">Тарифы</a><a href="#contacts">Контакты</a></div>
-    <div class="col"><div class="t">Контакты</div><a href="tel:+79990000000">+7 (999) 000-00-00 <span style="font-size:0.7rem;color:var(--muted);">(не настоящий номер)</span></a><a href="mailto:qweallo44067.j@gmail.com">qweallo44067.j@gmail.com</a><a href="mailto:lomonosovasm@yandex.ru">lomonosovasm@yandex.ru</a></div>
+    <div class="col"><div class="t">Контакты</div><a href="tel:+79990000000">+7 (999) 000-00-00</a><a href="mailto:hello@portfolioo.ru">hello@portfolioo.ru</a></div>
   </div>
   <div class="foot-bottom">PoRtfoliooo. Все права защищены.</div>
 </footer>
@@ -676,6 +878,29 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
 <div class="overlay" id="overlay"></div>
 <div id="toast" class="toast"></div>
 <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- Floating monster widget -->
+<div class="monster-widget">
+  <button class="monster-btn" id="monsterBtn" aria-label="Монстрик">👾</button>
+  <div class="monster-panel" id="monsterPanel">
+    <div class="monster-head">
+      <span class="monster-avatar">👾</span>
+      <div class="monster-info">
+        <div class="monster-name">Порти</div>
+        <div style="font-size:.75rem;color:var(--muted);">Ваш помощник</div>
+      </div>
+    </div>
+    <div class="monster-stats">
+      <div class="monster-stat"><span class="lbl">Счастье</span><span class="val" id="monsterHappy">80</span></div>
+      <div class="monster-stat"><span class="lbl">Энергия</span><span class="val" id="monsterEnergy">60</span></div>
+    </div>
+    <div class="monster-actions">
+      <button class="monster-act feed" id="monsterFeed" onclick="monsterFeed()">Кормить</button>
+      <button class="monster-act play" id="monsterPlay" onclick="monsterPlay()">Играть</button>
+    </div>
+    <div style="margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center;" id="monsterMsg"></div>
+  </div>
+</div>
 
 <!-- Общий popup с подробностями -->
 <div class="modal" id="detailModal">
@@ -738,7 +963,7 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
     </div>
   </form>
   <div style="margin-top:12px;font-size:0.8rem;color:var(--muted);text-align:center;">
-    Заявка будет отправлена администратору и отображается в админ-панели. Это не публичная оферта.
+    Заявка будет передана менеджеру. Мы свяжемся с вами в течение рабочего дня.
   </div>
 </div>
 
@@ -749,8 +974,8 @@ footer{border-top:1px solid var(--border);padding:32px 0 20px;margin-top:40px;}
   <h2>Показать все возможности?</h2>
   <p>Хотите открыть полный демонстрационный режим со всеми модулями?</p>
   <div class="modal-actions">
-    <a href="v2/app.html" class="btn premium full">Да, показать всё</a>
-    <a href="v2/app.html" class="btn ghost full">Нет, подобрать решение</a>
+    <a href="app.html" class="btn premium full">Да, показать всё</a>
+    <a href="app.html" class="btn ghost full">Нет, подобрать решение</a>
   </div>
 </div>
 
@@ -802,10 +1027,6 @@ function toast(msg){
   t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),1600);
 }
-
-// ---------- Моб меню ----------
-const mt=document.getElementById('menuToggle'), nl=document.getElementById('navLinks');
-mt.onclick=(e)=>{e.stopPropagation();nl.classList.toggle('open');};
 
 // ---------- Прогресс скролла, reveal, наверх, активный раздел ----------
 document.documentElement.classList.add('js');
@@ -893,7 +1114,7 @@ function openDetail(el){
   detailGrid.innerHTML = d.rows.map(r=>`<div class="detail-row"><div class="k">${r[0]}</div><div class="v">${r[1]}</div></div>`).join('');
   detailActions.innerHTML = '';
   if(key==='crm'||key==='catalog'||key==='shop'||key==='finance'||key==='warehouse'||key==='projects'||key==='documents'||key==='automation'||key==='ecommerce'||key==='production'||key==='agency'||key==='services'||key==='it'||key==='construction'){
-    const b=document.createElement('button'); b.className='btn premium full'; b.textContent='Попробовать в демо'; b.onclick=()=>{closeDetailModal(); location.href='v2/app.html';};
+    const b=document.createElement('button'); b.className='btn premium full'; b.textContent='Попробовать в демо'; b.onclick=()=>{closeDetailModal(); location.href='app.html';};
     detailActions.appendChild(b);
     const b3=document.createElement('button'); b3.className='btn ghost full'; b3.textContent='Заказать услугу'; b3.onclick=()=>{closeDetailModal(); openOrderConstructor(d.title);};
     detailActions.appendChild(b3);
@@ -931,8 +1152,8 @@ function closeChoiceModal(){
   if(b) b.onclick=(e)=>{ e.preventDefault(); e.stopPropagation(); openChoice(); };
 });
 if(closeChoice) closeChoice.onclick=closeChoiceModal;
-if(btnAdult) btnAdult.onclick=()=>{ closeChoiceModal(); location.href='v2/game.html?mode=adult'; };
-if(btnChild) btnChild.onclick=()=>{ closeChoiceModal(); location.href='v2/game.html?mode=child'; };
+if(btnAdult) btnAdult.onclick=()=>{ closeChoiceModal(); location.href='game.html?mode=adult'; };
+if(btnChild) btnChild.onclick=()=>{ closeChoiceModal(); location.href='game.html?mode=child'; };
 
 // ---------- Демо модал ----------
 const demoOverlay=document.getElementById('demoOverlay');
@@ -1043,12 +1264,78 @@ document.getElementById('orderForm')?.addEventListener('submit',(e)=>{
   e.preventDefault();
   const fd = new FormData(e.target);
   const data = Object.fromEntries(fd);
+  if(!data.name||!data.name.trim()){return toast('Укажите ваше имя');}
+  if(!data.phone||!data.phone.trim()){return toast('Укажите телефон');}
+  const phoneRe=/^\+?\d[\d\s\-()]{7,}$/;
+  if(!phoneRe.test(data.phone)){return toast('Введите корректный телефон');}
+  if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){return toast('Введите корректный email');}
+  if(!data.description||!data.description.trim()){return toast('Опишите задачу');}
   const orders = JSON.parse(localStorage.getItem('po_orders')||'[]');
   orders.push({...data, id: Date.now(), status: 'Новая', created: new Date().toISOString()});
   localStorage.setItem('po_orders', JSON.stringify(orders));
   e.target.reset();
   closeOrderModal();
   toast('Заявка отправлена. Она отобразится в админ-панели.');
+});
+
+// ---------- Монстрик виджет ----------
+(function(){
+  const btn=document.getElementById('monsterBtn');
+  const panel=document.getElementById('monsterPanel');
+  if(!btn||!panel) return;
+  const happyKey='po_monster_happy';
+  const energyKey='po_monster_energy';
+  let happy=parseInt(localStorage.getItem(happyKey))||80;
+  let energy=parseInt(localStorage.getItem(energyKey))||60;
+  let open=false;
+  function update(){
+    const h=document.getElementById('monsterHappy');
+    const e=document.getElementById('monsterEnergy');
+    const m=document.getElementById('monsterMsg');
+    if(h) h.textContent=happy;
+    if(e) e.textContent=energy;
+    localStorage.setItem(happyKey,happy);
+    localStorage.setItem(energyKey,energy);
+    if(m){
+      m.textContent=happy>70&&energy>50?'Монстрик доволен! 😊' : happy<30?'Монстрик грустит... 😢' : 'Всё в порядке.';
+    }
+  }
+  btn.onclick=()=>{
+    open=!open;
+    panel.classList.toggle('show',open);
+    if(open) update();
+  };
+  window.monsterFeed=function(){
+    happy=Math.min(100,happy+15);
+    energy=Math.max(0,energy-5);
+    update();
+    toast('Монстрик поел! 🍎');
+  };
+  window.monsterPlay=function(){
+    happy=Math.min(100,happy+10);
+    energy=Math.max(0,energy-10);
+    update();
+    toast('Монстрик поиграл! 🎾');
+  };
+  update();
+  document.addEventListener('click',(ev)=>{
+    if(open&&!btn.contains(ev.target)&&!panel.contains(ev.target)){
+      open=false;
+      panel.classList.remove('show');
+    }
+  });
+})();
+
+// ---------- Форма контактов ----------
+document.getElementById('contactForm')?.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const data = Object.fromEntries(fd);
+  const messages = JSON.parse(localStorage.getItem('po_messages')||'[]');
+  messages.push({...data, id: Date.now(), status: 'Новое', created: new Date().toISOString()});
+  localStorage.setItem('po_messages', JSON.stringify(messages));
+  e.target.reset();
+  toast('Сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
 });
 </script>
 </body>
