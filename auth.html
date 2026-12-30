@@ -275,7 +275,7 @@ function fakeReg(e){
   e.preventDefault();
   const m=document.getElementById('regMsg'); m.style.display='block'; m.textContent='Аккаунт создан (демо). Переход к анкетированию…';
   toast('Аккаунт создан (демо)');
-  setTimeout(()=>location.href='onboarding.html', 900);
+  setTimeout(()=>location.href='app.html', 900);
   return false;
 }
 
